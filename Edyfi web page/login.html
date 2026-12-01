@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — EdyFi Smart Education Management Portal</title>
+  <meta name="description"
+    content="KG To PG Education Management Solutions. Transform Your Institution with AI-Powered Excellence — EdyFi.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheet (Theme v6.3 - Enterprise Data Security) -->
+  <link rel="stylesheet" href="css/style.css?v=17.0">
+  <link rel="stylesheet" href="css/glass-concept.css">
+</head>
+
+<body>
+
+  <!-- Design Concept Label Banner -->
+  <div class="concept-disclaimer-bar">
+    <span>✨ Design concept, not the official EdyFi website • Concept for edyfi.in</span>
+  </div>
+
+
+  <!-- =========================================================================
+       1. NAVIGATION BAR
+       Logo, Home, Features, About Us, Pricing, FAQs, Contact, Language, Login, Start Trial
+       ========================================================================= -->
+      <!-- ================= HEADER NAVIGATION ================= -->
+  <header class="header-nav-wrap" id="navbarWrap">
+    <div class="container navbar-container">
+
+      <!-- Brand Logo (Works as Home Button) -->
+      <div class="brand-logo-wrap">
+        <a href="index.html" class="brand-logo" aria-label="EdyFi Home">
+          <img src="assets/edyfi-logo-nav.png" alt="EdyFi" class="brand-logo-img">
+        </a>
+      </div>
+
+      <!-- Main Navigation Menu (Clean Floating Layout with Services Dropdown) -->
+      <nav>
+        <ul class="nav-menu">
+          <!-- Services Dropdown with Portals Option -->
+                    <li class="nav-item-dropdown">
+            <a href="services.html" class="nav-link">
+              Services
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="service-detail.html?service=website" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="nav-drop-text">Free Institutional Website</span>
+              </a>
+              <a href="service-detail.html?service=setup" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Implementation &amp; Setup</span>
+              </a>
+              <a href="service-detail.html?service=training" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="nav-drop-text">Dedicated Training Sessions</span>
+              </a>
+              <a href="service-detail.html?service=customization" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                <span class="nav-drop-text">Customization per Requirement</span>
+              </a>
+              <a href="service-detail.html?service=migration" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                <span class="nav-drop-text">Data Migration &amp; Assistance</span>
+              </a>
+              <a href="service-detail.html?service=support" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="nav-drop-text">Dedicated Support &amp; Helpdesk</span>
+              </a>
+              <a href="portal-detail.html" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Purpose-Built Portals</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item-dropdown">
+            <a href="features.html" class="nav-link">
+              Features
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="feature-detail.html?category=Academic+%26+Core" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                <span class="nav-drop-text">Academic &amp; Core</span>
+              </a>
+              <a href="feature-detail.html?category=HR+%26+Faculty" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="nav-drop-text">HR &amp; Faculty</span>
+              </a>
+              <a href="feature-detail.html?category=Finance+%26+Accounts" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+                <span class="nav-drop-text">Finance &amp; Accounts</span>
+              </a>
+              <a href="feature-detail.html?category=Operations+%26+Admin" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+                <span class="nav-drop-text">Operations &amp; Admin</span>
+              </a>
+              <a href="feature-detail.html?category=Communication" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="nav-drop-text">Communication &amp; Media</span>
+              </a>
+              <a href="feature-detail.html?category=Campus+Life" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                <span class="nav-drop-text">Campus Life</span>
+              </a>
+              <a href="feature-detail.html?category=Higher+Ed+%26+Career" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                <span class="nav-drop-text">Higher Ed &amp; Career</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+            <!-- Right Action Items: Language, Login, Request Demo & Glass Quick Connects -->
+      <div class="nav-right-actions">
+        <!-- Language Selector -->
+        <div class="language-selector">
+          <button class="language-btn" aria-label="Select Language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="currentLangLabel">EN</span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="language-dropdown">
+            <a href="#" class="lang-opt" data-lang="en"><span>🇺🇸</span> English</a>
+            <a href="#" class="lang-opt" data-lang="hi"><span>🇮🇳</span> हिन्दी (Hindi)</a>
+            <a href="#" class="lang-opt" data-lang="ta"><span>🇮🇳</span> தமிழ் (Tamil)</a>
+            <a href="#" class="lang-opt" data-lang="te"><span>🇮🇳</span> తెలుగు (Telugu)</a>
+            <a href="#" class="lang-opt" data-lang="kn"><span>🇮🇳</span> ಕನ್ನಡ (Kannada)</a>
+            <a href="#" class="lang-opt" data-lang="es"><span>🇪🇸</span> Español</a>
+          </div>
+        </div>
+
+        <!-- Login Button -->
+        <a href="login.html" class="nav-btn-login" style="background:#4C6FF0; color:#FFFFFF !important; font-weight:800; box-shadow:0 4px 14px rgba(14,165,233,0.35);">Login</a>
+
+        <!-- Request Demo CTA Button with Specular Animation -->
+        <a href="contact.html" class="nav-btn-demo specular-btn">
+          <span>Start Trial</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div></div>
+  </header>
+
+  <!-- =========================================================================
+       CLEAN AUTHENTICATION SECTION (EXACT USER SPECIFICATION)
+       - Heading: "Welcome Back!"
+       - Subtitle: "Enter your credentials to access your academic portal."
+       - Fields: Email Address, Password (with eye toggle), Institute Code ("What's this?")
+       - Right-aligned "Forgot password?"
+       - Light Teal Sign In Button: "Sign in →"
+       - Footer: "New user Sign up to manage your institute activities seamlessly"
+       ========================================================================= -->
+      <main class="login-clean-main">
+    <!-- Single Interconnected Master Card with Clean Division -->
+    <div class="login-unified-card">
+
+      <!-- LEFT PANE: Clean Interactive Auth Form -->
+      <div class="login-form-pane">
+
+        <!-- Header Section -->
+        <div class="login-clean-header">
+          <h1 class="clean-auth-title" id="authTitle">Welcome Back!</h1>
+          <p class="clean-auth-subtitle" id="authSubtitle">Enter your credentials to access your academic portal.</p>
+        </div>
+
+        <!-- Main Auth Form -->
+        <form class="clean-auth-form" id="cleanLoginForm" autocomplete="on">
+
+          <!-- 1. Email Address Field -->
+          <div class="clean-field-group">
+            <label for="cleanEmail" class="clean-field-label">Email Address</label>
+            <div class="clean-input-box focused-default">
+              <span class="clean-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <input type="email" id="cleanEmail" name="email" placeholder="name@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <!-- 2. Password Field with Visibility Toggle -->
+          <div class="clean-field-group">
+            <label for="cleanPassword" class="clean-field-label">Password</label>
+            <div class="clean-input-box">
+              <span class="clean-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="cleanPassword" name="password" placeholder="••••••••" required autocomplete="current-password">
+              <button type="button" class="clean-eye-btn" id="cleanEyeToggle" aria-label="Toggle password visibility">
+                <svg class="icon-eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+                <svg class="icon-eye-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Forgot Password Link -->
+          <div class="clean-forgot-row" id="rowForgot">
+            <a href="#forgot" class="clean-forgot-link" id="btnForgotLink">Forgot password?</a>
+          </div>
+
+          <!-- Primary Action Button -->
+          <button type="submit" class="clean-signin-btn" id="btnSignIn">
+            <span class="clean-btn-spinner" style="display:none;"></span>
+            <span class="clean-btn-text" id="btnSubmitText">Sign in</span>
+            <svg class="clean-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+          <!-- Status Toast Banner -->
+          <div class="clean-auth-status" id="cleanAuthStatus" style="display:none;">
+            <span class="status-dot"></span>
+            <span class="status-msg" id="cleanStatusMsg">Signing in...</span>
+          </div>
+
+          <!-- Mode Toggle Prompt -->
+          <div class="clean-signup-prompt">
+            <span id="promptText">New user <a href="register.html" class="clean-signup-link" id="linkToggleAuth">Sign up</a> to manage your institute activities seamlessly</span>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- RIGHT PANE: Full-Height Video Showcase Section -->
+      <div class="login-video-pane">
+        <!-- Video Player Frame -->
+        <div class="login-video-player-frame">
+          <video autoplay muted loop playsinline class="login-suite-video" preload="auto">
+            <source src="assets/edyfi-login-showcase.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean Format Dedicated Stylesheet -->
+    <!-- Clean Format Dedicated Stylesheet (v15.0 with Brand Palette & Video Showcase) -->
+    <!-- Dedicated Stylesheet: Single Interconnected Combined Master Card (v17.0) -->
+  <style>
+    :root {
+      --color-brand: #4C6FF0;       /* Brand identity, buttons, links */
+      --color-brand-hover: #3858D6; /* Rich royal blue hover */
+      --color-highlight: #4C6FF0;   /* Highlights, badges, CTAs */
+      --color-navy: #172554;        /* Headings, sidebar, footer */
+      --color-text: #0F172A;        /* Primary text, dark elements */
+      --color-text-sub: #475569;    /* Subtext muted tone */
+      --color-input-bg: #F8FAFC;    /* Soft neutral field background */
+      --color-border: #E2E8F0;      /* Clean card border */
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: var(--color-text);
+    }
+
+    .login-clean-main {
+      min-height: calc(100vh - 80px);
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      position: relative;
+      z-index: 2;
+      background: #FFFFFF;
+    }
+
+    /* FULL-PAGE SPLIT LAYOUT (NO CARD) */
+    .login-unified-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      min-height: calc(100vh - 80px);
+      background: #FFFFFF;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      margin: 0;
+      box-sizing: border-box;
+      align-items: stretch;
+    }
+
+    /* LEFT PANE: Form Section */
+    .login-form-pane {
+      padding: 3rem clamp(2rem, 6vw, 5.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid var(--color-border);
+      box-sizing: border-box;
+      background: #FFFFFF;
+    }
+
+    .login-clean-header,
+    .clean-auth-form {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Auth Mode Switcher Tabs */
+    .auth-tabs-row {
+      display: flex;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 1.75rem;
+      gap: 4px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--color-brand);
+      box-shadow: 0 2px 8px rgba(23, 37, 84, 0.08);
+    }
+
+    /* Header Section */
+    .login-clean-header {
+      text-align: left;
+      margin-bottom: 1.75rem;
+    }
+
+    .clean-auth-title {
+      font-family: var(--font-heading, 'Outfit', 'Plus Jakarta Sans', sans-serif);
+      font-size: 2.1rem;
+      font-weight: 850;
+      color: var(--color-navy) !important;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .clean-auth-subtitle {
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.93rem;
+      color: var(--color-text-sub) !important;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Form Fields */
+    .clean-auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .clean-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clean-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .clean-field-label {
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-text) !important;
+      letter-spacing: -0.01em;
+    }
+
+    .clean-info-link {
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--color-brand) !important;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .clean-info-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Inputs */
+    .clean-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--color-input-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 0 14px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+    }
+
+    .clean-input-box:hover {
+      border-color: #CBD5E1;
+      background: #FFFFFF;
+    }
+
+    .clean-input-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--color-brand);
+      box-shadow: 0 0 0 3px rgba(76, 111, 240, 0.2);
+    }
+
+    .clean-input-icon {
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+
+    .clean-input-box:focus-within .clean-input-icon {
+      color: var(--color-brand);
+    }
+
+    .clean-input-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 13px 0;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      min-width: 0;
+    }
+
+    .clean-eye-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      color: #94A3B8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .clean-eye-btn:hover {
+      color: var(--color-brand);
+    }
+
+    .clean-forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -0.25rem;
+    }
+
+    .clean-forgot-link {
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #64748B;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .clean-forgot-link:hover {
+      color: var(--color-brand);
+      text-decoration: underline;
+    }
+
+    /* Primary Action Button (#4C6FF0) */
+    .clean-signin-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-brand) !important;
+      color: #FFFFFF !important;
+      font-family: var(--font-heading, 'Outfit', 'Plus Jakarta Sans', sans-serif);
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 24px -3px rgba(76, 111, 240, 0.38) !important;
+      margin-top: 0.25rem;
+    }
+
+    .clean-signin-btn:hover {
+      background: var(--color-brand-hover) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -3px rgba(76, 111, 240, 0.48) !important;
+    }
+
+    .clean-signin-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(76, 111, 240, 0.3) !important;
+    }
+
+    .clean-btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .clean-btn-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .clean-signin-btn:hover .clean-btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Status Toast */
+    .clean-auth-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(76, 111, 240, 0.1);
+      border: 1px solid rgba(76, 111, 240, 0.25);
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-brand);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-brand);
+      animation: pulse 1.5s infinite;
+    }
+
+    .clean-signup-prompt {
+      text-align: center;
+      margin-top: 0.35rem;
+      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+      font-size: 0.88rem;
+      color: #64748B;
+      line-height: 1.45;
+    }
+
+    .clean-signup-link {
+      color: var(--color-brand);
+      font-weight: 750;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .clean-signup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* RIGHT PANE: Video Showcase Section */
+    .login-video-pane {
+      background: #FAF6F0;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-video-player-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000000;
+      line-height: 0;
+      box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.16);
+      border: 1.5px solid rgba(76, 111, 240, 0.16);
+    }
+
+    .login-suite-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Keyframes */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .login-unified-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .login-form-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: 2.25rem 1.5rem;
+      }
+      .login-video-pane {
+        padding: 0;
+        min-height: 280px;
+      }
+    }
+  </style>
+
+  <!-- Clean Login Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Password Visibility Toggle
+      const cleanEyeToggle = document.getElementById('cleanEyeToggle');
+      const cleanPassword = document.getElementById('cleanPassword');
+      const iconEyeOff = document.querySelector('.icon-eye-off');
+      const iconEyeOn = document.querySelector('.icon-eye-on');
+
+      if (cleanEyeToggle && cleanPassword) {
+        cleanEyeToggle.addEventListener('click', () => {
+          const isPassword = cleanPassword.type === 'password';
+          cleanPassword.type = isPassword ? 'text' : 'password';
+          iconEyeOff.style.display = isPassword ? 'none' : 'block';
+          iconEyeOn.style.display = isPassword ? 'block' : 'none';
+        });
+      }
+
+      // 2. "What's this?" Tooltip Alert
+      const btnCodeInfo = document.getElementById('btnCodeInfo');
+      if (btnCodeInfo) {
+        btnCodeInfo.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert("Institute Code:\n\nEvery institution onboarded with EdyFi has a unique school identifier (e.g. SCH-XXXX, EDY-DEL-101).\n\nIf you don't know your school code, please contact your institution administration or use the demo code: EDY-DEL-101.");
+        });
+      }
+
+      // 3. Forgot Password Alert
+      const btnForgotLink = document.getElementById('btnForgotLink');
+      if (btnForgotLink) {
+        btnForgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          const emailVal = document.getElementById('cleanEmail').value || 'your registered email';
+          alert(`Password Reset Link:\n\nA secure reset token and OTP has been dispatched to ${emailVal}. Please check your inbox or SMS to set a new password.`);
+        });
+      }
+
+      // 4. Form Submission with Feedback
+      const form = document.getElementById('cleanLoginForm');
+      const btnSignIn = document.getElementById('btnSignIn');
+      const btnSpinner = btnSignIn.querySelector('.clean-btn-spinner');
+      const btnText = btnSignIn.querySelector('.clean-btn-text');
+      const btnArrow = btnSignIn.querySelector('.clean-btn-arrow');
+      const statusBanner = document.getElementById('cleanAuthStatus');
+      const statusMsg = document.getElementById('cleanStatusMsg');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        btnSpinner.style.display = 'inline-block';
+        btnArrow.style.display = 'none';
+        btnText.innerText = 'Verifying...';
+        btnSignIn.disabled = true;
+
+        statusBanner.style.display = 'flex';
+        statusMsg.innerText = 'Authenticating credentials with EdyFi Security Ledger...';
+
+        setTimeout(() => {
+          btnSpinner.style.display = 'none';
+          btnText.innerText = 'Access Granted ✓';
+          btnSignIn.style.background = '#4C6FF0';
+
+          statusMsg.innerText = 'Success! Redirecting to your academic portal...';
+
+          setTimeout(() => {
+            window.location.href = 'portal-detail.html?portal=webapp';
+          }, 1400);
+        }, 1000);
+      });
+    });
+  </script>
+
+  <!-- Core Scripts -->
+  <script src="js/main.js?v=2.6"></script>
+
+  <!-- Floating Glass WhatsApp Connect Badge -->
+  <a href="https://wa.me/919999999999?text=Hello%20Edyfi,%20I%20would%20like%20to%20learn%20more%20about%20your%20campus%20management%20solutions" target="_blank" rel="noopener noreferrer" class="glass-floating-wa" aria-label="Chat with Edyfi Team on WhatsApp">
+    <div class="floating-wa-bubble">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.65L5.27 16.62L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.95 7.15C8.76 7.15 8.46 7.22 8.21 7.49C7.96 7.76 7.25 8.42 7.25 9.77C7.25 11.12 8.23 12.42 8.37 12.61C8.51 12.8 10.3 15.54 13.04 16.73C13.69 17.01 14.19 17.18 14.59 17.3C15.25 17.52 15.84 17.48 16.32 17.41C16.85 17.33 17.95 16.74 18.18 16.09C18.41 15.43 18.41 14.88 18.34 14.76C18.27 14.64 18.08 14.57 17.8 14.43C17.52 14.29 16.14 13.61 15.89 13.52C15.63 13.42 15.45 13.38 15.26 13.66C15.08 13.94 14.55 14.57 14.39 14.76C14.23 14.94 14.07 14.97 13.79 14.83C13.51 14.69 12.61 14.39 11.55 13.45C10.72 12.71 10.16 11.8 10.02 11.55C9.88 11.3 10.01 11.17 10.15 11.03C10.27 10.91 10.42 10.72 10.56 10.56C10.7 10.39 10.75 10.28 10.84 10.09C10.93 9.91 10.89 9.75 10.82 9.61C10.75 9.47 10.2 8.12 9.97 7.57C9.75 7.03 9.52 7.11 9.35 7.1C9.19 7.09 9.01 7.15 8.95 7.15Z"/>
+      </svg>
+    </div>
+    <div class="floating-wa-text">
+      <span class="floating-wa-label">WhatsApp Us</span>
+      <span class="floating-wa-status">Instant Help</span>
+    </div>
+  </a>
+
+  <!-- Ambient Moving Background -->
+  <div class="edu-ambient-bg" aria-hidden="true">
+    <svg class="ambient-edu-item item-cap-1" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <svg class="ambient-edu-item item-book-1" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <svg class="ambient-edu-item item-pencil" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><line x1="18" y1="2" x2="22" y2="6"/><path d="M7.5 20.5 19 9l-4-4L3.5 16.5 2 22z"/></svg>
+    <svg class="ambient-edu-item item-backpack" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><rect x="4" y="8" width="16" height="14" rx="4"/><path d="M8 8V4a4 4 0 0 1 8 0v4"/><line x1="4" y1="14" x2="20" y2="14"/></svg>
+    <svg class="ambient-edu-item item-globe" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <svg class="ambient-edu-item item-bell" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.45"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <svg class="ambient-edu-item item-ruler" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m14.5 3.5 2 2"/><path d="m11.5 6.5 2 2"/><path d="m8.5 9.5 2 2"/><path d="m5.5 12.5 2 2"/></svg>
+    <svg class="ambient-edu-item item-atom" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="2.5" fill="#6366f1"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/></svg>
+  </div>
+  <div class="campus-skyline-faded" aria-hidden="true"></div>
+</body>
+
+
+</html>

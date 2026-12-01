@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portals Ecosystem &amp; Stakeholder Platforms — EdyFi</title>
+  <meta name="description"
+    content="Dedicated role-based portals for every educational stakeholder: Institutional Command Center, Teaching Staff App, Non-Teaching & Transport App, and Student & Parent App.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=16.0">
+
+  <style>
+    .portal-detail-section {
+      display: none;
+      animation: fadeInPortal 0.35s ease forwards;
+    }
+
+    .portal-detail-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInPortal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .portal-hero-showcase {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(88, 170, 243, 0.22);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .portal-hero-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portal-mockup-wrapper {
+      position: relative;
+      background: linear-gradient(135deg, rgba(240, 246, 252, 0.8), #E2E8F0);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .portal-mockup-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(10, 35, 64, 0.14);
+      transition: transform 0.3s ease;
+    }
+
+    .portal-mockup-img:hover {
+      transform: scale(1.02);
+    }
+
+    .portal-hero-info h2 {
+      font-family: var(--font-display, 'Outfit', sans-serif);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0A2340;
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .portal-target-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4C6FF0;
+      background: rgba(2, 132, 199, 0.09);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .portal-hero-desc {
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .portal-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .portal-meta-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+
+    .portal-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748B;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .portal-meta-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0A2340;
+    }
+
+    .portal-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .portal-pillar-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(88, 170, 243, 0.2);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .portal-pillar-card:hover {
+      border-color: var(--azure-wave-blue, #4C6FF0);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(45, 141, 228, 0.12);
+    }
+
+    .pillar-card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(45, 141, 228, 0.09);
+      color: var(--azure-wave-blue, #4C6FF0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-card-title {
+      font-family: var(--font-display, 'Outfit', sans-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0A2340;
+      margin: 0;
+    }
+
+    .pillar-card-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+  </style>
+  <link rel="stylesheet" href="css/glass-concept.css">
+</head>
+
+<body style="background-color: var(--bg-sky-ice, #F0F6FC);">
+
+  <!-- ================= HEADER NAVIGATION ================= -->
+  <header class="header-nav-wrap" id="navbarWrap">
+    <div class="container navbar-container">
+
+      <!-- Brand Logo -->
+      <div class="brand-logo-wrap">
+        <a href="index.html#home" class="brand-logo" aria-label="EdyFi Home">
+          <img src="assets/edyfi-logo-nav.png" alt="EdyFi" class="brand-logo-img">
+        </a>
+      </div>
+
+      <!-- Main Navigation Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <!-- Services Dropdown with Portals Option -->
+                    <li class="nav-item-dropdown">
+            <a href="services.html" class="nav-link">
+              Services
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="service-detail.html?service=website" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="nav-drop-text">Free Institutional Website</span>
+              </a>
+              <a href="service-detail.html?service=setup" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Implementation &amp; Setup</span>
+              </a>
+              <a href="service-detail.html?service=training" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="nav-drop-text">Dedicated Training Sessions</span>
+              </a>
+              <a href="service-detail.html?service=customization" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                <span class="nav-drop-text">Customization per Requirement</span>
+              </a>
+              <a href="service-detail.html?service=migration" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                <span class="nav-drop-text">Data Migration &amp; Assistance</span>
+              </a>
+              <a href="service-detail.html?service=support" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="nav-drop-text">Dedicated Support &amp; Helpdesk</span>
+              </a>
+              <a href="portal-detail.html" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Purpose-Built Portals</span>
+              </a>
+            </div>
+          </li>
+
+          <!-- Features Dropdown -->
+          <li class="nav-item-dropdown">
+            <a href="features.html" class="nav-link">
+              Features
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="feature-detail.html?category=Academic+%26+Core" class="nav-dropdown-item"><span class="nav-drop-text">Academic &amp; Core</span></a>
+              <a href="feature-detail.html?category=HR+%26+Faculty" class="nav-dropdown-item"><span class="nav-drop-text">HR &amp; Faculty</span></a>
+              <a href="feature-detail.html?category=Finance+%26+Accounts" class="nav-dropdown-item"><span class="nav-drop-text">Finance &amp; Accounts</span></a>
+              <a href="feature-detail.html?category=Operations+%26+Admin" class="nav-dropdown-item"><span class="nav-drop-text">Operations &amp; Admin</span></a>
+              <a href="feature-detail.html?category=Communication" class="nav-dropdown-item"><span class="nav-drop-text">Communication &amp; Media</span></a>
+              <a href="feature-detail.html?category=Campus+Life" class="nav-dropdown-item"><span class="nav-drop-text">Campus Life</span></a>
+              <a href="feature-detail.html?category=Higher+Ed+%26+Career" class="nav-dropdown-item"><span class="nav-drop-text">Higher Ed &amp; Career</span></a>
+            </div>
+          </li>
+
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+              <!-- Right Action Items -->
+        <div class="nav-right-actions">
+
+          <a href="login.html" class="nav-btn-login">Login</a>
+          <a href="contact.html" class="nav-btn-demo specular-btn"><span>Start Trial</span></a>
+        </div></div>
+  </header>
+
+  <!-- ================= DEDICATED PORTAL DETAIL MAIN SECTION ================= -->
+  <main class="feature-detail-main">
+    <div class="container">
+
+      <!-- Breadcrumbs & Quick Switcher -->
+      <div class="detail-nav-top-row">
+        <nav class="detail-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="portal-detail.html">Portals</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="activePortalCrumb">Web Application Command Center</span>
+        </nav>
+
+        <a href="portal-detail.html" class="back-to-features-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Portals Overview</span>
+        </a>
+      </div>
+
+      <!-- In-Page Category Pill Switcher -->
+      <div class="detail-category-tabs-wrap">
+        <div class="detail-cat-tabs" id="portalCatTabs">
+          <button class="detail-cat-tab-btn active" data-portal-id="webapp">1. Web Application Command Center</button>
+          <button class="detail-cat-tab-btn" data-portal-id="teacher">2. Teaching Staff Mobile App</button>
+          <button class="detail-cat-tab-btn" data-portal-id="staff">3. Non-Teaching Staff &amp; Transport App</button>
+          <button class="detail-cat-tab-btn" data-portal-id="parent">4. Student &amp; Parent Mobile App</button>
+        </div>
+      </div>
+
+      <!-- ================= PORTAL 1: WEB APPLICATION COMMAND CENTER ================= -->
+      <section class="portal-detail-section active" id="sec-portal-webapp" data-portal="webapp">
+        <div class="portal-hero-showcase">
+          <div class="portal-hero-info">
+            <span class="portal-target-badge">🖥️ DESKTOP &amp; LAPTOP OPTIMIZED (1280PX+)</span>
+            <h2>Institutional Command Center</h2>
+            <p class="portal-hero-desc">
+              High-capacity institutional governance platform engineered for Trustees, Principals, CFOs, and Branch Administrators. Oversee 35+ ERP modules, manage branch hierarchies, and run real-time financial audits from a centralized cockpit.
+            </p>
+            <div class="portal-meta-grid">
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Primary Users</span>
+                <span class="portal-meta-value">Trustees, Principals, CFOs</span>
+              </div>
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Compliance</span>
+                <span class="portal-meta-value">CBSE, ICSE, NEP 2020</span>
+              </div>
+            </div>
+            <a href="contact.html" class="action-banner-btn" style="display:inline-flex;"><span>Request Administrator Demo</span></a>
+          </div>
+          <div class="portal-mockup-wrapper">
+            <img src="assets/webapp/webapp-dashboard.png?v=2" alt="EdyFi Web App Dashboard" class="portal-mockup-img">
+          </div>
+        </div>
+
+        <div class="portal-pillars-grid">
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+              <h3 class="pillar-card-title">Multi-Campus Governance</h3>
+            </div>
+            <p class="pillar-card-desc">Control multiple campuses, schools, and junior colleges under a single unified trust login with granular Role-Based Access Control (RBAC).</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div>
+              <h3 class="pillar-card-title">Tally ERP Bidirectional Sync</h3>
+            </div>
+            <p class="pillar-card-desc">Automatic two-way sync of fees collected, daily cash receipts, bank settlements, and expense journals with zero duplicate manual ledger entries.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <h3 class="pillar-card-title">1-Click Regulatory Audits</h3>
+            </div>
+            <p class="pillar-card-desc">Instantly export mandatory government and board formats compliant with CBSE OASIS, ICSE, State UDISE+, and NEP 2020 frameworks.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <h3 class="pillar-card-title">HR &amp; Biometric Payroll</h3>
+            </div>
+            <p class="pillar-card-desc">Sync biometric attendance machines directly with teacher salary generation, leave encashment calculations, and bank payment registers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PORTAL 2: TEACHING STAFF MOBILE APP ================= -->
+      <section class="portal-detail-section" id="sec-portal-teacher" data-portal="teacher">
+        <div class="portal-hero-showcase">
+          <div class="portal-hero-info">
+            <span class="portal-target-badge">📱 NATIVE IOS &amp; ANDROID SMARTPHONE APP</span>
+            <h2>Teaching Staff Mobile App</h2>
+            <p class="portal-hero-desc">
+              Designed specifically for classroom educators. Eliminates administrative paperwork so teachers spend 95% of their energy on instruction, student mentoring, and creative classroom engagement.
+            </p>
+            <div class="portal-meta-grid">
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Primary Users</span>
+                <span class="portal-meta-value">Class &amp; Subject Teachers</span>
+              </div>
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Roll Call Speed</span>
+                <span class="portal-meta-value">Under 30 Seconds</span>
+              </div>
+            </div>
+            <a href="contact.html" class="action-banner-btn" style="display:inline-flex;"><span>Explore Educator Features</span></a>
+          </div>
+          <div class="portal-mockup-wrapper">
+            <img src="assets/teaching-staff-app.png" alt="Teaching Staff Mobile App" class="portal-mockup-img" style="max-height: 480px;">
+          </div>
+        </div>
+
+        <div class="portal-pillars-grid">
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <h3 class="pillar-card-title">30-Sec Classroom Attendance</h3>
+            </div>
+            <p class="pillar-card-desc">Rapid touch-based daily attendance with immediate automated SMS and WhatsApp absentee triggers delivered to guardians.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+              <h3 class="pillar-card-title">Gradebook &amp; NEP 2020 HPC</h3>
+            </div>
+            <p class="pillar-card-desc">Enter unit test, midterm, and co-scholastic rubric evaluations directly from mobile. Generates competency-based radar progress charts.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h3 class="pillar-card-title">Homework &amp; Study Notes</h3>
+            </div>
+            <p class="pillar-card-desc">Publish daily assignments, attach PDF study worksheets, track syllabus pacing percentage, and distribute recorded lectures.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="portal-pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h3 class="pillar-card-title">Educator Workstation</h3>
+            </div>
+            <p class="pillar-card-desc">Personal schedule, substitution duty push notifications, 1-tap mobile leave requests, and monthly digital payslip downloads.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PORTAL 3: NON-TEACHING STAFF & TRANSPORT APP ================= -->
+      <section class="portal-detail-section" id="sec-portal-staff" data-portal="staff">
+        <div class="portal-hero-showcase">
+          <div class="portal-hero-info">
+            <span class="portal-target-badge">🚌 RUGGED &amp; HIGH-CONTRAST MOBILE WORKFLOWS</span>
+            <h2>Non-Teaching Staff &amp; Transport App</h2>
+            <p class="portal-hero-desc">
+              Engineered for real-world physical operations. Optimizes student physical safety, live fleet telematics, RFID campus gate access, hostel curfews, and maintenance dispatching.
+            </p>
+            <div class="portal-meta-grid">
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Primary Users</span>
+                <span class="portal-meta-value">Drivers, Security Guards, Wardens</span>
+              </div>
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Fleet Tracking</span>
+                <span class="portal-meta-value">Real-Time GPS Telematics</span>
+              </div>
+            </div>
+            <a href="contact.html" class="action-banner-btn" style="display:inline-flex;"><span>Explore Operations App</span></a>
+          </div>
+          <div class="portal-mockup-wrapper">
+            <!-- 60FPS Hardware-Accelerated Bus Telematics Video & Telemetry -->
+            <div class="portal-preview-graphic staff-preview" style="max-width: 500px; margin: 0 auto;">
+              <img src="assets/non-teaching-staff-app.png?v=3.1" alt="EdyFi Non-Teaching Staff Mobile Application" class="portal-real-mockup-img hd-app-img" loading="lazy">
+            </div>
+        </div>
+
+        <div class="portal-pillars-grid">
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+              <h3 class="pillar-card-title">Live GPS Bus Telematics</h3>
+            </div>
+            <p class="pillar-card-desc">Driver app broadcasts real-time GPS coordinates, stop-by-stop passenger roll calls, and safe student drop confirmations.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3 class="pillar-card-title">Gate Security &amp; RFID</h3>
+            </div>
+            <p class="pillar-card-desc">UHF RFID student card scanning at gate, visitor badge printing via thermal Bluetooth, and instant parent emergency gate-pass verification.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+              <h3 class="pillar-card-title">Hostel &amp; Night Outpasses</h3>
+            </div>
+            <p class="pillar-card-desc">Parent OTP verified weekend leave outpasses, biometric curfew attendance registers, and mess meal token verification.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+              <h3 class="pillar-card-title">Asset &amp; Facility Helpdesk</h3>
+            </div>
+            <p class="pillar-card-desc">Scan asset QR codes to log electrical/plumbing maintenance issues and track resolution timelines across campus wings.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PORTAL 4: STUDENT & PARENT MOBILE APP ================= -->
+      <section class="portal-detail-section" id="sec-portal-parent" data-portal="parent">
+        <div class="portal-hero-showcase">
+          <div class="portal-hero-info">
+            <span class="portal-target-badge">👨‍👩‍👧 NATIVE IOS &amp; ANDROID SMARTPHONE APP</span>
+            <h2>Student &amp; Parent Mobile App</h2>
+            <p class="portal-hero-desc">
+              Total peace of mind for families. Parents track their child's live school bus, pay fees with 1-click UPI, inspect homework, review digital report cards, and communicate directly with teachers.
+            </p>
+            <div class="portal-meta-grid">
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Primary Users</span>
+                <span class="portal-meta-value">Parents &amp; Students (KG to PG)</span>
+              </div>
+              <div class="portal-meta-item">
+                <span class="portal-meta-label">Fee Payments</span>
+                <span class="portal-meta-value">Instant UPI &amp; GST Receipts</span>
+              </div>
+            </div>
+            <a href="contact.html" class="action-banner-btn" style="display:inline-flex;"><span>Request Parent App Demo</span></a>
+          </div>
+          <div class="portal-mockup-wrapper">
+            <img src="assets/student-parent-app.png" alt="Student & Parent Mobile App" class="portal-mockup-img" style="max-height: 480px;">
+          </div>
+        </div>
+
+        <div class="portal-pillars-grid">
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+              <h3 class="pillar-card-title">Live Bus Radar &amp; ETA Alerts</h3>
+            </div>
+            <p class="pillar-card-desc">Live map vehicle tracking with real-time ETA countdowns and automated perimeter alerts when the bus is 500m from your stop.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <h3 class="pillar-card-title">1-Click UPI Fee Payments</h3>
+            </div>
+            <p class="pillar-card-desc">Pay term and transport fees via Google Pay, PhonePe, Paytm, or Credit Card with instant downloadable GST receipts.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <h3 class="pillar-card-title">NEP 2020 Holistic Progress</h3>
+            </div>
+            <p class="pillar-card-desc">Interactive multi-dimensional competency radar charts, daily attendance percentage, and exam datesheets at your fingertips.</p>
+          </div>
+
+          <div class="portal-pillar-card">
+            <div class="pillar-card-head">
+              <div class="pillar-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h3 class="pillar-card-title">Secure Parent-Teacher Chat</h3>
+            </div>
+            <p class="pillar-card-desc">Direct 2-way messaging without revealing personal teacher phone numbers, plus slot-booked virtual 1-on-1 PTM video calls.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/main.js?v=3.4"></script>
+  <script>
+    // In-page Tab Switcher for Portals
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabBtns = document.querySelectorAll('.detail-cat-tab-btn[data-portal-id]');
+      const portalSections = document.querySelectorAll('.portal-detail-section');
+      const activeCrumb = document.getElementById('activePortalCrumb');
+
+      function switchPortal(portalId) {
+        if (!portalId) return;
+
+        let targetFound = false;
+        portalSections.forEach(sec => {
+          if (sec.getAttribute('data-portal') === portalId) {
+            sec.classList.add('active');
+            targetFound = true;
+          } else {
+            sec.classList.remove('active');
+          }
+        });
+
+        if (targetFound) {
+          tabBtns.forEach(btn => {
+            if (btn.getAttribute('data-portal-id') === portalId) {
+              btn.classList.add('active');
+              if (activeCrumb) {
+                activeCrumb.textContent = btn.textContent;
+              }
+            } else {
+              btn.classList.remove('active');
+            }
+          });
+
+          // Update URL without reload
+          if (window.history.replaceState) {
+            window.history.replaceState(null, null, `portal-detail.html?portal=${portalId}`);
+          }
+        }
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pId = btn.getAttribute('data-portal-id');
+          switchPortal(pId);
+        });
+      });
+
+      // Check URL parameters on load
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqPortal = urlParams.get('portal');
+      if (reqPortal) {
+        switchPortal(reqPortal);
+      }
+    });
+  </script>
+  <!-- Floating Glass WhatsApp Connect Badge -->
+  <a href="https://wa.me/919999999999?text=Hello%20Edyfi,%20I%20would%20like%20to%20learn%20more%20about%20your%20campus%20management%20solutions" target="_blank" rel="noopener noreferrer" class="glass-floating-wa" aria-label="Chat with Edyfi Team on WhatsApp">
+    <div class="floating-wa-bubble">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.65L5.27 16.62L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.95 7.15C8.76 7.15 8.46 7.22 8.21 7.49C7.96 7.76 7.25 8.42 7.25 9.77C7.25 11.12 8.23 12.42 8.37 12.61C8.51 12.8 10.3 15.54 13.04 16.73C13.69 17.01 14.19 17.18 14.59 17.3C15.25 17.52 15.84 17.48 16.32 17.41C16.85 17.33 17.95 16.74 18.18 16.09C18.41 15.43 18.41 14.88 18.34 14.76C18.27 14.64 18.08 14.57 17.8 14.43C17.52 14.29 16.14 13.61 15.89 13.52C15.63 13.42 15.45 13.38 15.26 13.66C15.08 13.94 14.55 14.57 14.39 14.76C14.23 14.94 14.07 14.97 13.79 14.83C13.51 14.69 12.61 14.39 11.55 13.45C10.72 12.71 10.16 11.8 10.02 11.55C9.88 11.3 10.01 11.17 10.15 11.03C10.27 10.91 10.42 10.72 10.56 10.56C10.7 10.39 10.75 10.28 10.84 10.09C10.93 9.91 10.89 9.75 10.82 9.61C10.75 9.47 10.2 8.12 9.97 7.57C9.75 7.03 9.52 7.11 9.35 7.1C9.19 7.09 9.01 7.15 8.95 7.15Z"/>
+      </svg>
+    </div>
+    <div class="floating-wa-text">
+      <span class="floating-wa-label">WhatsApp Us</span>
+      <span class="floating-wa-status">Instant Help</span>
+    </div>
+  </a>
+
+  <!-- Ambient Moving Background: graduation caps, books, pencils, backpack, globe, bell, ruler, atom & faded campus skyline -->
+  <div class="edu-ambient-bg" aria-hidden="true">
+    <svg class="ambient-edu-item item-cap-1" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <svg class="ambient-edu-item item-book-1" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <svg class="ambient-edu-item item-pencil" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><line x1="18" y1="2" x2="22" y2="6"/><path d="M7.5 20.5 19 9l-4-4L3.5 16.5 2 22z"/></svg>
+    <svg class="ambient-edu-item item-backpack" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><rect x="4" y="8" width="16" height="14" rx="4"/><path d="M8 8V4a4 4 0 0 1 8 0v4"/><line x1="4" y1="14" x2="20" y2="14"/></svg>
+    <svg class="ambient-edu-item item-globe" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <svg class="ambient-edu-item item-bell" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.45"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <svg class="ambient-edu-item item-ruler" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m14.5 3.5 2 2"/><path d="m11.5 6.5 2 2"/><path d="m8.5 9.5 2 2"/><path d="m5.5 12.5 2 2"/></svg>
+    <svg class="ambient-edu-item item-atom" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="2.5" fill="#6366f1"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/></svg>
+  </div>
+  <div class="campus-skyline-faded" aria-hidden="true"></div>
+
+</body>
+
+</html>

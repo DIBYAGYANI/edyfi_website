@@ -1,0 +1,720 @@
+/* ==========================================================================
+   EDY HERO MULTI-SLIDE ANIMATION COMPONENT (7 SLIDES, SVG CHARACTERS & CONTROLS)
+   Prefix: edy-
+   ========================================================================== */
+
+:root {
+  --edy-blue: #1673C4;
+  --edy-blue-light: rgba(22, 115, 196, 0.12);
+  --edy-blue-glow: rgba(22, 115, 196, 0.35);
+  --edy-border: #E2E8F0;
+  --edy-card-bg: rgba(255, 255, 255, 0.94);
+  --edy-text-dark: #0F172A;
+  --edy-text-muted: #64748B;
+}
+
+/* Outer Container - 560px on Desktop, Centered, Fully Visible */
+.edy-hero-panel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  perspective: 1200px;
+  user-select: none;
+}
+
+/* Glass Panel Stage */
+.edy-hero-glass-stage {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: var(--edy-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--edy-border);
+  border-radius: 28px;
+  box-shadow: 
+    0 24px 60px -12px rgba(15, 23, 42, 0.14),
+    0 4px 16px rgba(22, 115, 196, 0.08),
+    inset 0 1px 1px #ffffff;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.edy-hero-glass-stage:hover {
+  box-shadow: 
+    0 32px 75px -12px rgba(22, 115, 196, 0.22),
+    0 8px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px #ffffff;
+}
+
+/* Sample Data Label */
+.edy-sample-data-badge {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--edy-text-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.edy-sample-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--edy-blue);
+}
+
+/* Slide Container */
+.edy-slides-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Individual Slide */
+.edy-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(10px);
+  transform: scale(0.94) translateY(12px);
+  transition: 
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.edy-slide.edy-active-slide {
+  opacity: 1;
+  visibility: visible;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+/* Backdrop Rotating Dashed Halo & Soft Circle */
+.edy-halo-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.edy-soft-circle {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 115, 196, 0.16) 0%, rgba(22, 115, 196, 0.03) 70%, transparent 100%);
+  filter: blur(12px);
+}
+
+.edy-rotating-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(22, 115, 196, 0.35);
+  animation: edyRotateRing 30s linear infinite;
+}
+
+@keyframes edyRotateRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Semi-realistic SVG Characters (breathing, eye blinking, head movement) */
+.edy-character-wrap {
+  position: relative;
+  width: 260px;
+  height: 340px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.edy-char-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Breathing animation */
+.edy-breathe-body {
+  animation: edyBreathe 4s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes edyBreathe {
+  0% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.018, 1.012) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* Subtle head tilt motion */
+.edy-sway-head {
+  animation: edyHeadTilt 5s ease-in-out infinite alternate;
+  transform-origin: center 120px;
+}
+
+@keyframes edyHeadTilt {
+  0% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.2deg); }
+  100% { transform: rotate(-1.5deg); }
+}
+
+/* Realistic eye blinking */
+.edy-eye-blink {
+  animation: edyBlink 4.2s infinite;
+  transform-origin: center;
+}
+
+@keyframes edyBlink {
+  0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+  48%, 98% { transform: scaleY(0.08); }
+}
+
+/* Floating Pop-in Spec Cards */
+.edy-pop-card {
+  position: absolute;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(22, 115, 196, 0.22);
+  box-shadow: 
+    0 12px 28px -4px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edy-active-slide .edy-pop-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Sequential Stagger */
+.edy-active-slide .edy-card-delay-1 { transition-delay: 0.18s; animation: edyFloatAmbient 4s ease-in-out 0.8s infinite alternate; }
+.edy-active-slide .edy-card-delay-2 { transition-delay: 0.36s; animation: edyFloatAmbientRev 4.5s ease-in-out 1s infinite alternate; }
+.edy-active-slide .edy-card-delay-3 { transition-delay: 0.54s; animation: edyFloatAmbient 4.8s ease-in-out 1.2s infinite alternate; }
+
+@keyframes edyFloatAmbient {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-7px); }
+}
+
+@keyframes edyFloatAmbientRev {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(7px); }
+}
+
+.edy-card-icon-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--edy-blue-light);
+  color: var(--edy-blue);
+  flex-shrink: 0;
+}
+
+.edy-card-icon-bubble.green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+}
+
+.edy-card-icon-bubble.purple {
+  background: rgba(147, 51, 234, 0.12);
+  color: #9333ea;
+}
+
+.edy-card-icon-bubble.amber {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.edy-card-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.edy-card-title {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--edy-text-dark);
+}
+
+.edy-card-subtitle {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--edy-text-muted);
+}
+
+/* Card Placements to avoid face/content overlap */
+.edy-pos-top-left { top: 38px; left: 18px; }
+.edy-pos-top-right { top: 38px; right: 18px; }
+.edy-pos-mid-left { top: 180px; left: 14px; }
+.edy-pos-mid-right { top: 175px; right: 14px; }
+.edy-pos-bottom-left { bottom: 28px; left: 18px; }
+.edy-pos-bottom-right { bottom: 28px; right: 18px; }
+
+/* Progress Rings */
+.edy-ring-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.edy-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.edy-ring-bg {
+  stroke: #e2e8f0;
+  stroke-width: 3.5;
+  fill: none;
+}
+
+.edy-ring-bar {
+  stroke: var(--edy-blue);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.edy-active-slide .edy-ring-bar {
+  stroke-dashoffset: 22; /* 78% fill */
+}
+
+.edy-active-slide .edy-ring-bar.high {
+  stroke-dashoffset: 10; /* 90% fill */
+}
+
+.edy-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--edy-blue);
+}
+
+/* Slide 1 Dashboard Grid Stage */
+.edy-dash-stage {
+  position: relative;
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 4;
+}
+
+.edy-dash-tiles-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.edy-dash-tile {
+  background: #ffffff;
+  border: 1px solid var(--edy-border);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.edy-tile-num {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: var(--edy-blue);
+}
+
+.edy-tile-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--edy-text-muted);
+  text-transform: uppercase;
+}
+
+/* Growing Bar Chart */
+.edy-dash-chart-card {
+  background: #ffffff;
+  border: 1px solid var(--edy-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+}
+
+.edy-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.edy-chart-title {
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: var(--edy-text-dark);
+}
+
+.edy-chart-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.edy-bars-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 90px;
+  padding: 0 8px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.edy-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.edy-bar {
+  width: 24px;
+  height: 0;
+  background: linear-gradient(180deg, #38bdf8 0%, var(--edy-blue) 100%);
+  border-radius: 6px 6px 0 0;
+  transition: height 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.edy-active-slide .edy-bar-1 { height: 45px; }
+.edy-active-slide .edy-bar-2 { height: 68px; }
+.edy-active-slide .edy-bar-3 { height: 55px; }
+.edy-active-slide .edy-bar-4 { height: 82px; }
+.edy-active-slide .edy-bar-5 { height: 72px; }
+
+.edy-bar-label {
+  font-size: 0.65rem;
+  color: var(--edy-text-muted);
+  font-weight: 600;
+}
+
+/* Slide 4 Confetti Effect */
+.edy-confetti-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.edy-confetti-particle {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0.85;
+  animation: edyConfettiFall 3.2s linear infinite;
+}
+
+@keyframes edyConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(480px) rotate(720deg); opacity: 0; }
+}
+
+/* Slide 6 Bus Radar Animation */
+.edy-moving-bus-road {
+  position: relative;
+  width: 140px;
+  height: 16px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  border-bottom: 2px dashed #94a3b8;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.edy-moving-bus-icon {
+  position: absolute;
+  top: -1px;
+  left: -20px;
+  font-size: 14px;
+  animation: edyBusDrive 3.4s linear infinite;
+}
+
+@keyframes edyBusDrive {
+  0% { left: -20px; }
+  100% { left: 145px; }
+}
+
+/* Slide 7 Orbiting Logo Center */
+.edy-orbit-center-card {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.edy-center-white-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--edy-border);
+  box-shadow: 0 16px 36px -6px rgba(22, 115, 196, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: edyPopCircle 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes edyPopCircle {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.edy-center-logo-img {
+  width: 72px;
+  height: auto;
+}
+
+/* Orbit Track & Nodes */
+.edy-orbit-track {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(22, 115, 196, 0.3);
+  animation: edyRotateRing 20s linear infinite;
+}
+
+.edy-orbit-node {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--edy-border);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--edy-blue);
+  /* Counter-rotate to stay upright */
+  animation: edyCounterRotate 20s linear infinite;
+}
+
+@keyframes edyCounterRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+.edy-orbit-node.n1 { top: -22px; left: calc(50% - 22px); }
+.edy-orbit-node.n2 { top: calc(50% - 22px); right: -22px; }
+.edy-orbit-node.n3 { bottom: -22px; left: calc(50% - 22px); }
+.edy-orbit-node.n4 { top: calc(50% - 22px); left: -22px; }
+
+.edy-orbit-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--edy-blue);
+  letter-spacing: 0.02em;
+}
+
+/* Vertical / Mobile Controls */
+.edy-controls-wrap {
+  position: absolute;
+  top: 50%;
+  right: -58px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+}
+
+.edy-ctrl-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--edy-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--edy-text-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.edy-ctrl-btn:hover {
+  border-color: var(--edy-blue);
+  color: var(--edy-blue);
+  transform: scale(1.08);
+}
+
+.edy-ctrl-btn.edy-ctrl-active {
+  background: var(--edy-blue);
+  border-color: var(--edy-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--edy-blue-glow);
+}
+
+/* Filling Progress Ring on Active Button */
+.edy-btn-progress-ring {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+}
+
+.edy-btn-progress-circle {
+  stroke: var(--edy-blue);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+}
+
+.edy-ctrl-active .edy-btn-progress-circle {
+  animation: edyFillProgress 3.6s linear infinite;
+}
+
+@keyframes edyFillProgress {
+  0% { stroke-dashoffset: 120; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Pause/Play Button */
+.edy-pause-play-btn {
+  margin-top: 6px;
+  background: rgba(15, 23, 42, 0.05);
+  border-color: transparent;
+}
+
+.edy-pause-play-btn:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: var(--edy-text-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 991px) {
+  .edy-hero-panel-wrapper {
+    max-width: 100%;
+    margin-top: 2.5rem;
+  }
+  .edy-hero-glass-stage {
+    height: 440px;
+    border-radius: 22px;
+  }
+  .edy-controls-wrap {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .edy-pos-top-left { top: 28px; left: 10px; }
+  .edy-pos-top-right { top: 28px; right: 10px; }
+  .edy-pos-bottom-left { bottom: 16px; left: 10px; }
+  .edy-pos-bottom-right { bottom: 16px; right: 10px; }
+  .edy-dash-stage { width: 92%; }
+}
+
+@media (max-width: 500px) {
+  .edy-hero-glass-stage {
+    height: 420px;
+  }
+  .edy-character-wrap {
+    width: 210px;
+    height: 290px;
+  }
+  .edy-pop-card {
+    padding: 7px 10px;
+  }
+  .edy-card-title {
+    font-size: 0.75rem;
+  }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .edy-rotating-ring,
+  .edy-breathe-body,
+  .edy-sway-head,
+  .edy-eye-blink,
+  .edy-confetti-particle,
+  .edy-moving-bus-icon,
+  .edy-orbit-track,
+  .edy-orbit-node,
+  .edy-btn-progress-circle {
+    animation: none !important;
+  }
+  .edy-slide {
+    transition: opacity 0.3s ease !important;
+  }
+}

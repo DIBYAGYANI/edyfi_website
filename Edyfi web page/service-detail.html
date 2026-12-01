@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Details &amp; Enablement Solutions — EdyFi</title>
+  <meta name="description"
+    content="In-depth specifications for EdyFi institutional enablement services: Free Institutional Websites, Implementation & Setup, 3-5 Training Sessions, Customization, Data Migration, and Dedicated Support.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=16.0">
+
+  <style>
+    /* Service Detail Page Specific Enhancements */
+    .service-detail-section {
+      display: none;
+      animation: fadeInService 0.35s ease forwards;
+    }
+
+    .service-detail-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInService {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .service-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-spec-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(88, 170, 243, 0.2);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .service-spec-card:hover {
+      border-color: var(--azure-wave-blue, #4C6FF0);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(45, 141, 228, 0.12);
+    }
+
+    .spec-card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .spec-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(45, 141, 228, 0.09);
+      color: var(--azure-wave-blue, #4C6FF0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spec-card-title {
+      font-family: var(--font-display, 'Outfit', sans-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0A2340;
+      margin: 0;
+    }
+
+    .spec-card-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .spec-bullets-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .spec-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .spec-bullet-item svg {
+      color: var(--azure-wave-blue, #4C6FF0);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Process Roadmap */
+    .process-roadmap-box {
+      background: linear-gradient(135deg, #F8FAFC 0%, #F0F6FC 100%);
+      border: 1.5px solid rgba(88, 170, 243, 0.25);
+      border-radius: 20px;
+      padding: 2.25rem 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .roadmap-heading {
+      font-family: var(--font-display, 'Outfit', sans-serif);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0A2340;
+      margin-bottom: 0.5rem;
+    }
+
+    .roadmap-sub {
+      font-size: 0.95rem;
+      color: #64748B;
+      margin-bottom: 2rem;
+    }
+
+    .roadmap-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .roadmap-step-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 14px;
+      padding: 1.4rem;
+      position: relative;
+    }
+
+    .roadmap-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--azure-wave-blue, #4C6FF0);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .roadmap-step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0A2340;
+      margin-bottom: 0.4rem;
+    }
+
+    .roadmap-step-desc {
+      font-size: 0.85rem;
+      color: #64748B;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Stakeholder Impact Box */
+    .stakeholder-impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .impact-pill-card {
+      background: #FFFFFF;
+      border-left: 4px solid var(--azure-wave-blue, #4C6FF0);
+      border-radius: 0 14px 14px 0;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .impact-pill-card h5 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0A2340;
+      margin-bottom: 0.35rem;
+    }
+
+    .impact-pill-card p {
+      font-size: 0.86rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Service Action Banner */
+    .service-action-banner {
+      background: linear-gradient(135deg, #0A2340 0%, #1A4474 100%);
+      border-radius: 20px;
+      padding: 2.5rem 3rem;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .action-banner-text h3 {
+      font-family: var(--font-display, 'Outfit', sans-serif);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .action-banner-text p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .action-banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--azure-wave-blue, #4C6FF0);
+      color: #FFFFFF;
+      padding: 0.85rem 1.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(45, 141, 228, 0.35);
+      flex-shrink: 0;
+    }
+
+    .action-banner-btn:hover {
+      background: #1A74CA;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(45, 141, 228, 0.45);
+    }
+  </style>
+  <link rel="stylesheet" href="css/glass-concept.css">
+</head>
+
+<body style="background-color: var(--bg-sky-ice, #F0F6FC);">
+
+  <!-- ================= HEADER NAVIGATION ================= -->
+  <header class="header-nav-wrap" id="navbarWrap">
+    <div class="container navbar-container">
+
+      <!-- Brand Logo -->
+      <div class="brand-logo-wrap">
+        <a href="index.html#home" class="brand-logo" aria-label="EdyFi Home">
+          <img src="assets/edyfi-logo-nav.png" alt="EdyFi" class="brand-logo-img">
+        </a>
+      </div>
+
+      <!-- Main Navigation Menu -->
+      <nav>
+        <ul class="nav-menu">
+          <!-- Services Dropdown with Portals Option -->
+                    <li class="nav-item-dropdown">
+            <a href="services.html" class="nav-link">
+              Services
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="service-detail.html?service=website" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="nav-drop-text">Free Institutional Website</span>
+              </a>
+              <a href="service-detail.html?service=setup" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Implementation &amp; Setup</span>
+              </a>
+              <a href="service-detail.html?service=training" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="nav-drop-text">Dedicated Training Sessions</span>
+              </a>
+              <a href="service-detail.html?service=customization" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                <span class="nav-drop-text">Customization per Requirement</span>
+              </a>
+              <a href="service-detail.html?service=migration" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                <span class="nav-drop-text">Data Migration &amp; Assistance</span>
+              </a>
+              <a href="service-detail.html?service=support" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="nav-drop-text">Dedicated Support &amp; Helpdesk</span>
+              </a>
+              <a href="portal-detail.html" class="nav-dropdown-item">
+                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                <span class="nav-drop-text">Purpose-Built Portals</span>
+              </a>
+            </div>
+          </li>
+
+          <!-- Features Dropdown -->
+          <li class="nav-item-dropdown">
+            <a href="features.html" class="nav-link">
+              Features
+              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="feature-detail.html?category=Academic+%26+Core" class="nav-dropdown-item"><span class="nav-drop-text">Academic &amp; Core</span></a>
+              <a href="feature-detail.html?category=HR+%26+Faculty" class="nav-dropdown-item"><span class="nav-drop-text">HR &amp; Faculty</span></a>
+              <a href="feature-detail.html?category=Finance+%26+Accounts" class="nav-dropdown-item"><span class="nav-drop-text">Finance &amp; Accounts</span></a>
+              <a href="feature-detail.html?category=Operations+%26+Admin" class="nav-dropdown-item"><span class="nav-drop-text">Operations &amp; Admin</span></a>
+              <a href="feature-detail.html?category=Communication" class="nav-dropdown-item"><span class="nav-drop-text">Communication &amp; Media</span></a>
+              <a href="feature-detail.html?category=Campus+Life" class="nav-dropdown-item"><span class="nav-drop-text">Campus Life</span></a>
+              <a href="feature-detail.html?category=Higher+Ed+%26+Career" class="nav-dropdown-item"><span class="nav-drop-text">Higher Ed &amp; Career</span></a>
+            </div>
+          </li>
+
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+              <!-- Right Action Items -->
+        <div class="nav-right-actions">
+
+          <a href="login.html" class="nav-btn-login">Login</a>
+          <a href="contact.html" class="nav-btn-demo specular-btn"><span>Start Trial</span></a>
+        </div></div>
+  </header>
+
+  <!-- ================= DEDICATED SERVICE DETAIL SECTION ================= -->
+  <main class="feature-detail-main">
+    <div class="container">
+
+      <!-- Breadcrumbs & Quick Switcher -->
+      <div class="detail-nav-top-row">
+        <nav class="detail-breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <a href="services.html">Services</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current" id="activeServiceCrumb">Free Institutional Website</span>
+        </nav>
+
+        <a href="services.html" class="back-to-features-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Services Overview</span>
+        </a>
+      </div>
+
+      <!-- In-Page Category Pill Switcher -->
+      <div class="detail-category-tabs-wrap">
+        <div class="detail-cat-tabs" id="serviceCatTabs">
+          <button class="detail-cat-tab-btn active" data-service-id="website">Free Institutional Website</button>
+          <button class="detail-cat-tab-btn" data-service-id="setup">Implementation &amp; Setup</button>
+          <button class="detail-cat-tab-btn" data-service-id="training">3-5 Dedicated Training Sessions</button>
+          <button class="detail-cat-tab-btn" data-service-id="customization">Customization as Per Requirement</button>
+          <button class="detail-cat-tab-btn" data-service-id="migration">Data Migration &amp; Assistance</button>
+          <button class="detail-cat-tab-btn" data-service-id="support">Dedicated Support &amp; Assistance</button>
+        </div>
+      </div>
+
+      <!-- ================= SERVICE 1: FREE INSTITUTIONAL WEBSITE ================= -->
+      <section class="service-detail-section active" id="sec-service-website" data-service="website">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">COMPLIMENTARY DELIVERABLE</span>
+          <h1 class="detail-main-title">Free Institutional Website</h1>
+          <p class="detail-sub-desc">Your Institution's Website — On Us. We build and launch a modern, high-converting, mobile-responsive official digital portal that reflects your heritage, attracts admissions, and establishes trust.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Complimentary Setup</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Custom Branding</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ 100% Mobile Ready</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <h3 class="spec-card-title">Brand Identity &amp; Modern UI</h3>
+            </div>
+            <p class="spec-card-desc">Bespoke design incorporating your school's logo, color palette, motto, and campus culture with clean typography.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Custom color grading matching institution uniform and logo</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Leadership address message (Principal &amp; Chairman desk)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Vision, mission, and accreditation showcase</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h3 class="spec-card-title">Academic &amp; Course Directory</h3>
+            </div>
+            <p class="spec-card-desc">Structured program listings from Kindergarten to Higher Ed with syllabi, faculty highlights, and extracurriculars.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Stream &amp; subject combination listings</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Co-curricular sports, arts, and STEM club showcases</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Mandatory board compliance disclosure pages</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+              <h3 class="spec-card-title">Admissions &amp; Lead Inquiries</h3>
+            </div>
+            <p class="spec-card-desc">Convert visiting prospective parents into verified inquiries with fast online registration forms connected to your ERP.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Direct lead sync into EdyFi Admission CRM</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Instant SMS/WhatsApp acknowledgement to parents</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Fee prospectus and downloadable school brochure</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <h3 class="spec-card-title">Photo Gallery &amp; Virtual Tour</h3>
+            </div>
+            <p class="spec-card-desc">Showcase labs, athletic fields, smart classrooms, libraries, auditoriums, and hostel facilities in high definition.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Categorized albums (Sports Day, Annual Day, Science Fair)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Fast CDN image compression for zero-lag mobile loading</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>YouTube and video embedding support</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-roadmap-box">
+          <h3 class="roadmap-heading">How We Launch Your Website in 4 Steps</h3>
+          <p class="roadmap-sub">A hassle-free, turnkey process completely executed by EdyFi's creative and technical engineers.</p>
+          <div class="roadmap-steps-grid">
+            <div class="roadmap-step-card">
+              <div class="roadmap-step-num">1</div>
+              <h4 class="roadmap-step-title">Content &amp; Asset Handover</h4>
+              <p class="roadmap-step-desc">Share your existing school photos, logos, prospectus, and fee details via our simple onboarding form.</p>
+            </div>
+            <div class="roadmap-step-card">
+              <div class="roadmap-step-num">2</div>
+              <h4 class="roadmap-step-title">Design &amp; Layout Build</h4>
+              <p class="roadmap-step-desc">Our design team creates a tailored visual theme reflecting your school identity with full mobile responsiveness.</p>
+            </div>
+            <div class="roadmap-step-card">
+              <div class="roadmap-step-num">3</div>
+              <h4 class="roadmap-step-title">Principal Review &amp; Edits</h4>
+              <p class="roadmap-step-desc">Preview the staging site directly with school leadership. We implement all revisions and approvals promptly.</p>
+            </div>
+            <div class="roadmap-step-card">
+              <div class="roadmap-step-num">4</div>
+              <h4 class="roadmap-step-title">Domain Pointing &amp; Live Launch</h4>
+              <p class="roadmap-step-desc">We connect your official domain name with free SSL security certificate and activate live search indexing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Ready to Launch Your Free Institutional Website?</h3>
+            <p>Included at zero cost with your EdyFi onboarding package. Build digital trust today.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Request Website Consultation</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= SERVICE 2: IMPLEMENTATION & SETUP ================= -->
+      <section class="service-detail-section" id="sec-service-setup" data-service="setup">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">ARCHITECTURE &amp; DEPLOYMENT</span>
+          <h1 class="detail-main-title">Implementation &amp; Setup</h1>
+          <p class="detail-sub-desc">Setup Designed Around Your Institution. We customize EdyFi according to your specific structure, academic workflows, departments, grading policies, and operational rules.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Multi-Campus Setup</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ RBAC Permissions</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Zero Class Disruption</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              <h3 class="spec-card-title">Academic Hierarchy Setup</h3>
+            </div>
+            <p class="spec-card-desc">Precise digital replication of your academic years, terms, classes, sections, wings, and specialized subject streams.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-curriculum support (CBSE, ICSE, IB, State Boards)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Elective and optional subject allocation rules</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Branch and multi-campus tenant governance</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <h3 class="spec-card-title">Timetable &amp; Schedule Rules</h3>
+            </div>
+            <p class="spec-card-desc">Configure periods, break slots, assembly timings, and teacher workload caps with automated clash-prevention algorithms.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Teacher workload balancing and maximum consecutive periods</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Special lab, library, and sports period sharing matrices</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>1-click automatic teacher substitution workflow</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div>
+              <h3 class="spec-card-title">Fee Slabs &amp; Finance Config</h3>
+            </div>
+            <p class="spec-card-desc">Complete digitization of your institutional fee structures, installment calendars, concession rules, and late fines.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Monthly, quarterly, and annual payment installment slabs</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Sibling, staff, and merit scholarship concession automation</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Integrated online payment gateway (UPI, Cards, NetBanking)</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3 class="spec-card-title">Role-Based Access Control</h3>
+            </div>
+            <p class="spec-card-desc">Fine-grained permission security ensuring staff, teachers, accountants, and administrators access only authorized data.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Strict separation of student financial records from teaching staff</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Principal approval triggers for report cards and transfers</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Immutable audit logging for critical data edits and deletions</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Schedule Your Institution Setup Briefing</h3>
+            <p>Our implementation architects will audit your workflows and prepare your custom tenant.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Schedule Setup Briefing</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= SERVICE 3: 3-5 DEDICATED TRAINING SESSIONS ================= -->
+      <section class="service-detail-section" id="sec-service-training" data-service="training">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">HANDS-ON SESSIONS &amp; MASTERY</span>
+          <h1 class="detail-main-title">3–5 Dedicated Training Sessions</h1>
+          <p class="detail-sub-desc">Training That Makes Your Team Confident. We conduct guided, hands-on masterclasses for leadership, class teachers, accountants, transport coordinators, and administrative clerks.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Role-Specific Curricula</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Live Interactive Q&amp;A</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Bilingual Instruction</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <h3 class="spec-card-title">Session 1: Leadership &amp; Admins</h3>
+            </div>
+            <p class="spec-card-desc">Designed for Trustees, Principals, and Directors to monitor school-wide health, attendance trends, and financial metrics.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Executive dashboard navigation and multi-campus oversight</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Board regulatory reports (CBSE, ICSE, NEP 2020)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Staff attendance audits and leave authorization</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h3 class="spec-card-title">Session 2: Teachers &amp; Educators</h3>
+            </div>
+            <p class="spec-card-desc">Empower classroom teachers with 30-second mobile attendance, gradebook entry, homework publishing, and parent messaging.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>1-tap attendance roll call with instant SMS/WhatsApp alerts</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Exam mark recording and 360° holistic progress card rubrics</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Digital syllabus pacing and homework upload</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <h3 class="spec-card-title">Session 3: Finance &amp; Accounts</h3>
+            </div>
+            <p class="spec-card-desc">Specialized training for accounting staff to collect fees, manage defaulters, print GST receipts, and reconcile bank accounts.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Cash, Cheque, and POS counter fee collection speed-run</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Automated fee defaulter reminders with WhatsApp integration</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Bidirectional sync with Tally ERP and ledger exports</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <h3 class="spec-card-title">Session 4-5: Transport &amp; Simulation</h3>
+            </div>
+            <p class="spec-card-desc">Live dry run covering fleet drivers, gate RFID guards, parent communication drills, and practical staff simulations.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Driver app location broadcasting and student drop verification</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Visitor gate pass creation and student RFID card check-in</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Staff certification and live question &amp; answer resolution</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Request Customized Staff Training Schedule</h3>
+            <p>Conducted on-campus or interactive live video in English, Hindi, and regional languages.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Book Training Dates</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= SERVICE 4: CUSTOMIZATION AS PER REQUIREMENT ================= -->
+      <section class="service-detail-section" id="sec-service-customization" data-service="customization">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">FLEXIBILITY &amp; EXTENSIBILITY</span>
+          <h1 class="detail-main-title">Customization as Per Requirement</h1>
+          <p class="detail-sub-desc">Built Around Your Institution's Workflow. Every school operates differently. We tailor workflows, certificate designs, fee receipts, and module configurations to match your traditions.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Bespoke Report Cards</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Custom Approval Chains</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Feasibility Consultation</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+              <h3 class="spec-card-title">Bespoke Certificates &amp; Cards</h3>
+            </div>
+            <p class="spec-card-desc">Exact digital formatting of your Transfer Certificates (TC), Bonafide, Character, and 360° Report Cards.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Dual principal and examiner digital signature placements</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Anti-fraud dynamic QR verification codes on all printed cards</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Institution watermark, custom borders, and emblems</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <h3 class="spec-card-title">Tailored Approval Workflows</h3>
+            </div>
+            <p class="spec-card-desc">Adapt approval hierarchies for staff leave, fee concession requests, inventory purchase orders, and TC clearance.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-tier fee concession approval (Clerk → Principal → Trustee)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>No-dues clearance verification across Library, Sports, and Accounts</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Automated push alerts on executive mobile app when action needed</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+              <h3 class="spec-card-title">Custom Data Views &amp; BI</h3>
+            </div>
+            <p class="spec-card-desc">Bespoke dashboards and Excel/PDF data views engineered to match your management's weekly reporting formats.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Class-wise fee recovery variance analysis</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Student demographic &amp; caste/scholarship government registry</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Hostel room occupancy and transport route profit-loss</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg></div>
+              <h3 class="spec-card-title">Custom Integration Gateways</h3>
+            </div>
+            <p class="spec-card-desc">Connect EdyFi with your local biometric thumb/face machines, existing SMS providers, and accounting software.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Biometric attendance hardware sync (eSSL, Matrix, Realtime)</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Custom WhatsApp Business API and DLT SMS gateway linkage</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Smart card RFID turnstile barrier gate integration</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Discuss Your Custom Feature Requirements</h3>
+            <p>Our solutions engineering team evaluates all feasibility requests with rapid turnarounds.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Discuss Customization</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= SERVICE 5: DATA MIGRATION & ASSISTANCE ================= -->
+      <section class="service-detail-section" id="sec-service-migration" data-service="migration">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">ZERO FRICTION ONBOARDING</span>
+          <h1 class="detail-main-title">Data Migration &amp; Assistance</h1>
+          <p class="detail-sub-desc">A Smooth Transition to Digital. Moving from Excel sheets, paper ledgers, or an old desktop software? Our specialized data migration team extracts, cleans, sanitizes, and verifies your entire database.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Zero Data Loss</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Excel &amp; SQL Conversion</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ Audit Reconciliation</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+              <h3 class="spec-card-title">Student Dossier Extraction</h3>
+            </div>
+            <p class="spec-card-desc">Seamless onboarding of complete student profiles including admission numbers, parent details, addresses, and emergency contacts.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Clean automated mapping from CSV/Excel or database dumps</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Phone number deduplication and WhatsApp format validation</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Category, blood group, and sibling relationship linkage</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <h3 class="spec-card-title">Historic Fee Ledger Migration</h3>
+            </div>
+            <p class="spec-card-desc">Carry forward past balance dues, advance deposits, and receipt numbering sequences without financial discrepancy.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Student-by-student arrears &amp; outstanding balance upload</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Previous academic year audit reconciliation matching</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Continuity of official receipt and invoice serial numbers</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <h3 class="spec-card-title">Staff &amp; Payroll History</h3>
+            </div>
+            <p class="spec-card-desc">Transfer teaching and administrative employee profiles, service books, salary structures, and leave balances.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Faculty qualification dossiers and subject teaching mapping</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Bank account numbers for automated direct deposit disbursement</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Accrued sick, casual, and earned leave balance carry-forward</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <h3 class="spec-card-title">Pre-Launch Verification Audit</h3>
+            </div>
+            <p class="spec-card-desc">A joint verification sign-off where school accountants review head-to-head match before going live on EdyFi.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Side-by-side spot check of student counts and class lists</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Immutable snapshot backup created prior to system cutover</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Zero downtime guarantee ensuring no data loss</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Start Your Risk-Free Data Migration</h3>
+            <p>Hand over your raw spreadsheets or legacy database—our team does the rest.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Schedule Data Migration</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= SERVICE 6: DEDICATED SUPPORT & ASSISTANCE ================= -->
+      <section class="service-detail-section" id="sec-service-support" data-service="support">
+        <div class="detail-header-wrap">
+          <span class="detail-badge-pill">CONTINUOUS HUMAN CARE</span>
+          <h1 class="detail-main-title">Dedicated Support &amp; Assistance</h1>
+          <p class="detail-sub-desc">Support When You Need It. We stand shoulder-to-shoulder with your leadership, teachers, and administrative clerks with real human assistance via WhatsApp, Phone, and Remote Screen-Sharing.</p>
+          <div class="detail-meta-pill-strip">
+            <span class="meta-pill-item">✓ Dedicated Account Manager</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ WhatsApp &amp; Phone Line</span>
+            <span class="meta-pill-sep">•</span>
+            <span class="meta-pill-item">✓ 99.9% Uptime SLA</span>
+          </div>
+        </div>
+
+        <div class="service-specs-grid">
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <h3 class="spec-card-title">Dedicated Account Manager</h3>
+            </div>
+            <p class="spec-card-desc">A named personal point of contact who understands your school's unique academic calendar, staffing, and priorities.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Direct mobile number for the Principal &amp; School Management</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Proactive monthly check-in reviews to optimize system usage</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Speedy resolution without automated ticket queue bottlenecks</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h3 class="spec-card-title">Instant WhatsApp Helpdesk</h3>
+            </div>
+            <p class="spec-card-desc">Teachers and clerks get instant answers right from their WhatsApp chat with step-by-step guidance and screenshots.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Quick troubleshooting for attendance, marks, and receipt printing</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Bilingual support staff conversant in regional languages</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Short 30-second screen recording explanations for complex tasks</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              <h3 class="spec-card-title">Remote Screen-Share Support</h3>
+            </div>
+            <p class="spec-card-desc">When hands-on assistance is required, our support engineers connect via Google Meet or AnyDesk to resolve queries live.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Live assistance for term-end report card generation</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Real-time troubleshooting for biometric and receipt printers</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Assistance with admission season high-volume registrations</span></li>
+            </ul>
+          </div>
+
+          <div class="service-spec-card">
+            <div class="spec-card-head">
+              <div class="spec-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3 class="spec-card-title">Uptime &amp; Security Maintenance</h3>
+            </div>
+            <p class="spec-card-desc">Zero maintenance worries for the institution. We manage automated cloud backups, security patches, and server upgrades.</p>
+            <ul class="spec-bullets-list">
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Automated hourly database backups stored across AWS regions</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Bank-grade 256-bit AES data encryption in transit and at rest</span></li>
+              <li class="spec-bullet-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Free continuous updates and new feature releases included</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-action-banner">
+          <div class="action-banner-text">
+            <h3>Experience Dedicated Continuous Care</h3>
+            <p>Our team is available 6 days a week to ensure smooth institutional operations.</p>
+          </div>
+          <a href="contact.html" class="action-banner-btn">
+            <span>Connect with Support Desk</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/main.js?v=3.4"></script>
+  <script>
+    // In-page Tab Switcher for Service Detail Sections
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabBtns = document.querySelectorAll('.detail-cat-tab-btn[data-service-id]');
+      const serviceSections = document.querySelectorAll('.service-detail-section');
+      const activeCrumb = document.getElementById('activeServiceCrumb');
+
+      function switchService(serviceId) {
+        if (!serviceId) return;
+
+        // Normalize
+        if (serviceId.startsWith('servicePanel-')) {
+          serviceId = serviceId.replace('servicePanel-', '');
+        }
+
+        let targetFound = false;
+        serviceSections.forEach(sec => {
+          if (sec.getAttribute('data-service') === serviceId) {
+            sec.classList.add('active');
+            targetFound = true;
+          } else {
+            sec.classList.remove('active');
+          }
+        });
+
+        if (targetFound) {
+          tabBtns.forEach(btn => {
+            if (btn.getAttribute('data-service-id') === serviceId) {
+              btn.classList.add('active');
+              if (activeCrumb) {
+                activeCrumb.textContent = btn.textContent;
+              }
+            } else {
+              btn.classList.remove('active');
+            }
+          });
+
+          // Update URL without reload
+          if (window.history.replaceState) {
+            window.history.replaceState(null, null, `service-detail.html?service=${serviceId}`);
+          }
+        }
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sId = btn.getAttribute('data-service-id');
+          switchService(sId);
+        });
+      });
+
+      // Check URL parameters on load
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqService = urlParams.get('service');
+      if (reqService) {
+        switchService(reqService);
+      }
+    });
+  </script>
+  <!-- Floating Glass WhatsApp Connect Badge -->
+  <a href="https://wa.me/919999999999?text=Hello%20Edyfi,%20I%20would%20like%20to%20learn%20more%20about%20your%20campus%20management%20solutions" target="_blank" rel="noopener noreferrer" class="glass-floating-wa" aria-label="Chat with Edyfi Team on WhatsApp">
+    <div class="floating-wa-bubble">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.65L5.27 16.62L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.95 7.15C8.76 7.15 8.46 7.22 8.21 7.49C7.96 7.76 7.25 8.42 7.25 9.77C7.25 11.12 8.23 12.42 8.37 12.61C8.51 12.8 10.3 15.54 13.04 16.73C13.69 17.01 14.19 17.18 14.59 17.3C15.25 17.52 15.84 17.48 16.32 17.41C16.85 17.33 17.95 16.74 18.18 16.09C18.41 15.43 18.41 14.88 18.34 14.76C18.27 14.64 18.08 14.57 17.8 14.43C17.52 14.29 16.14 13.61 15.89 13.52C15.63 13.42 15.45 13.38 15.26 13.66C15.08 13.94 14.55 14.57 14.39 14.76C14.23 14.94 14.07 14.97 13.79 14.83C13.51 14.69 12.61 14.39 11.55 13.45C10.72 12.71 10.16 11.8 10.02 11.55C9.88 11.3 10.01 11.17 10.15 11.03C10.27 10.91 10.42 10.72 10.56 10.56C10.7 10.39 10.75 10.28 10.84 10.09C10.93 9.91 10.89 9.75 10.82 9.61C10.75 9.47 10.2 8.12 9.97 7.57C9.75 7.03 9.52 7.11 9.35 7.1C9.19 7.09 9.01 7.15 8.95 7.15Z"/>
+      </svg>
+    </div>
+    <div class="floating-wa-text">
+      <span class="floating-wa-label">WhatsApp Us</span>
+      <span class="floating-wa-status">Instant Help</span>
+    </div>
+  </a>
+
+  <!-- Ambient Moving Background: graduation caps, books, pencils, backpack, globe, bell, ruler, atom & faded campus skyline -->
+  <div class="edu-ambient-bg" aria-hidden="true">
+    <svg class="ambient-edu-item item-cap-1" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <svg class="ambient-edu-item item-book-1" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <svg class="ambient-edu-item item-pencil" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><line x1="18" y1="2" x2="22" y2="6"/><path d="M7.5 20.5 19 9l-4-4L3.5 16.5 2 22z"/></svg>
+    <svg class="ambient-edu-item item-backpack" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><rect x="4" y="8" width="16" height="14" rx="4"/><path d="M8 8V4a4 4 0 0 1 8 0v4"/><line x1="4" y1="14" x2="20" y2="14"/></svg>
+    <svg class="ambient-edu-item item-globe" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <svg class="ambient-edu-item item-bell" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.6" opacity="0.45"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <svg class="ambient-edu-item item-ruler" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#4C6FF0" stroke-width="1.6" opacity="0.4"><path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m14.5 3.5 2 2"/><path d="m11.5 6.5 2 2"/><path d="m8.5 9.5 2 2"/><path d="m5.5 12.5 2 2"/></svg>
+    <svg class="ambient-edu-item item-atom" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.6" opacity="0.45"><circle cx="12" cy="12" r="2.5" fill="#6366f1"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/></svg>
+  </div>
+  <div class="campus-skyline-faded" aria-hidden="true"></div>
+
+</body>
+
+</html>
