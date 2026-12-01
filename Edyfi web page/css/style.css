@@ -1023,10 +1023,13 @@ body {
    ========================================================================== */
 .features-hero-header {
   position: relative;
-  padding: 8.5rem 0 5.5rem;
-  background: radial-gradient(circle at 82% 35%, rgba(76, 111, 240, 0.22) 0%, rgba(11, 25, 44, 0.98) 55%, #070e1b 100%), #070e1b;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0;
+  background: #F4EFE6;
   overflow: hidden;
-  color: #FFFFFF;
+  color: #0B192C;
   border-bottom: 1px solid rgba(76, 111, 240, 0.2);
 }
 
@@ -1217,7 +1220,8 @@ body {
   width: 440px;
   height: 440px;
   border-radius: 50%;
-  border: 1px dashed rgba(76, 111, 240, 0.28);
+  border: 2px dashed rgba(56, 88, 214, 0.55);
+  box-shadow: 0 0 0 1px rgba(76, 111, 240, 0.12);
   pointer-events: none;
 }
 
@@ -1226,7 +1230,7 @@ body {
   width: 310px;
   height: 310px;
   border-radius: 50%;
-  border: 1px solid rgba(76, 111, 240, 0.12);
+  border: 1.5px solid rgba(56, 88, 214, 0.32);
   pointer-events: none;
 }
 
@@ -1266,6 +1270,31 @@ body {
   position: relative;
   box-shadow: 0 4px 14px rgba(76, 111, 240, 0.4);
   margin-bottom: 0.35rem;
+}
+
+.orbit-center-full-logo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  z-index: 2;
+}
+
+.orbit-center-full-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.orbit-center-circle.show-full-logo .orbit-center-full-logo {
+  opacity: 1;
 }
 
 .center-logo-letter {
@@ -1381,6 +1410,12 @@ body {
 .node-careers {
   top: 18%;
   left: 12%;
+  transform: translate(-50%, -50%);
+}
+
+.node-edyai {
+  top: 84%;
+  left: 15%;
   transform: translate(-50%, -50%);
 }
 
@@ -8336,7 +8371,11 @@ body {
 
 /* 1. Institutional Scale & Supported Curricula Strip */
 .features-institutional-section {
-  padding: 5rem 0 4rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0 2rem;
   background: #F5F9FD;
   border-bottom: 1px solid rgba(190, 215, 245, 0.4);
   position: relative;
@@ -8485,7 +8524,11 @@ body {
 
 /* 2. End-to-End Workflow Journey (5 Steps) */
 .features-journey-section {
-  padding: 5.5rem 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
   background: #ffffff;
   position: relative;
 }
@@ -8571,7 +8614,11 @@ body {
 
 /* 3. Common Challenges Faced by Schools vs. EdyFi Solutions */
 .features-challenges-section {
-  padding: 5.5rem 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
   background: #F5F9FD;
   border-top: 1px solid rgba(226, 232, 240, 0.8);
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
@@ -8666,9 +8713,13 @@ body {
 
 /* 4. Designed for Both: Experience & Accountability (Role-Based Grid) */
 .features-accountability-section {
-  padding: 6rem 0;
-  background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
-  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
+  background: #F4EFE6;
+  color: #0B192C;
   position: relative;
   overflow: hidden;
 }
@@ -8774,7 +8825,11 @@ body {
 
 /* 5. Measurable Results, Visible Impact */
 .features-metrics-section {
-  padding: 5.5rem 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
   background: #F5F9FD;
 }
 
@@ -8834,7 +8889,45 @@ body {
 
 /* 6. Conversion Consultation Banner CTA */
 .features-cta-banner {
-  padding: 4.5rem 0 5.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
+  background: #f8fafc;
+}
+
+.header-nav-wrap.navbar-hidden {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+
+.header-nav-wrap {
+  transition: transform 0.3s ease;
+}
+
+@keyframes journeyStepPulse {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    border-color: rgba(226, 232, 240, 0.9);
+  }
+  15%, 25% {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(76, 111, 240, 0.18);
+    border-color: rgba(76, 111, 240, 0.55);
+  }
+}
+
+.journey-step-card {
+  animation: journeyStepPulse 10s ease-in-out infinite;
+}
+
+.journey-step-card:nth-child(1) { animation-delay: 0s; }
+.journey-step-card:nth-child(2) { animation-delay: 2s; }
+.journey-step-card:nth-child(3) { animation-delay: 4s; }
+.journey-step-card:nth-child(4) { animation-delay: 6s; }
+.journey-step-card:nth-child(5) { animation-delay: 8s; }
   background: #f8fafc;
 }
 
