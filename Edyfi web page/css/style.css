@@ -8902,12 +8902,14 @@ body {
 }
 
 .header-nav-wrap.navbar-hidden {
-  transform: translateY(-100%);
-  transition: transform 0.3s ease;
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.25s ease;
 }
 
 .header-nav-wrap {
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.25s ease;
 }
 
 @keyframes journeyStepPulse {
@@ -13813,5 +13815,34 @@ a.brand-link {
     max-width: 560px;
     margin-left: auto;
     margin-right: auto;
+  }
+}
+
+/* Global Anti-Overlap & Mobile Responsiveness */
+section {
+  position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  section {
+    min-height: auto !important;
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    max-width: 100% !important;
+  }
+  .accountability-grid,
+  .timeline-steps-grid,
+  .services-twosider-layout,
+  .institutional-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  img, video, svg {
+    max-width: 100%;
   }
 }

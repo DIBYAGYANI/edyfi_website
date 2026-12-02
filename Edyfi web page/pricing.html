@@ -15,12 +15,6 @@
   <link rel="stylesheet" href="css/glass-concept.css">
 </head>
 <body class="pricing-page-body">
-  <!-- Top Concept Disclaimer Bar -->
-  <div class="concept-disclaimer-bar">
-    <span>✨ Design concept, not the official EdyFi website • Concept for edyfi.in</span>
-  </div>
-
-
       <!-- ================= HEADER NAVIGATION ================= -->
   <header class="header-nav-wrap" id="navbarWrap">
     <div class="container navbar-container">
@@ -168,12 +162,43 @@
         or power student learning and administration at just ₹25–₹30 per student with completely free staff management.
       </p>
 
+      <style>
+        .pricing-hero-section{min-height:100vh!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:96px 16px 48px!important;text-align:center}
+        .pricing-hero-heading{font-size:clamp(28px,3.6vw,44px)!important;color:#172554!important;line-height:1.18!important;margin:0 auto 14px!important;max-width:780px}
+        .pricing-hero-subtitle{font-size:15.5px!important;color:#475569!important;line-height:1.6!important;margin:0 auto 24px!important;max-width:680px}
+        .pricing-hero-trust-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+        #pricing-packages{padding:20px 16px 20px!important}
+        #pricing-packages .commonMT{margin-top:0!important}
+        .pricing-section-header{text-align:center!important;width:100%}
+        .pricing-section-header .sectionTitle{font-size:clamp(22px,2.4vw,30px)!important;color:#172554!important;margin:0 auto 6px!important;text-align:center!important;display:block!important}
+        .pricing-section-header .section-desc{font-size:14px!important;color:#475569!important;max-width:660px;margin:0 auto 14px!important;line-height:1.5;text-align:center!important}
+        .pricing-card{padding:18px 18px!important;max-height:calc(100vh - 170px)!important}
+        .pricing-card ul,.pricing-features-list{max-height:210px!important;overflow-y:auto!important}
+        .pricing-hero-trust-pills .trust-pill{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,opacity .35s}
+        .pricing-hero-trust-pills .trust-pill i{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s}
+        .pricing-hero-trust-pills .trust-pill.tick-on{transform:translateY(-3px) scale(1.08);border-color:#4F6EF7!important;box-shadow:0 8px 22px rgba(79,110,247,.22)!important}
+        .pricing-hero-trust-pills .trust-pill.tick-on i{color:#10b981!important;transform:scale(1.28)}
+      </style>
       <div class="pricing-hero-trust-pills">
         <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Zero Hidden Costs</span>
         <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Free Unlimited Staff & Teachers</span>
         <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Automated Cloud Backups</span>
         <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Postpaid Monthly Billing</span>
       </div>
+      <script>
+        (function(){
+          const pills=[...document.querySelectorAll('.pricing-hero-trust-pills .trust-pill')];
+          if(!pills.length)return;
+          let idx=0,hover=false;
+          const show=i=>pills.forEach((p,j)=>p.classList.toggle('tick-on',j===i));
+          show(0);
+          pills.forEach((p,i)=>{
+            p.addEventListener('mouseenter',()=>{hover=true;idx=i;show(i)});
+            p.addEventListener('mouseleave',()=>{hover=false});
+          });
+          setInterval(()=>{if(hover||document.hidden)return;idx=(idx+1)%pills.length;show(idx)},1600);
+        })();
+      </script>
     </div>
   </section>
 

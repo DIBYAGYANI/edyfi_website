@@ -22,18 +22,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true});
   }
 
-  // 2. Language Selector Logic
+  // 2. Language Selector Logic (Full-Page Translation + Persistence)
   const currentLangLabel = document.getElementById('currentLangLabel');
   const langOptions = document.querySelectorAll('.lang-opt');
+  const savedLang = localStorage.getItem('edyfi_lang') || 'en';
+  if (currentLangLabel) currentLangLabel.textContent = savedLang.toUpperCase();
+
+  // Inject hidden Google Translate container + banner-hiding CSS
+  const gtStyle = document.createElement('style');
+  gtStyle.textContent = 'body{top:0!important}.goog-te-banner-frame,.goog-te-gadget,#google_translate_element{display:none!important}';
+  document.head.appendChild(gtStyle);
+  const gtDiv = document.createElement('div');
+  gtDiv.id = 'google_translate_element';
+  document.body.appendChild(gtDiv);
+
+  window.googleTranslateElementInit = function () {
+    new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    if (savedLang && savedLang !== 'en') {
+      setTimeout(() => applyGoogleTranslate(savedLang), 400);
+    }
+  };
+  const gtScript = document.createElement('script');
+  gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  document.body.appendChild(gtScript);
+
+  function applyGoogleTranslate(lang) {
+    document.cookie = `googtrans=/en/${lang}; path=/`;
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    } else if (lang !== 'en') {
+      location.reload();
+    }
+  }
+
   langOptions.forEach(opt => {
     opt.addEventListener('click', (e) => {
       e.preventDefault();
-      const selected = opt.dataset.lang;
-      if (currentLangLabel) {
-        currentLangLabel.textContent = selected.toUpperCase();
-      }
-});
-});
+      const selected = (opt.dataset.lang || 'en').toLowerCase();
+      localStorage.setItem('edyfi_lang', selected);
+      if (currentLangLabel) currentLangLabel.textContent = selected.toUpperCase();
+      applyGoogleTranslate(selected);
+    });
+  });
 
   // 3. Pricing Billing Period Toggle (Monthly vs Annually)
   const billingToggle = document.getElementById('billingToggle');
@@ -944,4 +976,27 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     initPortalsScrollEngine();
   }
+})();
+
+// Global Navbar Hide-on-Scroll & Show-on-Top-Hover
+(function () {
+  const navbar = document.getElementById('navbarWrap');
+  if (!navbar) return;
+  let isHoveringTop = false;
+  const updateNavbar = function () {
+    if (window.scrollY > 50 && !isHoveringTop) {
+      navbar.classList.add('navbar-hidden');
+    } else {
+      navbar.classList.remove('navbar-hidden');
+    }
+  };
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  document.addEventListener('mousemove', function (e) {
+    isHoveringTop = e.clientY <= 80 || navbar.matches(':hover');
+    updateNavbar();
+  }, { passive: true });
+  navbar.addEventListener('mouseleave', function () {
+    isHoveringTop = false;
+    updateNavbar();
+  });
 })();
