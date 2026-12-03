@@ -13846,3 +13846,33 @@ section {
     max-width: 100%;
   }
 }
+
+/* Blend all EdyFi logos with page background */
+img[src*="edyfi-logo"] {
+  mix-blend-mode: multiply !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Hide old WhatsApp Us Instant Help pill on all pages */
+.whatsapp-float,
+.wa-float-btn,
+.floating-whatsapp,
+a[href*="wa.me"]:not(#floatingWaBtn) {
+  display: none !important;
+}
+
+/* Keep language dropdown open smoothly */
+.lang-selector-wrap,
+.nav-item-dropdown {
+  padding-bottom: 8px;
+  margin-bottom: -8px;
+}
+.lang-selector-wrap.open .lang-dropdown-menu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}

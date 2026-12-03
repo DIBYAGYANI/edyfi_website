@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inject hidden Google Translate container + banner-hiding CSS
   const gtStyle = document.createElement('style');
-  gtStyle.textContent = 'body{top:0!important}.goog-te-banner-frame,.goog-te-gadget,#google_translate_element{display:none!important}';
+  gtStyle.textContent = 'body{top:0!important;position:static!important}.goog-te-banner-frame,.goog-te-gadget,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,#goog-gt-tt,.goog-te-balloon-frame,#google_translate_element{display:none!important}';
   document.head.appendChild(gtStyle);
   const gtDiv = document.createElement('div');
   gtDiv.id = 'google_translate_element';
@@ -978,25 +978,57 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 })();
 
-// Global Navbar Hide-on-Scroll & Show-on-Top-Hover
+// Global Navbar Hide-on-Scroll-Down & Show-on-Scroll-Up / Top-Hover
 (function () {
   const navbar = document.getElementById('navbarWrap');
   if (!navbar) return;
   let isHoveringTop = false;
+  let lastScrollY = window.scrollY;
   const updateNavbar = function () {
-    if (window.scrollY > 50 && !isHoveringTop) {
-      navbar.classList.add('navbar-hidden');
-    } else {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > lastScrollY;
+    if (currentScrollY <= 50 || isHoveringTop || !scrollingDown) {
       navbar.classList.remove('navbar-hidden');
+    } else if (scrollingDown && currentScrollY > 50) {
+      navbar.classList.add('navbar-hidden');
     }
+    lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
   };
   window.addEventListener('scroll', updateNavbar, { passive: true });
   document.addEventListener('mousemove', function (e) {
     isHoveringTop = e.clientY <= 80 || navbar.matches(':hover');
-    updateNavbar();
+    if (isHoveringTop) navbar.classList.remove('navbar-hidden');
   }, { passive: true });
   navbar.addEventListener('mouseleave', function () {
     isHoveringTop = false;
-    updateNavbar();
   });
+})();
+
+// Global Fixed WhatsApp Icon (All Pages) + Click-to-Toggle Language Dropdown
+(function () {
+  if (!document.getElementById('floatingWaBtn')) {
+    const wa = document.createElement('a');
+    wa.id = 'floatingWaBtn';
+    wa.href = 'https://wa.me/919090301055';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.setAttribute('aria-label', 'WhatsApp');
+    wa.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;width:54px;height:54px;border-radius:50%;display:block;filter:drop-shadow(0 8px 18px rgba(23,37,84,.25));transition:transform .2s ease';
+    wa.innerHTML = '<img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
+    wa.addEventListener('mouseenter', () => { wa.style.transform = 'scale(1.08) translateY(-2px)'; });
+    wa.addEventListener('mouseleave', () => { wa.style.transform = ''; });
+    document.body.appendChild(wa);
+  }
+  const langBtn = document.querySelector('.lang-selector-btn');
+  const langWrap = langBtn && langBtn.closest('.lang-selector-wrap');
+  if (langBtn && langWrap) {
+    langBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      langWrap.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!langWrap.contains(e.target)) langWrap.classList.remove('open');
+    });
+  }
 })();
