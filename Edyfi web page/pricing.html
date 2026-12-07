@@ -103,8 +103,9 @@
             </div>
           </li>
           <li><a href="pricing.html" class="nav-link active">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a>
+        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" id="navWaBtn" aria-label="WhatsApp" style="display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin-left:8px;transition:transform .2s"><img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:36px;height:36px;object-fit:contain;display:block"></a></li>
         </ul>
       </nav>
 
@@ -129,6 +130,12 @@
             <a href="#" class="lang-opt" data-lang="ta"><span>🇮🇳</span> தமிழ் (Tamil)</a>
             <a href="#" class="lang-opt" data-lang="te"><span>🇮🇳</span> తెలుగు (Telugu)</a>
             <a href="#" class="lang-opt" data-lang="kn"><span>🇮🇳</span> ಕನ್ನಡ (Kannada)</a>
+            <a href="#" class="lang-opt" data-lang="ml"><span>🇮🇳</span> മലയാളം (Malayalam)</a>
+            <a href="#" class="lang-opt" data-lang="mr"><span>🇮🇳</span> मराठी (Marathi)</a>
+            <a href="#" class="lang-opt" data-lang="gu"><span>🇮🇳</span> ગુજરાતી (Gujarati)</a>
+            <a href="#" class="lang-opt" data-lang="bn"><span>🇮🇳</span> বাংলা (Bengali)</a>
+            <a href="#" class="lang-opt" data-lang="or"><span>🇮🇳</span> ଓଡ଼ିଆ (Odia)</a>
+            <a href="#" class="lang-opt" data-lang="pa"><span>🇮🇳</span> ਪੰਜਾਬੀ (Punjabi)</a>
             <a href="#" class="lang-opt" data-lang="es"><span>🇪🇸</span> Español</a>
           </div>
         </div>
@@ -153,827 +160,227 @@
 
   <!-- ================= PRICING HERO SECTION ================= -->
   <section class="pricing-hero-section">
-    <div class="container text-center">
-      <h1 class="pricing-hero-heading">
-        Predictable Pricing. Complete <span class="text-gradient-azure">Digital Power.</span>
-      </h1>
-      <p class="pricing-hero-subtitle">
-        Scale your entire educational ecosystem with zero upfront lock-in. Start with our comprehensive 15-day trial, 
-        or power student learning and administration at just ₹25–₹30 per student with completely free staff management.
-      </p>
-
-      <style>
-        .pricing-hero-section{min-height:100vh!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:96px 16px 48px!important;text-align:center}
-        .pricing-hero-heading{font-size:clamp(28px,3.6vw,44px)!important;color:#172554!important;line-height:1.18!important;margin:0 auto 14px!important;max-width:780px}
-        .pricing-hero-subtitle{font-size:15.5px!important;color:#475569!important;line-height:1.6!important;margin:0 auto 24px!important;max-width:680px}
-        .pricing-hero-trust-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-        #pricing-packages{padding:20px 16px 20px!important}
-        #pricing-packages .commonMT{margin-top:0!important}
-        .pricing-section-header{text-align:center!important;width:100%}
-        .pricing-section-header .sectionTitle{font-size:clamp(22px,2.4vw,30px)!important;color:#172554!important;margin:0 auto 6px!important;text-align:center!important;display:block!important}
-        .pricing-section-header .section-desc{font-size:14px!important;color:#475569!important;max-width:660px;margin:0 auto 14px!important;line-height:1.5;text-align:center!important}
-        .pricing-card{padding:18px 18px!important;max-height:calc(100vh - 170px)!important}
-        .pricing-card ul,.pricing-features-list{max-height:210px!important;overflow-y:auto!important}
-        .pricing-hero-trust-pills .trust-pill{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,opacity .35s}
-        .pricing-hero-trust-pills .trust-pill i{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s}
-        .pricing-hero-trust-pills .trust-pill.tick-on{transform:translateY(-3px) scale(1.08);border-color:#4F6EF7!important;box-shadow:0 8px 22px rgba(79,110,247,.22)!important}
-        .pricing-hero-trust-pills .trust-pill.tick-on i{color:#10b981!important;transform:scale(1.28)}
-      </style>
-      <div class="pricing-hero-trust-pills">
-        <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Zero Hidden Costs</span>
-        <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Free Unlimited Staff & Teachers</span>
-        <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Automated Cloud Backups</span>
-        <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> Postpaid Monthly Billing</span>
+    <style>
+      .pricing-hero-section{--ink:#1A2456;--muted:#4A5780;--accent:#4F6EF7;--green:#12B76A;min-height:100vh!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:96px 16px 48px!important;text-align:center;position:relative;overflow:hidden;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+      .pricing-hero-section .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+      .pricing-hero-section .b1{width:420px;height:420px;left:-120px;top:-120px;background:rgba(79,110,247,.30)}
+      .pricing-hero-section .b2{width:380px;height:380px;right:-100px;bottom:-120px;background:rgba(246,180,75,.36);animation-duration:17s}
+      @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+      .pricing-hero-section .ph-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;max-width:1100px;margin:0 auto}
+      .pricing-hero-section h1{font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5.6vw,60px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:16ch;color:var(--ink)}
+      .pricing-hero-section .grad{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 40%,var(--accent) 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+      @keyframes shine{from{background-position:100% 0}to{background-position:-100% 0}}
+      .pricing-hero-section .word{display:inline-block;opacity:0;transform:translateY(24px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+      @keyframes up{to{opacity:1;transform:none}}
+      .pricing-hero-section .sub{margin:22px auto 0;max-width:62ch;color:var(--muted);font-size:clamp(16px,2vw,18px);line-height:1.65;opacity:0;animation:fade .9s .6s ease forwards}
+      @keyframes fade{to{opacity:1}}
+      .pricing-hero-section .chips{display:flex;flex-wrap:nowrap;justify-content:center;gap:12px;margin-top:34px;width:100%;max-width:1100px}
+      .pricing-hero-section .chip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(79,110,247,.18);box-shadow:0 6px 18px rgba(26,36,86,.06);font-weight:600;font-size:15px;opacity:0;transform:scale(.9);animation:pop .55s cubic-bezier(.2,.9,.3,1.2) forwards;position:relative;overflow:hidden;color:var(--ink)}
+      @media (max-width:760px){.pricing-hero-section .chips{flex-wrap:wrap}}
+      .pricing-hero-section .chip:nth-child(1){animation-delay:1.0s}.pricing-hero-section .chip:nth-child(2){animation-delay:1.15s}.pricing-hero-section .chip:nth-child(3){animation-delay:1.3s}.pricing-hero-section .chip:nth-child(4){animation-delay:1.45s}
+      @keyframes pop{to{opacity:1;transform:none}}
+      .pricing-hero-section .tick{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+      .pricing-hero-section .tick svg{width:12px;height:12px}
+      .pricing-hero-section .tick path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s ease forwards}
+      .pricing-hero-section .chip:nth-child(1) .tick path{animation-delay:1.3s}.pricing-hero-section .chip:nth-child(2) .tick path{animation-delay:1.45s}.pricing-hero-section .chip:nth-child(3) .tick path{animation-delay:1.6s}.pricing-hero-section .chip:nth-child(4) .tick path{animation-delay:1.75s}
+      @keyframes draw{to{stroke-dashoffset:0}}
+      .pricing-hero-section .chip.hi{border:1.5px solid var(--accent);font-size:16px;padding:13px 22px;box-shadow:0 10px 28px rgba(79,110,247,.25);animation:pop .55s 1.6s cubic-bezier(.2,.9,.3,1.2) forwards,glow 2.6s 2.3s ease-in-out infinite}
+      @keyframes glow{0%,100%{box-shadow:0 10px 28px rgba(79,110,247,.25)}50%{box-shadow:0 10px 36px rgba(79,110,247,.5),0 0 0 6px rgba(79,110,247,.08)}}
+      .pricing-hero-section .particles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+      .pricing-hero-section .dot{position:absolute;bottom:-20px;border-radius:50%;background:rgba(79,110,247,.4);animation-name:rise;animation-timing-function:linear;animation-iteration-count:infinite}
+      @keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) scale(.5);opacity:0}}
+      .pricing-hero-section .ring{position:absolute;left:50%;top:44%;width:min(640px,120vw);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(79,110,247,.28);transform:translate(-50%,-50%);animation:spin 42s linear infinite;pointer-events:none;z-index:0}
+      @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+      .pricing-hero-section .uline{display:block;width:0;height:5px;margin:18px auto 0;border-radius:99px;background:linear-gradient(90deg,#4F6EF7,#F6B44B);animation:grow .9s 1.2s ease forwards}
+      @keyframes grow{to{width:min(260px,60%)}}
+      .pricing-hero-section .chip::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.85),transparent);animation:sweep 3.6s 2.6s ease-in-out infinite;pointer-events:none}
+      @keyframes sweep{0%{left:-60%}60%,100%{left:120%}}
+      @media (prefers-reduced-motion:reduce){.pricing-hero-section *,.pricing-hero-section *::before,.pricing-hero-section *::after{animation:none!important;opacity:1!important;transform:none!important}.pricing-hero-section .grad{-webkit-text-fill-color:var(--ink)}}
+      #pricing-packages{padding:20px 16px 20px!important}
+      #pricing-packages .commonMT{margin-top:0!important}
+      .pricing-section-header{text-align:center!important;width:100%}
+      .pricing-section-header .sectionTitle{font-size:clamp(22px,2.4vw,30px)!important;color:#172554!important;margin:0 auto 6px!important;text-align:center!important;display:block!important}
+      .pricing-section-header .section-desc{font-size:14px!important;color:#475569!important;max-width:660px;margin:0 auto 14px!important;line-height:1.5;text-align:center!important}
+      .pricing-card{padding:18px 18px!important;max-height:calc(100vh - 170px)!important}
+      .pricing-card ul,.pricing-features-list{max-height:210px!important;overflow-y:auto!important}
+    </style>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="ph-wrap">
+      <div class="ring" aria-hidden="true"></div>
+      <h1><span class="word" style="animation-delay:.05s">Predictable Pricing.</span> <span class="word grad" style="animation-delay:.3s">Complete Digital Power.</span></h1>
+      <span class="uline" aria-hidden="true"></span>
+      <p class="sub">Scale your entire educational ecosystem with zero upfront lock-in. Start with our comprehensive 15-day trial, or power student learning and administration at just ₹30–₹60 per student per month with completely free staff management.</p>
+      <div class="chips">
+        <span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>Zero Hidden Costs</span>
+        <span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>Free Unlimited Staff &amp; Teachers</span>
+        <span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>Automated Cloud Backups</span>
+        <span class="chip"><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-4.8"/></svg></span>Postpaid Monthly Billing</span>
       </div>
-      <script>
-        (function(){
-          const pills=[...document.querySelectorAll('.pricing-hero-trust-pills .trust-pill')];
-          if(!pills.length)return;
-          let idx=0,hover=false;
-          const show=i=>pills.forEach((p,j)=>p.classList.toggle('tick-on',j===i));
-          show(0);
-          pills.forEach((p,i)=>{
-            p.addEventListener('mouseenter',()=>{hover=true;idx=i;show(i)});
-            p.addEventListener('mouseleave',()=>{hover=false});
-          });
-          setInterval(()=>{if(hover||document.hidden)return;idx=(idx+1)%pills.length;show(idx)},1600);
-        })();
-      </script>
     </div>
+    <script>
+      (function(){
+        var p=document.getElementById('particles');
+        if(!p)return;
+        for(var i=0;i<18;i++){
+          var d=document.createElement('span');d.className='dot';
+          var s=4+Math.random()*8;
+          d.style.width=s+'px';d.style.height=s+'px';
+          d.style.left=(Math.random()*100)+'%';
+          d.style.animationDuration=(8+Math.random()*10)+'s';
+          d.style.animationDelay=(-Math.random()*14)+'s';
+          p.appendChild(d);
+        }
+      })();
+    </script>
   </section>
 
   <!-- ================= INTERACTIVE PRICING SECTION ================= -->
-  <section class="pricing" id="pricing-packages">
-    <div class="container commonMT">
-      <div class="pricing-section-header text-center">
-        <h2 class="sectionTitle">Flexible Pricing Packages</h2>
-        <p class="section-desc">
-          Compare our packages below. Every plan includes full access to essential campus modules with intuitive in-card scrolling to view all features.
-        </p>
-      </div>
+  <section class="pricing" id="pricing-packages" style="background:#F3F8FB;padding:0;overflow:visible!important;position:relative;z-index:20">
+<style>
+#pricing-packages{--bg:#F3F8FB;--ink:#1A2456;--muted:#4A5780;--accent:#4F6EF7;--gold:#F6B44B;--line:rgba(26,36,86,.12);--card:#fff;--yes:#0F6C39;--yesbg:#E3F5EA;--no:#B42318;--noBg:#FBE9E9;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55;font-size:16px}
+#pricing-packages *{box-sizing:border-box}
+#pricing-packages .wrap{max-width:1080px;margin:0 auto;padding:56px 16px 250px}
+#pricing-packages h2.pk-title{font-family:Outfit,system-ui,sans-serif;margin:0;letter-spacing:-.01em;font-size:clamp(30px,4.6vw,42px);font-weight:800;color:var(--ink)}
+#pricing-packages .head{text-align:center;max-width:620px;margin:0 auto}
+#pricing-packages .lead{margin:12px 0 0;color:var(--muted)}
+#pricing-packages .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px;align-items:stretch}
+#pricing-packages .plan{position:relative;display:flex;flex-direction:column;height:100%;padding:30px 26px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(26,36,86,.06);min-width:0}
+@media (prefers-reduced-motion:no-preference){#pricing-packages .plan{transition:transform .25s ease,box-shadow .25s ease}#pricing-packages .plan:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(26,36,86,.14)}}
+#pricing-packages .name{font-family:Outfit,sans-serif;font-size:24px;font-weight:700;margin:0;color:var(--ink)}
+#pricing-packages .name.hl{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 16px;border:2px solid #1A2456;border-radius:14px}
+#pricing-packages .name.hl .ic{font-size:20px;line-height:1}
+#pricing-packages .for{margin:10px 0 0;color:var(--muted);font-size:15px;min-height:46px}
+#pricing-packages .price{margin-top:22px;font-family:Outfit,sans-serif;font-size:40px;font-weight:800;line-height:1;color:var(--ink)}
+#pricing-packages .price small{display:block;margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600;color:var(--muted)}
+#pricing-packages .facts{margin:20px 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;min-height:92px;align-content:start}
+#pricing-packages .facts li{padding-left:24px;position:relative}
+#pricing-packages .facts li::before{content:"✓";position:absolute;left:0;top:0;color:var(--yes);font-weight:800}
+#pricing-packages .btn{display:block;text-align:center;text-decoration:none;padding:15px 18px;border-radius:14px;font-weight:700;font-size:16px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;margin-top:0;margin-bottom:10px}
+#pricing-packages .fine{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+#pricing-packages .dd{margin-top:auto;padding-top:16px;position:relative}
+#pricing-packages .toggle{width:100%;display:flex;justify-content:space-between;align-items:center;appearance:none;background:#F4F6FA;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--accent);cursor:pointer;text-align:left}
+#pricing-packages .toggle .arrow{transition:transform .2s ease;font-size:14px}
+#pricing-packages .toggle[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+#pricing-packages .panel{position:absolute;left:0;right:0;top:100%;margin-top:10px;z-index:10;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(26,36,86,.18);padding:12px 16px;max-height:220px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4F6EF7 #E6EEF5}
+#pricing-packages .panel::-webkit-scrollbar{width:6px}
+#pricing-packages .panel::-webkit-scrollbar-track{background:#E6EEF5;border-radius:6px}
+#pricing-packages .panel::-webkit-scrollbar-thumb{background:#4F6EF7;border-radius:6px}
+#pricing-packages .panel[hidden]{display:none}
+#pricing-packages .mods{margin:0;padding:0;list-style:none;font-size:14px}
+#pricing-packages .mods li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+#pricing-packages .mods li:last-child{border-bottom:0}
+#pricing-packages .mods li.off span:first-child{color:var(--muted);text-decoration:line-through}
+#pricing-packages .mk{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
+#pricing-packages .mk.yes{background:var(--yesbg);color:var(--yes)}
+#pricing-packages .mk.no{background:var(--noBg);color:var(--no)}
+@media (max-width:860px){#pricing-packages .plans{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}}
+</style>
+<div class="wrap">
+  <header class="head">
+    <h2 class="pk-title">Flexible Pricing Packages</h2>
+    <p class="lead">Compare our packages below. Every plan includes full access to essential campus modules with intuitive in-card scrolling to view all features.</p>
+  </header>
+  <div class="plans">
+    <article class="plan">
+      <h3 class="name hl"><span class="ic" aria-hidden="true">🎁</span>Free Trial</h3>
+      <p class="for">Try EdyFi for 15 days before you pay anything.</p>
+      <div class="price">₹0<small>for 15 days</small></div>
+      <ul class="facts"><li>Up to 100 students</li><li>Up to 20 staff</li><li>15 days billing cycle</li></ul>
+      <a class="btn" href="contact.html">Start 15-day free trial</a>
+      <p class="fine">No credit card required &middot; Instant access</p>
+      <div class="dd"><button class="toggle" type="button" aria-expanded="false" aria-controls="panel-0">See all modules <span class="arrow">▾</span></button><div class="panel" id="panel-0" hidden><ul class="mods" data-plan="0"></ul></div></div>
+    </article>
+    <article class="plan">
+      <h3 class="name hl"><span class="ic" aria-hidden="true">🏫</span>EdyFi Lite</h3>
+      <p class="for">Core modules for a school getting started.</p>
+      <div class="price">₹1<small>per student, per day</small></div>
+      <ul class="facts"><li>Staff charges are free</li><li>30 days billing cycle</li></ul>
+      <a class="btn" href="contact.html">Get started with Lite</a>
+      <p class="fine">Monthly billing &middot; Cancel anytime</p>
+      <div class="dd"><button class="toggle" type="button" aria-expanded="false" aria-controls="panel-1">See all modules <span class="arrow">▾</span></button><div class="panel" id="panel-1" hidden><ul class="mods" data-plan="1"></ul></div></div>
+    </article>
+    <article class="plan">
+      <h3 class="name hl"><span class="ic" aria-hidden="true">🎓</span>EdyFi Elite</h3>
+      <p class="for">Almost every module, for a college that wants the full set.</p>
+      <div class="price">₹2<small>per student, per day</small></div>
+      <ul class="facts"><li>Staff charges are free</li><li>30 days billing cycle</li></ul>
+      <a class="btn" href="contact.html">Get started with Elite</a>
+      <p class="fine">Monthly billing &middot; Cancel anytime</p>
+      <div class="dd"><button class="toggle" type="button" aria-expanded="false" aria-controls="panel-2">See all modules <span class="arrow">▾</span></button><div class="panel" id="panel-2" hidden><ul class="mods" data-plan="2"></ul></div></div>
+    </article>
+  </div>
+</div>
+<script>
+(function(){
+  var M=[['Student Management',1,1,1],['Academics Management',1,1,1],['Slider Management',1,1,1],['Teacher Management',1,1,1],['Session Year Management',1,1,1],['Holiday Management',1,1,1],['Timetable Management',1,1,1],['Attendance Management',1,1,1],['Exam Management',1,1,1],['Lesson Management',1,1,1],['Assignment Management',1,1,1],['Announcement Management',1,1,1],['Staff Management',1,1,1],['Expense Management',1,1,1],['Staff Leave Management',1,1,1],['Fees Management',1,1,1],['School Gallery Management',1,1,1],['ID Card - Certificate Generation',1,1,1],['Website Management',1,1,1],['Chat Module',1,1,1],['Transportation Module',1,1,1],['Staff Attendance Management',1,1,1],['Live Online Classroom',1,1,1],['Online PTM',1,1,1],['Community',1,1,1],['E-Library Management',1,1,1],['Learning Management System',1,1,1],['Hostel Management System',1,1,1],['Teacher Allocation System',1,1,1],['Holistic Report Module',1,1,1],['Inventory Management',0,1,1],['Placement',1,1,1],['Feedback & Reports',0,0,0],['Alumni Portal',0,0,0],['Counseling Module',1,1,1],['OBE Module',1,1,1]];
+  document.querySelectorAll('#pricing-packages .mods').forEach(function(ul){
+    var p=parseInt(ul.getAttribute('data-plan'),10),html='';
+    M.forEach(function(m){var on=m[1+p]===1;html+='<li'+(on?'':' class="off"')+'><span>'+m[0]+'</span><span class="mk '+(on?'yes':'no')+'">'+(on?'✓ Included':'✗ Not included')+'</span></li>'});
+    ul.innerHTML=html;
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#pricing-packages .dd')){
+      document.querySelectorAll('#pricing-packages .toggle[aria-expanded="true"]').forEach(function(b){
+        b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;
+      });
+    }
+  });
+  document.querySelectorAll('#pricing-packages .toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      panel.hidden=open;
+    });
+  });
+  let pScrolling=false;
+  window.addEventListener('wheel',function(e){
+    if(pScrolling)return;
+    const pk=document.getElementById('pricing-packages');
+    if(pk&&window.scrollY<40&&e.deltaY>10){
+      e.preventDefault();pScrolling=true;
+      pk.scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){pScrolling=false},700);
+    }
+  },{passive:false});
+})();
+</script>
+</section>
 
-      <!-- Slider Controls & Carousel Viewport -->
-      <div class="pricing-carousel-container">
-        <!-- Arrow Navigation -->
-        <button class="carousel-arrow prev-arrow" id="carouselPrev" aria-label="Previous Package">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button class="carousel-arrow next-arrow" id="carouselNext" aria-label="Next Package">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-
-        <!-- Carousel Track / Grid -->
-        <div class="pricing-carousel-track" id="pricingTrack">
-          
-    <div class="pricing-card-col" data-index="0">
-      <div class="pricingBox">
-        <span class="badge free">Free</span>
-        
-        
-        <div class="card-header-inner">
-          <div class="textDiv">
-            <span class="title">Trial Packages</span>
-            <div class="package-meta">
-              
-      <span class="meta-item"><i class="fa-solid fa-users"></i> 100 Student Limit</span>
-      <span class="meta-item"><i class="fa-solid fa-user-tie"></i> 20 Staff Limit</span>
-    
-            </div>
-            <span class="days"><i class="fa-regular fa-clock"></i> 15 Days Billing Cycle</span>
-          </div>
-        </div>
-
-        <div class="listWrapper">
-          
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Student Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Academics Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Slider Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Session Year Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holiday Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Timetable Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Exam Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Lesson Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Assignment Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Announcement Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Expense Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Leave Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Fees Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        School Gallery Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        ID Card - Certificate Generation
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Website Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Chat Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Transportation Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Live Online Classroom
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Online PTM
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Community
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        E-Library Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Learning Management System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Hostel Management System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Allocation System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holistic Report Module
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Inventory Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Placement
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Feedback &amp; Reports
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Alumni Portal
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Counseling Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        OBE Module
-      </span>
-    
-        </div>
-
-        <div class="pricing-card-footer">
-          <a href="contact.html?plan=trial" class="pricingBtn">
-            Start 15-Day Free Trial <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <p class="pricing-card-footnote">No credit card required • Instant access</p>
-        </div>
-      </div>
+  <!-- ================= MODULE-WISE PRICING SECTION ================= -->
+  <section id="module-pricing" class="container commonMT" style="padding:36px 16px 24px">
+    <style>
+      #module-pricing{--ink:#172554;--muted:#475569;--accent:#4C6FF0;--line:#E5E7EB}
+      #module-pricing .mp-head{text-align:center;max-width:680px;margin:0 auto 24px}
+      #module-pricing .mp-head h2{font-family:'Outfit',sans-serif;font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--ink);margin:0 0 8px}
+      #module-pricing .mp-head p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55}
+      #module-pricing .mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1100px;margin:0 auto}
+      @media(max-width:900px){#module-pricing .mp-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:600px){#module-pricing .mp-grid{grid-template-columns:1fr}}
+      #module-pricing .mp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(15,23,42,.04);transition:transform .2s,border-color .2s}
+      #module-pricing .mp-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+      #module-pricing .mp-name{font-weight:700;font-size:14.5px;color:var(--ink);margin:0 0 2px}
+      #module-pricing .mp-cat{font-size:12px;color:var(--muted);font-weight:500}
+      #module-pricing .mp-cost{text-align:right;flex-shrink:0}
+      #module-pricing .mp-cost strong{display:block;font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;color:var(--accent)}
+      #module-pricing .mp-cost span{font-size:11px;color:var(--muted)}
+    </style>
+    <div class="mp-head">
+      <h2>Module-Wise Pricing</h2>
+      <p>Need specific modules standalone? View individual per-student monthly rates or bundle them in Lite &amp; Elite for maximum savings.</p>
     </div>
-  
-
-    <div class="pricing-card-col" data-index="1">
-      <div class="pricingBox">
-        <span class="badge postpaid">Postpaid</span>
-        
-        
-        <div class="card-header-inner">
-          <div class="textDiv">
-            <span class="title">Edyfi Lite</span>
-            <div class="package-meta">
-              
-      <span class="meta-item"><i class="fa-solid fa-indian-rupee-sign"></i> <strong>₹ 25.00</strong> Per Student / Month</span>
-      <span class="meta-item"><i class="fa-solid fa-check-circle"></i> <strong>₹ 0.00</strong> Staff Charges (Free)</span>
-    
-            </div>
-            <span class="days"><i class="fa-regular fa-clock"></i> 30 Days Billing Cycle</span>
-          </div>
-        </div>
-
-        <div class="listWrapper">
-          
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Student Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Academics Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Slider Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Session Year Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holiday Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Timetable Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Exam Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Lesson Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Assignment Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Announcement Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Expense Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Leave Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Fees Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        School Gallery Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        ID Card - Certificate Generation
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Website Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Chat Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Transportation Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Live Online Classroom
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Online PTM
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Community
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        E-Library Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Learning Management System
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Hostel Management System
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Allocation System
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holistic Report Module
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Inventory Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Placement
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Feedback &amp; Reports
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Alumni Portal
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Counseling Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        OBE Module
-      </span>
-    
-        </div>
-
-        <div class="pricing-card-footer">
-          <a href="contact.html?plan=lite" class="pricingBtn">
-            Get Started with Lite <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <p class="pricing-card-footnote">Postpaid monthly billing • Cancel anytime</p>
-        </div>
-      </div>
-    </div>
-  
-
-    <div class="pricing-card-col" data-index="2">
-      <div class="pricingBox premium">
-        <span class="badge postpaid">Postpaid</span>
-        <div class="popular-ribbon"><i class="fa-solid fa-crown"></i> Most Popular</div>
-        
-        <div class="card-header-inner">
-          <div class="textDiv">
-            <span class="title">Edyfi Elite</span>
-            <div class="package-meta">
-              
-      <span class="meta-item"><i class="fa-solid fa-indian-rupee-sign"></i> <strong>₹ 30.00</strong> Per Student / Month</span>
-      <span class="meta-item"><i class="fa-solid fa-check-circle"></i> <strong>₹ 0.00</strong> Staff Charges (Free)</span>
-    
-            </div>
-            <span class="days"><i class="fa-regular fa-clock"></i> 30 Days Billing Cycle</span>
-          </div>
-        </div>
-
-        <div class="listWrapper">
-          
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Student Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Academics Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Slider Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Session Year Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holiday Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Timetable Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Exam Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Lesson Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Assignment Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Announcement Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Expense Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Leave Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Fees Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        School Gallery Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        ID Card - Certificate Generation
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Website Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Chat Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Transportation Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Staff Attendance Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Live Online Classroom
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Online PTM
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Community
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        E-Library Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Learning Management System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Hostel Management System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Teacher Allocation System
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Holistic Report Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Inventory Management
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Placement
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Feedback &amp; Reports
-      </span>
-    
-
-      <span class="lineThrough">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Alumni Portal
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        Counseling Module
-      </span>
-    
-
-      <span class="">
-        <img src="assets/right.svg" class="rightTickImg" alt="Included">
-        OBE Module
-      </span>
-    
-        </div>
-
-        <div class="pricing-card-footer">
-          <a href="contact.html?plan=elite" class="pricingBtn">
-            Get Started with Elite <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <p class="pricing-card-footnote">Postpaid monthly billing • Cancel anytime</p>
-        </div>
-      </div>
-    </div>
-  
-        </div>
-
-        <!-- Pagination Dots (Matching live edyfi.in expanded active dot) -->
-        <div class="pricing-slider-dots" id="pricingDots">
-          <button class="owl-dot active" data-index="0" aria-label="Trial Packages"></button>
-          <button class="owl-dot" data-index="1" aria-label="Edyfi Lite"></button>
-          <button class="owl-dot" data-index="2" aria-label="Edyfi Elite"></button>
-        </div>
-      </div>
+    <div class="mp-grid">
+      <div class="mp-card"><div><div class="mp-name">Student &amp; Admission CRM</div><div class="mp-cat">Academic &amp; Core</div></div><div class="mp-cost"><strong>₹5</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Attendance &amp; Biometric Sync</div><div class="mp-cat">Academic &amp; Core</div></div><div class="mp-cost"><strong>₹4</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Fee Management &amp; Online Pay</div><div class="mp-cat">Finance &amp; Accounts</div></div><div class="mp-cost"><strong>₹5</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Exam &amp; Holistic Report Card</div><div class="mp-cat">Academic &amp; Core</div></div><div class="mp-cost"><strong>₹5</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Transport &amp; GPS Tracking</div><div class="mp-cat">Operations &amp; Admin</div></div><div class="mp-cost"><strong>₹6</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">HR, Payroll &amp; Staff Leave</div><div class="mp-cat">HR &amp; Faculty</div></div><div class="mp-cost"><strong>₹4</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">E-Library Management</div><div class="mp-cat">Academic &amp; Core</div></div><div class="mp-cost"><strong>₹3</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Parent &amp; Student Mobile App</div><div class="mp-cat">Communication</div></div><div class="mp-cost"><strong>₹5</strong><span>/student/mo</span></div></div>
+      <div class="mp-card"><div><div class="mp-name">Hostel &amp; Mess Management</div><div class="mp-cat">Campus Life</div></div><div class="mp-cost"><strong>₹6</strong><span>/student/mo</span></div></div>
     </div>
   </section>
 
@@ -1074,7 +481,7 @@
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Service</a></li>
-            <li><a href="index.html#faqs">Knowledge Base</a></li>
+            <li><a href="faqs.html">Knowledge Base</a></li>
           </ul>
         </div>
       </div>
@@ -1089,7 +496,12 @@
         </div>
       </div>
     </div>
-  </footer>
+    <div class="footer-direct-contact" style="max-width:1200px;margin:20px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;line-height:1.55">
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">DIRECT INSTITUTIONAL HELPLINE</div><a href="tel:+919090301055" style="color:inherit;font-weight:700;text-decoration:none">+91-9090301055</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">EMAIL INQUIRIES</div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">CAMPUS HEADQUARTERS</div><div><strong>Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span><strong>Operational Office (Odisha):</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</div></div>
+  </div>
+</footer>
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>

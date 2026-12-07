@@ -1,190 +1,141 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — EdyFi Smart Education Management Portal</title>
-  <meta name="description"
-    content="KG To PG Education Management Solutions. Transform Your Institution with AI-Powered Excellence — EdyFi.">
-
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <!-- Core Stylesheet (Theme v6.3 - Enterprise Data Security) -->
-  <link rel="stylesheet" href="css/style.css?v=17.0">
-  <link rel="stylesheet" href="css/glass-concept.css">
-  <style>.login-split-section,.login-main-wrap,main{padding-top:96px!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>EdyFi � Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--ink:#1A2456;--muted:#4A5780;--accent:#4F6EF7;--gold:#F6B44B;--color-brand:#4C6FF0;--color-text:#0F172A;--color-muted:#64748B;--color-border:#E2E8F0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+.layout{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;background:linear-gradient(100deg,#F7F2EA 0%,#EFEEF5 40%,#E9EEF9 60%,#FBF6EE 100%);background-size:250% 250%;animation:bgshift 16s ease-in-out infinite}
+.brand::after{content:"";position:absolute;top:0;bottom:0;right:0;width:90px;background:transparent;pointer-events:none;z-index:2}
+.brand{position:relative;overflow:hidden;display:grid;place-items:center;padding:40px 24px;background:transparent}
+.brand::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(26,36,86,.16) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%);pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.6;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.bl1{width:380px;height:380px;left:-120px;top:-80px;background:rgba(79,110,247,.28)}
+.bl2{width:320px;height:320px;right:-100px;bottom:-100px;background:rgba(246,180,75,.34);animation-duration:17s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,30px) scale(1.1)}}
+.card{position:relative;z-index:1;width:min(580px,100%);aspect-ratio:650/400;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 22px 50px rgba(26,36,86,.18);opacity:0;filter:blur(12px);transform:scale(.94);animation:blurin 1.1s .1s cubic-bezier(.2,.7,.2,1) forwards;isolation:isolate;transition:transform .4s ease;transform-style:preserve-3d}
+@keyframes blurin{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes slidein{to{opacity:1;transform:none}}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aurora{position:absolute;left:50%;top:50%;width:140%;height:60%;margin-left:-70%;margin-top:-30%;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none;z-index:0;background:linear-gradient(90deg,rgba(79,110,247,.5),rgba(246,180,75,.45),rgba(79,110,247,.4));animation:aur 12s ease-in-out infinite alternate}
+.aur2{animation-duration:16s;animation-direction:alternate-reverse;opacity:.3;transform:rotate(-14deg)}
+@keyframes aur{from{transform:translateX(-6%) rotate(-6deg)}to{transform:translateX(6%) rotate(8deg)}}
+.sheen{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);animation:sweep 4.5s 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{left:-60%}60%,100%{left:120%}}
+.float{position:absolute;opacity:.55;pointer-events:none;animation:bob 6s ease-in-out infinite}
+.f1{left:8%;top:14%;width:26px;animation-duration:5.5s}
+.f2{right:9%;top:10%;width:30px;animation-duration:7s;animation-delay:-2s}
+.f3{left:12%;bottom:12%;width:24px;animation-duration:6.2s;animation-delay:-3s}
+.f4{right:14%;bottom:18%;width:28px;animation-duration:8s;animation-delay:-1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.form-side{position:relative;overflow:hidden;display:grid;place-items:center;padding:40px 24px;background:transparent}
+.form-side>*{position:relative;z-index:1}
+.form-side::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(26,36,86,.10) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 80%);mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 80%);pointer-events:none;z-index:0}
+.help{position:absolute;top:22px;right:24px;z-index:2;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.foot{position:absolute;left:0;right:0;bottom:22px;z-index:2;text-align:center;font-size:13px;color:var(--muted)}
+.foot b{color:var(--ink)}
+@keyframes bgshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.orb2{position:absolute;border-radius:50%;filter:blur(50px);opacity:.3;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.o3{width:260px;height:260px;left:-80px;bottom:-60px;background:rgba(79,110,247,.22)}
+.o4{width:220px;height:220px;right:-70px;top:-60px;background:rgba(246,180,75,.25);animation-duration:21s}
+.wave{position:absolute;left:-10%;width:120%;height:140px;opacity:.12;pointer-events:none;animation:wavemove 9s linear infinite}
+.wv1{top:12%}
+.wv2{bottom:10%;animation-duration:13s;animation-direction:reverse}
+@keyframes wavemove{from{transform:translateX(0)}to{transform:translateX(-8%)}}
+.login-card-box{width:min(440px,100%);background:#FFFFFF!important;border:1px solid rgba(226,232,240,.85)!important;border-radius:20px!important;padding:2.25rem!important;box-shadow:0 20px 50px rgba(15,23,42,.08)!important;opacity:0;transform:translateX(48px);animation:slidein .9s .3s cubic-bezier(.2,.7,.2,1) forwards;position:relative;z-index:1}
+.bgdots{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgdot{position:absolute;bottom:-20px;border-radius:50%;background:rgba(79,110,247,.35);animation-name:rise2;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes rise2{0%{transform:translateY(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-110vh);opacity:0}}
+.gorb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;z-index:0;animation:drift 20s ease-in-out infinite alternate}
+.g1{width:300px;height:300px;left:30%;top:-100px;background:rgba(79,110,247,.3)}
+.g2{width:260px;height:260px;left:62%;bottom:-90px;background:rgba(246,180,75,.3);animation-duration:24s}
+.g3{width:220px;height:220px;left:10%;bottom:20%;background:rgba(79,110,247,.2);animation-duration:18s}
+.tile{position:absolute;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(26,36,86,.08);pointer-events:none;z-index:0;animation:tilemove linear infinite}
+.tile svg{width:28px;height:28px;opacity:.75}
+.flogo{position:absolute;width:74px;pointer-events:none;z-index:0;animation:tilemove linear infinite,flogofade linear infinite}
+@keyframes flogofade{0%{opacity:0}20%{opacity:.5}80%{opacity:.5}100%{opacity:0}}
+.flogo img{width:100%;display:block}
+@keyframes tilemove{from{transform:translate(-20vw,30vh) rotate(-12deg)}to{transform:translate(120vw,-20vh) rotate(12deg)}}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.brand{min-height:52vh}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;opacity:1!important;transform:none!important}.sheen{display:none}}
+.login-clean-header{margin-bottom:1.5rem}
+.clean-auth-title{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:#0F172A;margin:0 0 .4rem;letter-spacing:-.02em}
+.clean-auth-subtitle{font-size:.95rem;color:#64748B;margin:0;line-height:1.5}
+.clean-auth-form{display:flex;flex-direction:column;gap:1.15rem}
+.clean-form-group{display:flex;flex-direction:column;gap:.45rem}
+.clean-label{font-size:.875rem;font-weight:600;color:#0F172A}
+.clean-input-wrap{position:relative;display:flex;align-items:center}
+.clean-input-icon{position:absolute;left:14px;color:#94A3B8;pointer-events:none;display:flex}
+.clean-input{width:100%;padding:12px 42px;border:1.5px solid #E2E8F0;border-radius:12px;font-size:.95rem;color:#0F172A;background:#F8FAFC;transition:border-color .2s,box-shadow .2s;font-family:inherit}
+.clean-input:focus{outline:none;border-color:#4C6FF0;background:#fff;box-shadow:0 0 0 4px rgba(76,111,240,.12)}
+.clean-eye-btn{position:absolute;right:12px;background:none;border:0;color:#94A3B8;cursor:pointer;display:flex;padding:4px}
+.clean-forgot-row{display:flex;justify-content:flex-end;margin-top:-.35rem}
+.clean-forgot-link{font-size:.85rem;font-weight:600;color:#475569;text-decoration:none}
+.clean-forgot-link:hover{color:#4C6FF0}
+.clean-signin-btn{width:100%;padding:13px 20px;border:0;border-radius:12px;background:#4C6FF0;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(76,111,240,.28);transition:transform .15s,box-shadow .15s;font-family:inherit}
+.clean-signin-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(76,111,240,.35)}
+.clean-signup-prompt{text-align:center;font-size:.875rem;color:#64748B;margin-top:.25rem}
+.clean-signup-link{color:#4C6FF0;font-weight:700;text-decoration:none}
+.clean-field-group{display:flex;flex-direction:column;gap:.45rem}
+.clean-field-label{font-size:.875rem;font-weight:600;color:#0F172A}
+.clean-input-box{position:relative;display:flex;align-items:center;border:1.5px solid #E2E8F0;border-radius:12px;background:#F8FAFC;transition:border-color .2s,box-shadow .2s}
+.clean-input-box:focus-within{border-color:#4C6FF0;background:#fff;box-shadow:0 0 0 4px rgba(76,111,240,.12)}
+.clean-input-box .clean-input-icon{position:static;margin-left:14px;color:#94A3B8;display:flex;flex-shrink:0}
+.clean-input-box input{width:100%;padding:12px 14px;border:0;background:transparent;font-size:.95rem;color:#0F172A;font-family:inherit;outline:none}
+.clean-input-box .clean-eye-btn{position:static;margin-right:10px;background:none;border:0;color:#94A3B8;cursor:pointer;display:flex;padding:4px;flex-shrink:0}
+#floatingWaBtn{display:none!important}
+@media (max-width: 860px) {
+  .form-side { display: flex !important; flex-direction: column; align-items: center; padding: 20px 16px 28px !important; gap: 16px; }
+  .form-side .help { position: static !important; align-self: flex-end; }
+  .form-side .foot { position: static !important; justify-content: center; text-align: center !important; margin-top: 4px !important; }
+  .login-card-box { padding: 1.75rem 1.25rem !important; }
+}
+</style>
 </head>
-
 <body>
-
-
-
-
-  <!-- =========================================================================
-       1. NAVIGATION BAR
-       Logo, Home, Features, About Us, Pricing, FAQs, Contact, Language, Login, Start Trial
-       ========================================================================= -->
-      <!-- ================= HEADER NAVIGATION ================= -->
-  <header class="header-nav-wrap" id="navbarWrap">
-    <div class="container navbar-container">
-
-      <!-- Brand Logo (Works as Home Button) -->
-      <div class="brand-logo-wrap">
-        <a href="index.html" class="brand-logo" aria-label="EdyFi Home">
-          <img src="assets/edyfi-logo-nav.png" alt="EdyFi" class="brand-logo-img">
-        </a>
-      </div>
-
-      <!-- Main Navigation Menu (Clean Floating Layout with Services Dropdown) -->
-      <nav>
-        <ul class="nav-menu">
-          <!-- Services Dropdown with Portals Option -->
-                    <li class="nav-item-dropdown">
-            <a href="services.html" class="nav-link">
-              Services
-              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <div class="nav-dropdown-menu">
-              <a href="service-detail.html?service=website" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-                <span class="nav-drop-text">Free Institutional Website</span>
-              </a>
-              <a href="service-detail.html?service=setup" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <span class="nav-drop-text">Implementation &amp; Setup</span>
-              </a>
-              <a href="service-detail.html?service=training" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                <span class="nav-drop-text">Dedicated Training Sessions</span>
-              </a>
-              <a href="service-detail.html?service=customization" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-                <span class="nav-drop-text">Customization per Requirement</span>
-              </a>
-              <a href="service-detail.html?service=migration" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-                <span class="nav-drop-text">Data Migration &amp; Assistance</span>
-              </a>
-              <a href="service-detail.html?service=support" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                <span class="nav-drop-text">Dedicated Support &amp; Helpdesk</span>
-              </a>
-              <a href="portal-detail.html" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-                <span class="nav-drop-text">Purpose-Built Portals</span>
-              </a>
-            </div>
-          </li>
-          <li class="nav-item-dropdown">
-            <a href="features.html" class="nav-link">
-              Features
-              <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </a>
-            <div class="nav-dropdown-menu">
-              <a href="feature-detail.html?category=Academic+%26+Core" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-                <span class="nav-drop-text">Academic &amp; Core</span>
-              </a>
-              <a href="feature-detail.html?category=HR+%26+Faculty" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                <span class="nav-drop-text">HR &amp; Faculty</span>
-              </a>
-              <a href="feature-detail.html?category=Finance+%26+Accounts" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-                <span class="nav-drop-text">Finance &amp; Accounts</span>
-              </a>
-              <a href="feature-detail.html?category=Operations+%26+Admin" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
-                <span class="nav-drop-text">Operations &amp; Admin</span>
-              </a>
-              <a href="feature-detail.html?category=Communication" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
-                <span class="nav-drop-text">Communication &amp; Media</span>
-              </a>
-              <a href="feature-detail.html?category=Campus+Life" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-                <span class="nav-drop-text">Campus Life</span>
-              </a>
-              <a href="feature-detail.html?category=Higher+Ed+%26+Career" class="nav-dropdown-item">
-                <span class="nav-drop-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-                <span class="nav-drop-text">Higher Ed &amp; Career</span>
-              </a>
-            </div>
-          </li>
-          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
-
-            <!-- Right Action Items: Language, Login, Request Demo & Glass Quick Connects -->
-      <div class="nav-right-actions">
-        <!-- Language Selector -->
-        <div class="language-selector">
-          <button class="language-btn" aria-label="Select Language">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span id="currentLangLabel">EN</span>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div class="language-dropdown">
-            <a href="#" class="lang-opt" data-lang="en"><span>🇺🇸</span> English</a>
-            <a href="#" class="lang-opt" data-lang="hi"><span>🇮🇳</span> हिन्दी (Hindi)</a>
-            <a href="#" class="lang-opt" data-lang="ta"><span>🇮🇳</span> தமிழ் (Tamil)</a>
-            <a href="#" class="lang-opt" data-lang="te"><span>🇮🇳</span> తెలుగు (Telugu)</a>
-            <a href="#" class="lang-opt" data-lang="kn"><span>🇮🇳</span> ಕನ್ನಡ (Kannada)</a>
-            <a href="#" class="lang-opt" data-lang="es"><span>🇪🇸</span> Español</a>
-          </div>
-        </div>
-
-        <!-- Login Button -->
-        <a href="login.html" class="nav-btn-login" style="background:#4C6FF0; color:#FFFFFF !important; font-weight:800; box-shadow:0 4px 14px rgba(14,165,233,0.35);">Login</a>
-
-        <!-- Request Demo CTA Button with Specular Animation -->
-        <a href="contact.html" class="nav-btn-demo specular-btn">
-          <span>Start Trial</span>
-        </a>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button class="mobile-menu-btn" aria-label="Toggle menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="4" y1="8" x2="20" y2="8" />
-            <line x1="4" y1="16" x2="20" y2="16" />
-          </svg>
-        </button>
-      </div></div>
-  </header>
-
-  <!-- =========================================================================
-       CLEAN AUTHENTICATION SECTION (EXACT USER SPECIFICATION)
-       - Heading: "Welcome Back!"
-       - Subtitle: "Enter your credentials to access your academic portal."
-       - Fields: Email Address, Password (with eye toggle), Institute Code ("What's this?")
-       - Right-aligned "Forgot password?"
-       - Light Teal Sign In Button: "Sign in →"
-       - Footer: "New user Sign up to manage your institute activities seamlessly"
-       ========================================================================= -->
-      <main class="login-clean-main">
-    <!-- Single Interconnected Master Card with Clean Division -->
-    <div class="login-unified-card">
-
-      <!-- LEFT PANE: Clean Interactive Auth Form -->
-      <div class="login-form-pane">
+<div class="layout">
+  <div class="bgdots" id="bgdots" aria-hidden="true"></div>
+  <div class="flogo" style="top:24%;animation-duration:32s;animation-delay:-4s" aria-hidden="true"><img src="assets/edyfi-logo-nav.png" alt=""></div>
+  <div class="flogo" style="top:88%;animation-duration:40s;animation-delay:-18s;width:56px" aria-hidden="true"><img src="assets/edyfi-logo-nav.png" alt=""></div>
+  <div class="tile" style="top:70%;animation-duration:26s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4F6EF7" stroke-width="1.6"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/></svg></div>
+  <div class="tile" style="top:55%;animation-duration:34s;animation-delay:-12s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6B44B" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V15h8v-1.5A6 6 0 0012 3z"/></svg></div>
+  <div class="tile" style="top:80%;animation-duration:30s;animation-delay:-6s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4F6EF7" stroke-width="1.6"><path d="M4 4h10v16H4zM14 8h6v12h-6"/></svg></div>
+  <div class="tile" style="top:62%;animation-duration:38s;animation-delay:-20s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F6B44B" stroke-width="1.6"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+  <div class="gorb g1" aria-hidden="true"></div>
+  <div class="gorb g2" aria-hidden="true"></div>
+  <div class="gorb g3" aria-hidden="true"></div>
+  <section class="brand" aria-label="EdyFi brand">
+    <div class="blob bl1" aria-hidden="true"></div>
+    <div class="blob bl2" aria-hidden="true"></div>
+    <svg class="float f1" viewBox="0 0 24 24" fill="none" stroke="#F6B44B" stroke-width="1.6" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5V15h8v-1.5A6 6 0 0012 3z"/></svg>
+    <svg class="float f2" viewBox="0 0 24 24" fill="none" stroke="#4F6EF7" stroke-width="1.6" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v4c0 1.5 2.7 3 6 3s6-1.5 6-3v-4"/></svg>
+    <svg class="float f3" viewBox="0 0 24 24" fill="none" stroke="#4F6EF7" stroke-width="1.6" aria-hidden="true"><path d="M4 4h10v16H4zM14 8h6v12h-6"/></svg>
+    <svg class="float f4" viewBox="0 0 24 24" fill="none" stroke="#F6B44B" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="aurora aur2" aria-hidden="true"></div>
+    <div class="card" id="tiltcard">
+      <video autoplay muted loop playsinline preload="auto"><source src="assets/edyfi-logo-smooth-exit-v3.mp4" type="video/mp4"></video>
+      <div class="sheen" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="form-side" aria-label="Form area">
+    <div class="orb2 o3" aria-hidden="true"></div>
+    <div class="orb2 o4" aria-hidden="true"></div>
+    <svg class="wave wv1" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 10 480 110 720 60 C960 10 1200 110 1440 60 L1440 140 L0 140 Z" fill="rgba(246,180,75,.25)"/></svg>
+    <svg class="wave wv2" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C260 30 520 120 780 80 C1040 40 1260 120 1440 80 L1440 140 L0 140 Z" fill="rgba(246,180,75,.2)"/></svg>
+    <div class="help" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border:1px solid rgba(79,110,247,.22);border-radius:9999px;padding:6px 14px;box-shadow:0 4px 14px rgba(26,36,86,.08)"><a href="contact.html" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:13px">Need help?</a><a href="https://wa.me/919090301055" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:inline-flex;align-items:center"><img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:22px;height:22px;border-radius:50%;display:block"></a></div>
+    <div class="login-card-box"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}" style="position:absolute;top:20px;right:24px;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid #cbd5e1;color:#172554;font-weight:600;font-size:13px;padding:6px 14px;border-radius:8px;cursor:pointer">← Back</button>
 
         <!-- Header Section -->
         <div class="login-clean-header">
-          <button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}" style="display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid #cbd5e1;color:#172554;font-weight:600;font-size:13px;padding:6px 14px;border-radius:8px;cursor:pointer;margin-bottom:16px">← Back</button>
           <h1 class="clean-auth-title" id="authTitle">Welcome Back!</h1>
           <p class="clean-auth-subtitle" id="authSubtitle">Enter your credentials to access your academic portal.</p>
         </div>
@@ -257,423 +208,27 @@
           </div>
 
         </form>
-
-      </div>
-
-      <!-- RIGHT PANE: Full-Height Video Showcase Section -->
-      <div class="login-video-pane">
-        <!-- Video Player Frame -->
-        <div class="login-video-player-frame">
-          <video autoplay muted loop playsinline class="login-suite-video" preload="auto">
-            <source src="assets/edyfi-login-showcase.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
         </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Clean Format Dedicated Stylesheet -->
-    <!-- Clean Format Dedicated Stylesheet (v15.0 with Brand Palette & Video Showcase) -->
-    <!-- Dedicated Stylesheet: Single Interconnected Combined Master Card (v17.0) -->
-  <style>
-    :root {
-      --color-brand: #4C6FF0;       /* Brand identity, buttons, links */
-      --color-brand-hover: #3858D6; /* Rich royal blue hover */
-      --color-highlight: #4C6FF0;   /* Highlights, badges, CTAs */
-      --color-navy: #172554;        /* Headings, sidebar, footer */
-      --color-text: #0F172A;        /* Primary text, dark elements */
-      --color-text-sub: #475569;    /* Subtext muted tone */
-      --color-input-bg: #F8FAFC;    /* Soft neutral field background */
-      --color-border: #E2E8F0;      /* Clean card border */
-    }
-
-    body {
-      background-color: #FAF6F0;
-      color: var(--color-text);
-    }
-
-    .login-clean-main {
-      min-height: calc(100vh - 80px);
-      padding: 0;
-      display: flex;
-      align-items: stretch;
-      justify-content: stretch;
-      position: relative;
-      z-index: 2;
-      background: #FFFFFF;
-    }
-
-    /* FULL-PAGE SPLIT LAYOUT (NO CARD) */
-    .login-unified-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-      min-height: calc(100vh - 80px);
-      background: #FFFFFF;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      overflow: hidden;
-      margin: 0;
-      box-sizing: border-box;
-      align-items: stretch;
-    }
-
-    /* LEFT PANE: Form Section */
-    .login-form-pane {
-      padding: 3rem clamp(2rem, 6vw, 5.5rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      border-right: 1px solid var(--color-border);
-      box-sizing: border-box;
-      background: #FFFFFF;
-    }
-
-    .login-clean-header,
-    .clean-auth-form {
-      width: 100%;
-      max-width: 420px;
-    }
-
-    /* Auth Mode Switcher Tabs */
-    .auth-tabs-row {
-      display: flex;
-      background: #F1F5F9;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 1.75rem;
-      gap: 4px;
-    }
-
-    .auth-tab-btn {
-      flex: 1;
-      padding: 9px 16px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      font-family: var(--font-heading, 'Outfit', sans-serif);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--color-text-sub);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .auth-tab-btn.active {
-      background: #FFFFFF;
-      color: var(--color-brand);
-      box-shadow: 0 2px 8px rgba(23, 37, 84, 0.08);
-    }
-
-    /* Header Section */
-    .login-clean-header {
-      text-align: left;
-      margin-bottom: 1.75rem;
-    }
-
-    .clean-auth-title {
-      font-family: var(--font-heading, 'Outfit', 'Plus Jakarta Sans', sans-serif);
-      font-size: 2.1rem;
-      font-weight: 850;
-      color: var(--color-navy) !important;
-      margin: 0 0 0.45rem;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .clean-auth-subtitle {
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.93rem;
-      color: var(--color-text-sub) !important;
-      margin: 0;
-      line-height: 1.45;
-    }
-
-    /* Form Fields */
-    .clean-auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .clean-field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .clean-label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .clean-field-label {
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--color-text) !important;
-      letter-spacing: -0.01em;
-    }
-
-    .clean-info-link {
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.82rem;
-      font-weight: 650;
-      color: var(--color-brand) !important;
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .clean-info-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Inputs */
-    .clean-input-box {
-      display: flex;
-      align-items: center;
-      background: var(--color-input-bg);
-      border: 1.5px solid var(--color-border);
-      border-radius: 12px;
-      padding: 0 14px;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      box-sizing: border-box;
-    }
-
-    .clean-input-box:hover {
-      border-color: #CBD5E1;
-      background: #FFFFFF;
-    }
-
-    .clean-input-box:focus-within {
-      background: #FFFFFF;
-      border-color: var(--color-brand);
-      box-shadow: 0 0 0 3px rgba(76, 111, 240, 0.2);
-    }
-
-    .clean-input-icon {
-      color: #94A3B8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: 12px;
-      flex-shrink: 0;
-      transition: color 0.2s ease;
-    }
-
-    .clean-input-box:focus-within .clean-input-icon {
-      color: var(--color-brand);
-    }
-
-    .clean-input-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      padding: 13px 0;
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.95rem;
-      color: var(--color-text);
-      min-width: 0;
-    }
-
-    .clean-eye-btn {
-      background: none;
-      border: none;
-      padding: 6px;
-      color: #94A3B8;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.18s ease;
-      flex-shrink: 0;
-    }
-
-    .clean-eye-btn:hover {
-      color: var(--color-brand);
-    }
-
-    .clean-forgot-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: -0.25rem;
-    }
-
-    .clean-forgot-link {
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #64748B;
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .clean-forgot-link:hover {
-      color: var(--color-brand);
-      text-decoration: underline;
-    }
-
-    /* Primary Action Button (#4C6FF0) */
-    .clean-signin-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      border: none;
-      background: var(--color-brand) !important;
-      color: #FFFFFF !important;
-      font-family: var(--font-heading, 'Outfit', 'Plus Jakarta Sans', sans-serif);
-      font-size: 1.05rem;
-      font-weight: 750;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 8px 24px -3px rgba(76, 111, 240, 0.38) !important;
-      margin-top: 0.25rem;
-    }
-
-    .clean-signin-btn:hover {
-      background: var(--color-brand-hover) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -3px rgba(76, 111, 240, 0.48) !important;
-    }
-
-    .clean-signin-btn:active {
-      transform: translateY(0);
-      box-shadow: 0 4px 12px rgba(76, 111, 240, 0.3) !important;
-    }
-
-    .clean-btn-spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #FFFFFF;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    .clean-btn-arrow {
-      transition: transform 0.2s ease;
-    }
-
-    .clean-signin-btn:hover .clean-btn-arrow {
-      transform: translateX(4px);
-    }
-
-    /* Status Toast */
-    .clean-auth-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: rgba(76, 111, 240, 0.1);
-      border: 1px solid rgba(76, 111, 240, 0.25);
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--color-brand);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--color-brand);
-      animation: pulse 1.5s infinite;
-    }
-
-    .clean-signup-prompt {
-      text-align: center;
-      margin-top: 0.35rem;
-      font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-      font-size: 0.88rem;
-      color: #64748B;
-      line-height: 1.45;
-    }
-
-    .clean-signup-link {
-      color: var(--color-brand);
-      font-weight: 750;
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .clean-signup-link:hover {
-      text-decoration: underline;
-    }
-
-    /* RIGHT PANE: Video Showcase Section */
-    .login-video-pane {
-      background: #FAF6F0;
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .login-video-player-frame {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #000000;
-      line-height: 0;
-      box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.16);
-      border: 1.5px solid rgba(76, 111, 240, 0.16);
-    }
-
-    .login-suite-video {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      aspect-ratio: 16 / 9;
-    }
-
-    /* Keyframes */
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .login-unified-card {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .login-form-pane {
-        border-right: none;
-        border-bottom: 1px solid var(--color-border);
-        padding: 2.25rem 1.5rem;
-      }
-      .login-video-pane {
-        padding: 0;
-        min-height: 280px;
-      }
-    }
-  </style>
-
-  <!-- Clean Login Interactive Logic -->
-  <script>
+    <p class="foot" style="left:auto;right:24px;text-align:right;display:inline-flex;align-items:center;gap:8px;margin:0"><img src="assets/edyfi-logo-nav.png" alt="EdyFi" style="height:22px;width:auto;display:block"><span>Trusted by schools and colleges</span></p>
+  </section>
+</div>
+<script>
+(function(){
+  var tc=document.getElementById('tiltcard');
+  if(tc){var brand=tc.closest('.brand');brand.addEventListener('pointermove',function(e){var r=tc.getBoundingClientRect();var dx=(e.clientX-(r.left+r.width/2))/r.width;var dy=(e.clientY-(r.top+r.height/2))/r.height;tc.style.transform='perspective(900px) rotateX('+(-dy*6)+'deg) rotateY('+(dx*8)+'deg)';});brand.addEventListener('pointerleave',function(){tc.style.transform='';});}
+  var c=document.getElementById('bgdots');
+  if(c){for(var i=0;i<20;i++){
+    var d=document.createElement('span');d.className='bgdot';
+    var s=4+Math.random()*9;
+    d.style.width=s+'px';d.style.height=s+'px';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.animationDuration=(9+Math.random()*11)+'s';
+    d.style.animationDelay=(-Math.random()*14)+'s';
+    c.appendChild(d);
+  }}
+})();
+</script>
+<script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Password Visibility Toggle
       const cleanEyeToggle = document.getElementById('cleanEyeToggle');
@@ -759,7 +314,52 @@
       <span class="floating-wa-status">Instant Help</span>
     </div>
   </a>
+  <style>
+    .login-float-emojis{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+    .login-float-emojis span{position:absolute;font-size:26px;opacity:.22;user-select:none;animation:loginFloat 5.5s ease-in-out infinite alternate}
+    .login-float-emojis img{width:52px;height:auto;display:block;mix-blend-mode:multiply}
+    @keyframes loginFloat{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(8deg)}}
+  .login-clean-header{margin-bottom:1.5rem}
+.clean-auth-title{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:#0F172A;margin:0 0 .4rem;letter-spacing:-.02em}
+.clean-auth-subtitle{font-size:.95rem;color:#64748B;margin:0;line-height:1.5}
+.clean-auth-form{display:flex;flex-direction:column;gap:1.15rem}
+.clean-form-group{display:flex;flex-direction:column;gap:.45rem}
+.clean-label{font-size:.875rem;font-weight:600;color:#0F172A}
+.clean-input-wrap{position:relative;display:flex;align-items:center}
+.clean-input-icon{position:absolute;left:14px;color:#94A3B8;pointer-events:none;display:flex}
+.clean-input{width:100%;padding:12px 42px;border:1.5px solid #E2E8F0;border-radius:12px;font-size:.95rem;color:#0F172A;background:#F8FAFC;transition:border-color .2s,box-shadow .2s;font-family:inherit}
+.clean-input:focus{outline:none;border-color:#4C6FF0;background:#fff;box-shadow:0 0 0 4px rgba(76,111,240,.12)}
+.clean-eye-btn{position:absolute;right:12px;background:none;border:0;color:#94A3B8;cursor:pointer;display:flex;padding:4px}
+.clean-forgot-row{display:flex;justify-content:flex-end;margin-top:-.35rem}
+.clean-forgot-link{font-size:.85rem;font-weight:600;color:#475569;text-decoration:none}
+.clean-forgot-link:hover{color:#4C6FF0}
+.clean-signin-btn{width:100%;padding:13px 20px;border:0;border-radius:12px;background:#4C6FF0;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(76,111,240,.28);transition:transform .15s,box-shadow .15s;font-family:inherit}
+.clean-signin-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(76,111,240,.35)}
+.clean-signup-prompt{text-align:center;font-size:.875rem;color:#64748B;margin-top:.25rem}
+.clean-signup-link{color:#4C6FF0;font-weight:700;text-decoration:none}
+.clean-field-group{display:flex;flex-direction:column;gap:.45rem}
+.clean-field-label{font-size:.875rem;font-weight:600;color:#0F172A}
+.clean-input-box{position:relative;display:flex;align-items:center;border:1.5px solid #E2E8F0;border-radius:12px;background:#F8FAFC;transition:border-color .2s,box-shadow .2s}
+.clean-input-box:focus-within{border-color:#4C6FF0;background:#fff;box-shadow:0 0 0 4px rgba(76,111,240,.12)}
+.clean-input-box .clean-input-icon{position:static;margin-left:14px;color:#94A3B8;display:flex;flex-shrink:0}
+.clean-input-box input{width:100%;padding:12px 14px;border:0;background:transparent;font-size:.95rem;color:#0F172A;font-family:inherit;outline:none}
+.clean-input-box .clean-eye-btn{position:static;margin-right:10px;background:none;border:0;color:#94A3B8;cursor:pointer;display:flex;padding:4px;flex-shrink:0}
+#floatingWaBtn{display:none!important}
+@media (max-width: 860px) {
+  .form-side { display: flex !important; flex-direction: column; align-items: center; padding: 20px 16px 28px !important; gap: 16px; }
+  .form-side .help { position: static !important; align-self: flex-end; }
+  .form-side .foot { position: static !important; justify-content: center; text-align: center !important; margin-top: 4px !important; }
+  .login-card-box { padding: 1.75rem 1.25rem !important; }
+}
+</style>
+  <div class="login-float-emojis" aria-hidden="true">
+    <span style="left:4%;top:18%;animation-delay:0s"><img src="assets/edyfi-logo.png" alt=""></span>
+    <span style="right:5%;top:16%;animation-delay:.8s">🎓</span>
+    <span style="left:6%;bottom:18%;animation-delay:1.5s">📚</span>
+    <span style="right:6%;bottom:20%;animation-delay:2.1s"><img src="assets/edyfi-logo.png" alt=""></span>
+    <span style="left:46%;top:14%;animation-delay:1.1s">💡</span>
+    <span style="left:48%;bottom:12%;animation-delay:2.6s">🏫</span>
+  </div>
+
 </body>
-
-
 </html>

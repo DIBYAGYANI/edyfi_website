@@ -111,8 +111,9 @@
             </div>
           </li>
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a>
+        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" id="navWaBtn" aria-label="WhatsApp" style="display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin-left:8px;transition:transform .2s"><img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:36px;height:36px;object-fit:contain;display:block"></a></li>
         </ul>
       </nav>
 
@@ -132,12 +133,18 @@
             </svg>
           </button>
           <div class="language-dropdown">
-            <a href="#" class="lang-opt" data-lang="en"><span>ðŸ‡ºðŸ‡¸</span> English</a>
-            <a href="#" class="lang-opt" data-lang="hi"><span>ðŸ‡®ðŸ‡³</span> à¤¹à¤¿à¤¨à¥à¤¦à¥€ (Hindi)</a>
-            <a href="#" class="lang-opt" data-lang="ta"><span>ðŸ‡®ðŸ‡³</span> à®¤à®®à®¿à®´à¯ (Tamil)</a>
-            <a href="#" class="lang-opt" data-lang="te"><span>ðŸ‡®ðŸ‡³</span> à°¤à±†à°²à±à°—à± (Telugu)</a>
-            <a href="#" class="lang-opt" data-lang="kn"><span>ðŸ‡®ðŸ‡³</span> à²•à²¨à³à²¨à²¡ (Kannada)</a>
-            <a href="#" class="lang-opt" data-lang="es"><span>ðŸ‡ªðŸ‡¸</span> EspaÃ±ol</a>
+            <a href="#" class="lang-opt" data-lang="en"><span>🇺🇸</span> English</a>
+            <a href="#" class="lang-opt" data-lang="hi"><span>🇮🇳</span> हिन्दी (Hindi)</a>
+            <a href="#" class="lang-opt" data-lang="ta"><span>🇮🇳</span> தமிழ் (Tamil)</a>
+            <a href="#" class="lang-opt" data-lang="te"><span>🇮🇳</span> తెలుగు (Telugu)</a>
+            <a href="#" class="lang-opt" data-lang="kn"><span>🇮🇳</span> ಕನ್ನಡ (Kannada)</a>
+            <a href="#" class="lang-opt" data-lang="ml"><span>🇮🇳</span> മലയാളം (Malayalam)</a>
+            <a href="#" class="lang-opt" data-lang="mr"><span>🇮🇳</span> मराठी (Marathi)</a>
+            <a href="#" class="lang-opt" data-lang="gu"><span>🇮🇳</span> ગુજરાતી (Gujarati)</a>
+            <a href="#" class="lang-opt" data-lang="bn"><span>🇮🇳</span> বাংলা (Bengali)</a>
+            <a href="#" class="lang-opt" data-lang="or"><span>🇮🇳</span> ଓଡ଼ିଆ (Odia)</a>
+            <a href="#" class="lang-opt" data-lang="pa"><span>🇮🇳</span> ਪੰਜਾਬੀ (Punjabi)</a>
+            <a href="#" class="lang-opt" data-lang="es"><span>🇪🇸</span> Español</a>
           </div>
         </div>
 
@@ -629,7 +636,39 @@ const rbeEl=document.getElementById('role-based-empowerment');
 if(rbeEl){new IntersectionObserver(e=>{if(e[0].isIntersecting)rbeEl.classList.add('rbe-visible')},{threshold:.15}).observe(rbeEl)}
 R.__book={set(i){clearTimeout(timer);cancelAnimationFrame(raf);busy=false;cur=i;rest()},mid(a,b,e){clearTimeout(timer);busy=true;pose(build(a,b),e)}}})();
 </script>
+  <script>
+    (function () {
+      let fScrolling = false;
+      window.addEventListener('wheel', function (e) {
+        if (fScrolling) return;
+        const nextSec = document.querySelector('.features-institutional-section');
+        if (nextSec && window.scrollY < 150 && e.deltaY > 5) {
+          e.preventDefault();
+          fScrolling = true;
+          const targetY = nextSec.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          setTimeout(function () { fScrolling = false; }, 750);
+        }
+      }, { passive: false });
+    })();
+  </script>
 </body></html>
+  <script>
+    (function () {
+      let fScrolling = false;
+      window.addEventListener('wheel', function (e) {
+        if (fScrolling) return;
+        const nextSec = document.querySelector('.features-institutional-section');
+        if (nextSec && window.scrollY < 150 && e.deltaY > 5) {
+          e.preventDefault();
+          fScrolling = true;
+          const targetY = nextSec.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          setTimeout(function () { fScrolling = false; }, 750);
+        }
+      }, { passive: false });
+    })();
+  </script>
 </body></html>
 
   <!-- =========================================================================
@@ -653,7 +692,7 @@ R.__book={set(i){clearTimeout(timer);cancelAnimationFrame(raf);busy=false;cur=i;
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
           <h3 class="acc-role-title">For Leadership &amp; Trustees</h3>
-          <p class="acc-role-tagline">360Â° Executive Intelligence &amp; Oversight</p>
+          <p class="acc-role-tagline">360° Executive Intelligence &amp; Oversight</p>
           <ul class="acc-role-list">
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Real-time business intelligence (BI) dashboards &amp; enrollment trends</li>
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Multi-campus consolidated fee collections &amp; expenditure audit trails</li>
@@ -803,7 +842,12 @@ R.__book={set(i){clearTimeout(timer);cancelAnimationFrame(raf);busy=false;cur=i;
         </div>
       </div>
 
-      <div class="footer-bottom-row">
+        <div class="footer-direct-contact" style="max-width:1200px;margin:20px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;line-height:1.55">
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">DIRECT INSTITUTIONAL HELPLINE</div><a href="tel:+919090301055" style="color:inherit;font-weight:700;text-decoration:none">+91-9090301055</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">EMAIL INQUIRIES</div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">CAMPUS HEADQUARTERS</div><div><strong>Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span><strong>Operational Office (Odisha):</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</div></div>
+  </div>
+  <div class="footer-bottom-row">
         <div>&copy; 2026&copy; <a href="https://www.edyfi.in/" target="_blank" rel="noopener noreferrer">EdyFi</a>. All Rights Reserved <a href="https://infophy.com/" target="_blank" rel="noopener noreferrer">Infophy Technologies Private Limited</a></div>
         <div style="display:flex; gap:1.5rem;">
           <a href="privacy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
@@ -812,7 +856,8 @@ R.__book={set(i){clearTimeout(timer);cancelAnimationFrame(raf);busy=false;cur=i;
         </div>
       </div>
     </div>
-  </footer>
+  
+</footer>
 
   <!-- Search, Filter & Orbital Animation Logic -->
   <script>
@@ -923,26 +968,22 @@ R.__book={set(i){clearTimeout(timer);cancelAnimationFrame(raf);busy=false;cur=i;
         }, 2000);
       }
 
-      const navbar = document.getElementById('navbarWrap');
-      if (navbar) {
-        let isHoveringTop = false;
-        const updateNavbar = function () {
-          if (window.scrollY > 50 && !isHoveringTop) {
-            navbar.classList.add('navbar-hidden');
-          } else {
-            navbar.classList.remove('navbar-hidden');
-          }
-        };
-        window.addEventListener('scroll', updateNavbar, { passive: true });
-        document.addEventListener('mousemove', function (e) {
-          isHoveringTop = e.clientY <= 80 || navbar.matches(':hover');
-          updateNavbar();
-        }, { passive: true });
-        navbar.addEventListener('mouseleave', function () {
-          isHoveringTop = false;
-          updateNavbar();
-        });
-      }
+    })();
+  </script>
+  <script>
+    (function () {
+      let fScrolling = false;
+      window.addEventListener('wheel', function (e) {
+        if (fScrolling) return;
+        const nextSec = document.querySelector('.features-institutional-section');
+        if (nextSec && window.scrollY < 150 && e.deltaY > 5) {
+          e.preventDefault();
+          fScrolling = true;
+          const targetY = nextSec.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          setTimeout(function () { fScrolling = false; }, 750);
+        }
+      }, { passive: false });
     })();
   </script>
 </body>

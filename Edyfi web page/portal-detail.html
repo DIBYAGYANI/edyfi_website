@@ -144,9 +144,20 @@
 
     .portal-pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
       margin-bottom: 3.5rem;
+    }
+
+    .action-banner-btn,
+    .action-banner-btn span {
+      color: #4C6FF0 !important;
+    }
+
+    @media (max-width: 768px) {
+      .portal-pillars-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .portal-pillar-card {
@@ -273,7 +284,7 @@
           </li>
 
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -464,6 +475,7 @@
             <div class="portal-preview-graphic staff-preview" style="max-width: 500px; margin: 0 auto;">
               <img src="assets/non-teaching-staff-app.png?v=3.1" alt="EdyFi Non-Teaching Staff Mobile Application" class="portal-real-mockup-img hd-app-img" loading="lazy">
             </div>
+        </div>
         </div>
 
         <div class="portal-pillars-grid">

@@ -1013,14 +1013,18 @@ document.addEventListener('DOMContentLoaded', () => {
     wa.target = '_blank';
     wa.rel = 'noopener';
     wa.setAttribute('aria-label', 'WhatsApp');
-    wa.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;width:54px;height:54px;border-radius:50%;display:block;filter:drop-shadow(0 8px 18px rgba(23,37,84,.25));transition:transform .2s ease';
+    wa.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;width:66px;height:66px;border-radius:50%;display:block;filter:drop-shadow(0 8px 18px rgba(23,37,84,.25));transition:transform .2s ease';
     wa.innerHTML = '<img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
     wa.addEventListener('mouseenter', () => { wa.style.transform = 'scale(1.08) translateY(-2px)'; });
     wa.addEventListener('mouseleave', () => { wa.style.transform = ''; });
     document.body.appendChild(wa);
   }
-  const langBtn = document.querySelector('.lang-selector-btn');
-  const langWrap = langBtn && langBtn.closest('.lang-selector-wrap');
+  const langBtn = document.querySelector('.lang-selector-btn, .language-selector > button, .language-btn');
+  const langWrap = langBtn && langBtn.closest('.lang-selector-wrap, .language-selector');
+  if (langWrap) {
+    langWrap.classList.add('notranslate');
+    langWrap.setAttribute('translate', 'no');
+  }
   if (langBtn && langWrap) {
     langBtn.addEventListener('click', (e) => {
       e.preventDefault();

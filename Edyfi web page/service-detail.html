@@ -42,9 +42,15 @@
 
     .service-specs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
       margin-bottom: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .service-specs-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .service-spec-card {
@@ -218,7 +224,7 @@
 
     /* Service Action Banner */
     .service-action-banner {
-      background: linear-gradient(135deg, #0A2340 0%, #1A4474 100%);
+      background: #2644A2;
       border-radius: 20px;
       padding: 2.5rem 3rem;
       color: #FFFFFF;
@@ -234,12 +240,12 @@
       font-family: var(--font-display, 'Outfit', sans-serif);
       font-size: 1.6rem;
       font-weight: 800;
-      color: #FFFFFF;
+      color: #FFFFFF !important;
       margin-bottom: 0.4rem;
     }
 
     .action-banner-text p {
-      color: rgba(255, 255, 255, 0.8);
+      color: #FFFFFF !important;
       font-size: 0.95rem;
       margin: 0;
     }
@@ -341,7 +347,7 @@
           </li>
 
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>

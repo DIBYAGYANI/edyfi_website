@@ -226,8 +226,18 @@ body {
   z-index: 100;
 }
 
-.language-selector:hover .language-dropdown {
+.language-selector:hover .language-dropdown,
+.language-selector.open .language-dropdown {
   display: flex;
+}
+
+.language-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
 }
 
 .lang-opt {
@@ -8902,7 +8912,7 @@ body {
 }
 
 .header-nav-wrap.navbar-hidden {
-  transform: translateY(-120%);
+  transform: translate(-50%, -120%);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.3s ease, opacity 0.25s ease;
@@ -9267,6 +9277,42 @@ body {
   gap: 1.85rem;
 }
 
+/* 3-card sections (e.g. Campus Life Modules): 3 cards in a horizontal row */
+.feature-cards-grid:has(> .feature-card-item:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .feature-cards-grid:has(> .feature-card-item:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5-card sections (e.g. HR & Faculty Modules): 3-by-2 balanced layout */
+.feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item {
+  grid-column: span 2;
+}
+
+.feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item:nth-child(4),
+.feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item:nth-child(5) {
+  grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+  .feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item,
+  .feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item:nth-child(4),
+  .feature-cards-grid:has(> .feature-card-item:nth-child(5):last-child) > .feature-card-item:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
 .feature-card-item {
   border-radius: 20px;
   padding: 2.25rem 2.25rem;
@@ -9428,7 +9474,7 @@ body {
 }
 
 .card-vibrant .bullet-dot {
-  background: #ffffff;
+  background: #4C6FF0;
 }
 
 /* Card Style 3: Dark Navy Blue */
@@ -9466,7 +9512,7 @@ body {
 }
 
 .card-navy .bullet-dot {
-  background: #FFB84D;
+  background: #4C6FF0;
 }
 
 /* Card Style 4: Clean White */
@@ -11060,6 +11106,8 @@ body {
 .portals-section,
 .faq-section,
 .pricing-section,
+.pricing-hero-section,
+#pricing-packages,
 .pricing-faq-section,
 .customization-section,
 .why-choose-section,
@@ -11126,7 +11174,6 @@ p, li,
 .btn-primary-yellow,
 .btn-reg-submit,
 .nav-btn-demo,
-.btn-detail-cta,
 .btn-cta-primary,
 .btn-register-school,
 .btn-block-cta,
@@ -11197,7 +11244,6 @@ p, li,
 .btn-primary-yellow:hover,
 .btn-reg-submit:hover,
 .nav-btn-demo:hover,
-.btn-detail-cta:hover,
 .btn-cta-primary:hover,
 .btn-register-school:hover,
 .btn-block-cta:hover,
@@ -11744,7 +11790,6 @@ body, p, li,
 .btn-primary-yellow,
 .btn-reg-submit,
 .nav-btn-demo,
-.btn-detail-cta,
 .btn-cta-primary,
 .btn-register-school,
 .btn-block-cta,
@@ -11761,7 +11806,6 @@ body, p, li,
 .btn-primary-yellow:hover,
 .btn-reg-submit:hover,
 .nav-btn-demo:hover,
-.btn-detail-cta:hover,
 .btn-cta-primary:hover,
 .btn-register-school:hover,
 .btn-block-cta:hover,
@@ -13860,7 +13904,7 @@ img[src*="edyfi-logo"] {
 .whatsapp-float,
 .wa-float-btn,
 .floating-whatsapp,
-a[href*="wa.me"]:not(#floatingWaBtn) {
+a[href*="wa.me"]:not(#floatingWaBtn):not(#navWaBtn) {
   display: none !important;
 }
 
@@ -13875,4 +13919,45 @@ a[href*="wa.me"]:not(#floatingWaBtn) {
   visibility: visible !important;
   pointer-events: auto !important;
   transform: translateY(0) !important;
+}
+
+/* Ensure language dropdown stays open and clickable */
+.lang-selector-wrap {
+  position: relative;
+}
+.lang-selector-wrap .lang-dropdown-menu {
+  top: 100% !important;
+  margin-top: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Smooth GPU-accelerated hero animations */
+.hero-visual-col,
+.hero-visual-col [class*="card"],
+.hero-visual-col [class*="mockup"],
+.hero-visual-col [class*="float"] {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clean text link without background highlight for Request Security Overview */
+.btn-detail-cta,
+.btn-detail-cta span,
+.btn-detail-cta svg {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #5271EE !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+}
+
+/* Remove divider line after features hero section */
+.features-hero-header {
+  border-bottom: none !important;
+}
+.features-institutional-section {
+  border-top: none !important;
 }

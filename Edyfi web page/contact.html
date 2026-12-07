@@ -18,6 +18,15 @@
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=16.0">
   <link rel="stylesheet" href="css/glass-concept.css">
+<style>
+@media (min-width: 901px) {
+  .contact-page-section, .contact-section { padding-top: 96px !important; padding-bottom: 24px !important; }
+  .contact-hero-title, .contact-info-col h1 { font-size: clamp(2rem, 3vw, 2.75rem) !important; margin-bottom: 0.65rem !important; line-height: 1.12 !important; }
+  .contact-hero-subtitle, .contact-info-col > p { margin-bottom: 1.25rem !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
+  .contact-details-list { gap: 0.85rem !important; }
+  .contact-form-card { padding: 1.85rem 2rem !important; }
+}
+</style>
 </head>
 
 <body style="background-color: var(--bg-sky-ice);">
@@ -112,8 +121,9 @@
             </div>
           </li>
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="index.html#faqs" class="nav-link">FAQs</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
           <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="https://wa.me/919090301055" target="_blank" rel="noopener" id="navWaBtn" aria-label="WhatsApp" style="display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin-left:4px;transition:transform .2s"><img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:36px;height:36px;object-fit:contain;display:block"></a></li>
         </ul>
       </nav>
 
@@ -138,6 +148,12 @@
             <a href="#" class="lang-opt" data-lang="ta"><span>🇮🇳</span> தமிழ் (Tamil)</a>
             <a href="#" class="lang-opt" data-lang="te"><span>🇮🇳</span> తెలుగు (Telugu)</a>
             <a href="#" class="lang-opt" data-lang="kn"><span>🇮🇳</span> ಕನ್ನಡ (Kannada)</a>
+            <a href="#" class="lang-opt" data-lang="ml"><span>🇮🇳</span> മലയാളം (Malayalam)</a>
+            <a href="#" class="lang-opt" data-lang="mr"><span>🇮🇳</span> मराठी (Marathi)</a>
+            <a href="#" class="lang-opt" data-lang="gu"><span>🇮🇳</span> ગુજરાતી (Gujarati)</a>
+            <a href="#" class="lang-opt" data-lang="bn"><span>🇮🇳</span> বাংলা (Bengali)</a>
+            <a href="#" class="lang-opt" data-lang="or"><span>🇮🇳</span> ଓଡ଼ିଆ (Odia)</a>
+            <a href="#" class="lang-opt" data-lang="pa"><span>🇮🇳</span> ਪੰਜਾਬੀ (Punjabi)</a>
             <a href="#" class="lang-opt" data-lang="es"><span>🇪🇸</span> Español</a>
           </div>
         </div>
@@ -186,7 +202,7 @@
               </div>
               <div>
                 <span class="detail-label">DIRECT INSTITUTIONAL HELPLINE</span>
-                <span class="detail-val">9090301055</span>
+                <span class="detail-val">+91-9090301055</span>
               </div>
             </div>
 
@@ -200,7 +216,7 @@
               </div>
               <div>
                 <span class="detail-label">EMAIL INQUIRIES</span>
-                <span class="detail-val">care@edyfi.in</span>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" class="detail-val" style="color:#4C6FF0;text-decoration:none;line-height:1.5;display:inline-block;position:relative;z-index:2;cursor:pointer;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a>
               </div>
             </div>
 
@@ -228,7 +244,7 @@
               </div>
               <div>
                 <span class="detail-label">CAMPUS HEADQUARTERS</span>
-                <span class="detail-val">Head Office: Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<br>Operational Office (Odisha): O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</span>
+                <span class="detail-val">Head Office: Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span>Operational Office (Odisha): O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</span>
               </div>
             </div>
           </div>
@@ -330,13 +346,18 @@
           <ul>
             <li><a href="contact.html">Contact Support</a></li>
             <li><a href="contact.html#demo">Book a Live Demo</a></li>
-            <li><a href="index.html#faqs">Knowledgebase FAQs</a></li>
+            <li><a href="faqs.html">Knowledgebase FAQs</a></li>
             <li><a href="pricing.html">Pricing Calculator</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom-row">
+        <div class="footer-direct-contact" style="max-width:1200px;margin:20px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;line-height:1.55">
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">DIRECT INSTITUTIONAL HELPLINE</div><a href="tel:+919090301055" style="color:inherit;font-weight:700;text-decoration:none">+91-9090301055</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">EMAIL INQUIRIES</div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a></div>
+    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">CAMPUS HEADQUARTERS</div><div><strong>Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span><strong>Operational Office (Odisha):</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</div></div>
+  </div>
+  <div class="footer-bottom-row">
         <span>&copy; 2026&copy; <a href="https://www.edyfi.in/" target="_blank" rel="noopener noreferrer">EdyFi</a>. All Rights Reserved <a href="https://infophy.com/" target="_blank" rel="noopener noreferrer">Infophy Technologies Private Limited</a></span>
         <div style="display:flex; gap:1.5rem;">
           <a href="privacy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
@@ -345,7 +366,8 @@
         </div>
       </div>
     </div>
-  </footer>
+  
+</footer>
 
   <!-- Core Scripts -->
   <script src="js/main.js?v=2.0"></script>
