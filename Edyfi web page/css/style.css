@@ -13961,3 +13961,43 @@ a[href*="wa.me"]:not(#floatingWaBtn):not(#navWaBtn) {
 .features-institutional-section {
   border-top: none !important;
 }
+
+/* Move hero CTA buttons slightly downward and ensure full visibility */
+.hero-cta-buttons {
+  margin-top: 2.25rem !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+/* Shining sweep effect on hero CTA buttons */
+.hero-cta-buttons .btn-action-primary,
+.hero-cta-buttons .btn-action-secondary {
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta-buttons .btn-action-primary::after,
+.hero-cta-buttons .btn-action-secondary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-cta-buttons .btn-action-secondary::after {
+  animation-delay: 0.6s;
+}
+@keyframes btnShine {
+  0% { left: -75%; }
+  45%, 100% { left: 135%; }
+}
+
+/* Prevent horizontal overflow on mobile across all pages */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}

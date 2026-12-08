@@ -116,8 +116,7 @@
           </li>
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
           <li><a href="faqs.html" class="nav-link">FAQs</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a>
-        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" id="navWaBtn" aria-label="WhatsApp" style="display:inline-flex!important;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin-left:8px;transition:transform .2s"><img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:36px;height:36px;object-fit:contain;display:block"></a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
@@ -1778,8 +1777,8 @@
     #portals .webapp-slide img{width:100%!important;max-width:100%!important;border-radius:16px!important}
     @media(max-width:900px){
       #portals .portal-row{grid-template-columns:1fr!important;gap:24px!important}
-      #portals .portal-media-col{order:1!important}
-      #portals .portal-content-col{order:2!important}
+      #portals .portal-row .portal-media-col,#portals .portal-row:nth-of-type(even) .portal-media-col{order:1!important}
+      #portals .portal-row .portal-content-col,#portals .portal-row:nth-of-type(even) .portal-content-col{order:2!important}
     }
     .faq-float-emojis span{position:absolute;font-size:28px;opacity:.26;pointer-events:none;user-select:none;animation:faqFloat 5s ease-in-out infinite alternate}
     @keyframes faqFloat{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(8deg)}}
