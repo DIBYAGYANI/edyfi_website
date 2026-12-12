@@ -14045,3 +14045,10 @@ html, body {
   from { left: -80%; }
   to { left: 135%; }
 }
+
+/* Ensure original navbar is always visible above hero and all sections */
+#navbarWrap:not(.navbar-hidden) {
+  z-index: 9999 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}

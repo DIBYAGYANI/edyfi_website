@@ -19,15 +19,33 @@
   <link rel="stylesheet" href="css/style.css?v=18.0">
   <!-- Edy Hero Multi-Slide Animation Stylesheet -->
   <link rel="stylesheet" href="css/edy-hero-slider.css?v=18.0">
+  <style id="edyCohesiveLayout">
+    .edy-sec, #what-is-edyfi, #education-stages, #modules-overview, #onboarded-institutes {
+      padding-top: 72px !important;
+      padding-bottom: 72px !important;
+    }
+    .edy-wrap, #modules-overview .m35-wrap, #what-is-edyfi .intro-grid, #onboarded-institutes .container {
+      max-width: 1200px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+    }
+    @media (max-width: 768px) {
+      .edy-sec, #what-is-edyfi, #education-stages, #modules-overview, #onboarded-institutes {
+        padding-top: 52px !important;
+        padding-bottom: 52px !important;
+      }
+      .edy-wrap, #modules-overview .m35-wrap, #what-is-edyfi .intro-grid, #onboarded-institutes .container {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- =========================================================================
-       1. NAVIGATION BAR
-       Logo, Home, Features, About Us, Pricing, FAQs, Contact, Language, Login, Start Trial
-       ========================================================================= -->
-      <!-- ================= HEADER NAVIGATION ================= -->
   <header class="header-nav-wrap" id="navbarWrap">
     <div class="container navbar-container">
 
@@ -169,71 +187,168 @@
       </div></div>
   </header>
 
-  <!-- =========================================================================
-  <!-- =========================================================================
-       2. HERO SECTION (One Cloud. Every Institution. Infinite Possibilities.)
-       ========================================================================= -->
   <section class="hero" id="hero" aria-label="EdyFi — One Cloud. Every Institution. Infinite Possibilities.">
     <style>
       #hero{--blue:#4F72FF;--blue2:#7C97FF;--gold:#FFBD58;--ink:#0B1230;--muted:#55607F;--line:#E4E8F5;min-height:100vh;min-height:100svh;padding:0;display:flex;flex-direction:column;background:#EAF3FF;color:var(--ink);isolation:isolate;overflow:hidden;position:relative;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+      #hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
       #hero .wrap{max-width:1200px;margin:auto;padding:0 28px}
+      @media(min-width:901px){#hero .wrap{padding-right:64px}}
       #hero .hx-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#EAF3FF}
       #hero .hx-sky{position:absolute;inset:-4%;background:radial-gradient(60% 50% at 12% 18%,rgba(79,114,255,.34),transparent 62%),radial-gradient(50% 45% at 88% 12%,rgba(255,189,88,.42),transparent 62%),radial-gradient(55% 50% at 78% 88%,rgba(124,151,255,.32),transparent 62%),radial-gradient(45% 40% at 8% 92%,rgba(255,189,88,.28),transparent 62%),linear-gradient(180deg,#F5F8FF,#fff 55%,#FFF7EA);transform:translate3d(calc(var(--mx,0)*10px),calc(var(--p,0)*40px),0);will-change:transform}
-      #hero .hx-sky::before,#hero .hx-sky::after{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
-      #hero .hx-sky::before{width:64vmax;height:64vmax;left:50%;top:42%;margin:-32vmax 0 0 -32vmax;background:conic-gradient(from 0deg,#4F72FF,#FFBD58,#fff,#7C97FF,#FFBD58,#4F72FF);opacity:.3;animation:hxspin 48s linear infinite}
-      #hero .hx-sky::after{width:38vmax;height:38vmax;left:-8vmax;bottom:-10vmax;background:radial-gradient(circle,rgba(255,189,88,.5),transparent 65%)}
-      @keyframes hxspin{to{transform:rotate(360deg)}}
       #hero .hx-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.3) 40%,rgba(255,255,255,.08) 72%,rgba(255,255,255,0) 100%)}
       #hero .hx-fade{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(251,250,247,0),#FBFAF7)}
-      #hero .hx-c{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:128px;padding-bottom:36px}
-      #hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:16px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);color:#3555E0;border:1px solid rgba(79,114,255,.25)}
-      #hero .hx-h{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(34px,5vw,68px);line-height:1.04;color:var(--ink);margin:0 0 20px;letter-spacing:-.04em}
-      #hero .hx-h .word{display:block;opacity:0;transform:translateY(30px);animation:hxup .8s cubic-bezier(.2,.7,.2,1) forwards}
-      @keyframes hxup{to{opacity:1;transform:none}}
-      #hero .hx-gold{background:linear-gradient(90deg,#4F72FF,#2F4FE0);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;width:fit-content;margin:0 auto}
-      #hero .hx-gold::after{content:"";position:absolute;left:6%;right:6%;bottom:-4px;height:5px;border-radius:5px;background:#FFBD58}
-      #hero .hx-lead{color:#33406A;font-size:clamp(16px,1.8vw,20px);max-width:620px;margin:0 auto 26px}
-      #hero .hx-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:26px}
+      #hero .hv{position:relative;z-index:2;flex:1;width:100%;display:grid;grid-template-columns:.85fr 1.25fr;align-items:center;gap:16px;padding-top:clamp(78px,10dvh,104px);padding-bottom:clamp(24px,4dvh,48px)}
+      #hero .hv-copy{max-width:560px}
+      #hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);color:#3555E0;border:1px solid rgba(79,114,255,.25)}
+      #hero .hv-tx{display:grid;margin:16px 0 24px}
+      #hero .hv-s{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s,transform .6s,visibility .6s}
+      #hero .hv-s.on{opacity:1;visibility:visible;transform:none}
+      #hero .hv-h{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,50px);line-height:1.12;margin:0 0 16px;color:var(--ink)}
+      #hero .hv-g{color:var(--blue)}
+      #hero .hv-s p{color:var(--blue);font-weight:600;font-size:clamp(16px,1.5vw,19px);max-width:480px;margin:0}
+      #hero .hx-btns{display:flex;flex-wrap:wrap;gap:12px}
       #hero .hx-btns a{cursor:pointer;border:0;border-radius:14px;padding:13px 22px;background:var(--blue);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 10px 26px rgba(79,114,255,.28)}
       #hero .hx-btns a.outline{background:rgba(255,255,255,.88);color:var(--ink);border:1px solid rgba(79,114,255,.3);box-shadow:none}
-      #hero .hx-pts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 6px;padding:0}
-      #hero .hx-pts li{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.8);border:1px solid rgba(79,114,255,.2);color:var(--ink)}
-      #hero .hx-show{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-bottom:140px}
-      #hero .hx-f{display:flex;flex-direction:column;padding:10px;border-radius:20px;background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:0 14px 40px rgba(79,114,255,.15);color:var(--ink);text-decoration:none;transition:transform .35s,box-shadow .3s,border-color .3s}
-      #hero .hx-f:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px rgba(79,114,255,.26)}
-      #hero .hx-f .fv{height:92px;border-radius:14px;background:linear-gradient(135deg,#E8EEFF,#FFF4DF);padding:10px;display:flex;align-items:center;gap:8px;overflow:hidden}
-      #hero .hx-f h3{font-family:'Outfit',sans-serif;font-size:15px;margin:10px 4px 2px;color:var(--ink)}
-      #hero .hx-f p{font-size:12px;line-height:1.45;margin:0 4px 4px;color:#4A557A}
-      #hero .tt{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%}#hero .tt i{height:14px;border-radius:4px;background:#fff}#hero .tt i.b{background:var(--blue)}#hero .tt i.g{background:var(--gold)}#hero .tt i.l{background:#B9C8FF}
-      #hero .rg{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--blue) 0 96%,#fff 0);display:grid;place-items:center;position:relative;flex:none}#hero .rg::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#F1F5FF}#hero .rg b{position:relative;font:800 12px Outfit,sans-serif}
-      #hero .ls{flex:1}#hero .ls u{display:block;height:7px;border-radius:5px;background:#fff;margin:6px 0}#hero .ls u:nth-child(1){background:var(--blue);width:90%}#hero .ls u:nth-child(2){background:var(--gold);width:65%}#hero .ls u:nth-child(3){background:#B9C8FF;width:78%}
-      #hero .br{display:flex;align-items:flex-end;gap:5px;height:100%;width:100%}#hero .br s{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--blue),#7C97FF)}#hero .br s:nth-child(4){background:var(--gold)}
-      #hero .gr{font:800 32px Outfit,sans-serif;color:var(--blue);background:#fff;border-radius:12px;padding:4px 12px}
-      #hero .ph2{flex:none;width:42px;height:100%;border:3px solid #0B1230;border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;gap:4px}#hero .ph2 u{height:12px;border-radius:5px;background:#DCE5FF}#hero .ph2 u:first-child{background:var(--gold)}
-      @media(max-width:1100px){#hero .hx-show{grid-template-columns:repeat(3,1fr)}}
-      @media(max-width:640px){#hero .hx-show{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:130px;scrollbar-width:none}#hero .hx-f{flex:0 0 72%;scroll-snap-align:start}}
+      #hero .hv-stage{container-type:inline-size;position:relative;width:min(100%,660px,calc((100dvh - 150px) * 620 / 520));aspect-ratio:620/520;justify-self:end}
+      #hero .hv-stage::before{content:"";position:absolute;inset:6% 4%;border-radius:8cqw;background:linear-gradient(135deg,rgba(79,114,255,.22),rgba(255,189,88,.3))}
+      #hero .sc2{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(5cqw) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),visibility .7s}
+      #hero .sc2.on{opacity:1;visibility:visible;transform:none}
+      #hero .sc2:first-child{transform-origin:center center}
+      #hero .sc2:first-child.on{transform:scale(.9)}
+      #hero .pf{position:absolute;z-index:3;opacity:0;transform:scale(.6) translateY(3cqw);transition:opacity .5s,transform .6s;animation:hvb 5s ease-in-out infinite alternate}
+      #hero .sc2.on .pf{opacity:1;transform:none}
+      @keyframes hvb{to{translate:0 -1.6cqw}}
+      #hero .fc{display:flex;align-items:center;gap:1.4cqw;padding:1.5cqw 2cqw;border-radius:2.2cqw;background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 2cqw 5cqw rgba(79,114,255,.25);white-space:nowrap;color:var(--ink)}
+      #hero .fc i{font-style:normal;width:5.4cqw;height:5.4cqw;border-radius:1.6cqw;display:grid;place-items:center;font-size:2.8cqw;background:linear-gradient(135deg,#E8EEFF,#FFF0D2)}
+      #hero .fc b{display:block;font-size:2.1cqw;line-height:1.25}#hero .fc small{font-size:1.7cqw;color:var(--muted)}
+      #hero .fc.v{flex-direction:column;gap:.8cqw;padding:1.8cqw 2.2cqw;text-align:center}
+      #hero .dash{position:absolute;left:3cqw;top:10cqw;width:94cqw;border-radius:3cqw;background:#fff;box-shadow:0 5cqw 9cqw rgba(79,114,255,.3);padding:2cqw;transform:perspective(1400px) rotateY(-12deg) rotateX(5deg) rotateZ(-1.5deg)}
+      #hero .dt{display:flex;gap:1cqw;align-items:center;margin-bottom:1.6cqw}#hero .dt u{width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--gold)}#hero .dt u:nth-child(2){background:var(--blue)}#hero .dt u:nth-child(3){background:#DCE5FF}#hero .dt .sch{flex:1;margin-left:1.6cqw;padding:.7cqw 1.6cqw;border-radius:2cqw;background:#F1F4FF;font-size:1.4cqw;color:var(--muted)}
+      #hero .db{display:flex;gap:1.6cqw}#hero .rail{display:flex;flex-direction:column;gap:1.2cqw}#hero .rail i{display:grid;place-items:center;font-style:normal;font-size:1.7cqw;width:4cqw;height:4cqw;border-radius:1cqw;background:#E8EEFF}#hero .rail i.a{background:var(--blue);color:#fff}#hero .dm{flex:1;min-width:0}
+      #hero .kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}#hero .kp4 div{background:#F5F8FF;border-radius:1.4cqw;padding:1.2cqw}#hero .kp4 b{display:block;font:800 2.2cqw Outfit,sans-serif}#hero .kp4 small{font-size:1.4cqw;color:var(--muted)}
+      #hero .dr{display:grid;grid-template-columns:1.7fr 1fr;gap:1.2cqw;margin:1.2cqw 0}
+      #hero .ch2,#hero .rn2{background:#F5F8FF;border-radius:1.4cqw;padding:1.3cqw}
+      #hero .bars2{display:flex;align-items:flex-end;gap:1cqw;height:11cqw}#hero .bars2>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}#hero .bars2 s{display:block;text-decoration:none;border-radius:.6cqw .6cqw 0 0;background:linear-gradient(var(--blue),#9DB2FF)}#hero .bars2 s.g{background:var(--gold)}#hero .bars2 small{font-size:1.2cqw;color:var(--muted)}
+      #hero .rng{width:8.5cqw;height:8.5cqw;border-radius:50%;margin:0 auto;background:conic-gradient(var(--blue) 0 96%,#E4E8F5 0);display:grid;place-items:center;position:relative;font:800 1.9cqw Outfit,sans-serif}#hero .rng::before{content:"";position:absolute;inset:1.2cqw;border-radius:50%;background:#F5F8FF}#hero .rng span{position:relative}
+      #hero .ai{flex:none;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 1.6cqw Outfit,sans-serif}
+      #hero .rw3{display:flex;align-items:center;gap:1.2cqw;padding:.9cqw 0;border-top:1px solid #EEF1FA}#hero .rw3>div{flex:1;min-width:0}#hero .rw3 b{display:block;font-size:1.6cqw}#hero .rw3 small{color:var(--muted);font-size:1.3cqw}#hero .rw3 em{font-style:normal;padding:.4cqw 1.2cqw;border-radius:1cqw;background:#FFF0D2;font-size:1.3cqw;font-weight:700}
+      #hero .ki{display:grid;place-items:center;width:3.2cqw;height:3.2cqw;border-radius:1cqw;background:#E8EEFF;font-size:1.7cqw;margin-bottom:.6cqw}
+      #hero .kp4 div{position:relative}#hero .kp4 em{position:absolute;top:1cqw;right:1cqw;font-style:normal;font-size:1.2cqw;color:#2F4FE0;font-weight:700}
+      #hero .act{background:#F5F8FF;border-radius:1.4cqw;padding:1.3cqw;margin-top:0}#hero .act h5{margin:0 0 1cqw;font-size:1.6cqw}
+      #hero .bell{position:relative;font-style:normal;font-size:2cqw;margin:0 1cqw}#hero .bell s{position:absolute;top:-.8cqw;right:-1cqw;background:var(--gold);color:#0B1230;border-radius:1cqw;font:700 1.1cqw sans-serif;padding:0 .6cqw;text-decoration:none}
+      #hero .bw{position:absolute;left:4cqw;top:12cqw;width:92cqw;border-radius:2.4cqw;background:#fff;overflow:hidden;box-shadow:0 5cqw 9cqw rgba(79,114,255,.3),0 0 0 1px rgba(79,114,255,.1);padding-bottom:1cqw;transform:perspective(1400px) rotateY(-12deg) rotateX(5deg) rotateZ(-1.5deg)}
+      #hero .bar{display:flex;align-items:center;gap:1cqw;padding:1.3cqw 1.8cqw;background:#F1F4FF}#hero .bar u{width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--gold)}#hero .bar u:nth-child(2){background:var(--blue)}#hero .bar u:nth-child(3){background:#DCE5FF}#hero .url{flex:1;border-radius:1.2cqw;background:#fff;margin-left:1.4cqw;font-size:1.3cqw;color:var(--muted);line-height:2.2cqw;padding:0 1.2cqw}
+      #hero .bn{height:16cqw;position:relative;background:linear-gradient(120deg,#4F72FF,#7C97FF 55%,#FFBD58);display:flex;align-items:center;padding:0 3cqw}
+      #hero .bt1{position:relative;z-index:1;color:#fff}#hero .bt1 b{display:block;font:800 3cqw Outfit,sans-serif}#hero .bt1 small{display:block;font-size:1.6cqw;opacity:.9;margin:.4cqw 0 1.2cqw}#hero .bt1 span{display:inline-block;background:#fff;color:#0B1230;border-radius:1.4cqw;padding:.8cqw 1.8cqw;font-size:1.4cqw;font-weight:700}
+      #hero .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;padding:1.6cqw}#hero .bt div{display:flex;flex-direction:column;gap:.2cqw;padding:1.2cqw;border-radius:1.4cqw;background:#F5F8FF;border:1px solid #E8EEFF}#hero .bt span{font-size:2cqw}#hero .bt b{font:800 2.2cqw Outfit,sans-serif}#hero .bt small{font-size:1.3cqw;color:var(--muted)}
+      #hero .act2{padding:0 1.8cqw .6cqw}
+      #hero .tab{position:absolute;left:7cqw;top:9cqw;width:72cqw;border-radius:4cqw;background:#0B1230;padding:1.4cqw;box-shadow:0 4cqw 8cqw rgba(11,18,48,.3);transform:rotate(-4deg)}#hero .tab .sr,#hero .phn .sr{background:#fff;border-radius:3cqw;padding:2.4cqw}
+      #hero .th{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2cqw}#hero .th h4{margin:0;font-size:2.2cqw}#hero .chip{background:#FFF0D2;border-radius:1.4cqw;padding:.6cqw 1.4cqw;font-size:1.5cqw;font-weight:700}
+      #hero .tg{display:grid;grid-template-columns:1.5fr 1fr;gap:2cqw}#hero .ar{display:flex;align-items:center;gap:1.4cqw;padding:1.1cqw 0;border-bottom:1px solid #EEF1FA}#hero .ar b{flex:1;font-size:1.7cqw}#hero .ar .ck{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:1.8cqw;font-weight:800}#hero .ar .ck.ab{background:#E8EEFF;color:var(--muted)}
+      #hero .qa{background:#F5F8FF;border-radius:2cqw;padding:1.6cqw}#hero .qa h5{margin:0 0 1cqw;font-size:1.7cqw}#hero .qa div{display:flex;align-items:center;gap:1cqw;background:#fff;border-radius:1.4cqw;padding:1cqw;margin-bottom:.9cqw;font-size:1.5cqw;font-weight:600}#hero .qa i{font-style:normal;width:3.2cqw;height:3.2cqw;display:grid;place-items:center;border-radius:1cqw;background:#FFF0D2}
+      #hero .phn{position:absolute;left:31cqw;top:3cqw;width:36cqw;border-radius:5cqw;background:#0B1230;padding:1.2cqw;box-shadow:0 4cqw 8cqw rgba(11,18,48,.3);transform:rotate(3deg)}#hero .phn .sr{border-radius:4cqw;min-height:58cqw}#hero .phn h4{margin:0 0 1.2cqw;font-size:2.2cqw}
+      #hero .tl{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}#hero .tl div{border-radius:2cqw;padding:1.6cqw;text-align:center;background:linear-gradient(135deg,#E8EEFF,#D5E0FF);font-size:1.7cqw;font-weight:700}#hero .tl div:nth-child(3n+2){background:linear-gradient(135deg,#FFF0D2,#FFDFA4)}#hero .tl span{display:block;font-size:4cqw}#hero .tl em{display:block;height:.7cqw;border-radius:1cqw;background:#fff;margin-top:.8cqw;overflow:hidden;position:relative}#hero .tl em::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue);border-radius:1cqw}
+      #hero .sd{position:absolute;z-index:2;background:#fff;border-radius:2.2cqw;padding:1.8cqw;box-shadow:0 2cqw 5cqw rgba(79,114,255,.2);font-size:1.5cqw}#hero .sd h5{margin:0 0 1cqw;font-size:1.7cqw}#hero .sd small{color:var(--muted);font-size:1.4cqw}
+      #hero .pr{display:flex;justify-content:space-between;padding:.8cqw 0;border-top:1px solid #EEF1FA}#hero .pr b{color:#3555E0}
+      #hero .pg{height:.9cqw;border-radius:1cqw;background:#E8EEFF;margin:.5cqw 0 1.2cqw;overflow:hidden}#hero .pg i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:1cqw}
+      #hero .nf{display:flex;gap:1.2cqw;align-items:center;background:#F5F8FF;border-radius:1.8cqw;padding:1.4cqw;margin-top:1.2cqw;font-size:1.7cqw;font-weight:600}#hero .nf i{font-style:normal;width:4cqw;height:4cqw;border-radius:1.2cqw;display:grid;place-items:center;background:#FFF0D2;font-size:2cqw}#hero .nf small{display:block;color:var(--muted);font-weight:500;font-size:1.3cqw}
+      #hero .qrc{position:absolute;z-index:3;padding:1.6cqw;border-radius:2.4cqw;background:#fff;box-shadow:0 2cqw 5cqw rgba(79,114,255,.25);text-align:center;font-size:1.6cqw;font-weight:700}#hero .qrc small{display:block;color:var(--muted);font-weight:500;font-size:1.3cqw;margin-top:.4cqw}
+      #hero .bd{width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;font-size:3.6cqw;color:#fff;box-shadow:0 1.6cqw 3.2cqw rgba(11,18,48,.2)}
+      #hero .hx-edyfi{position:absolute;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+      #hero .hx-ring{position:relative;width:40px;height:40px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(10,10,10,.08);display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+      #hero .hx-ring:hover{transform:scale(1.08);box-shadow:0 6px 18px rgba(79,114,255,.18)}
+      #hero .hx-ring svg{position:absolute;inset:0;width:40px;height:40px;transform:rotate(-90deg);pointer-events:none}
+      #hero .hx-ring .trk{fill:none;stroke:rgba(10,10,10,.14);stroke-width:2.5}
+      #hero .hx-ring .prg{fill:none;stroke:#4F72FF;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:106.814;stroke-dashoffset:106.814}
+      #hero .hx-ring span{position:relative;z-index:1;font-size:13px;font-weight:800;letter-spacing:.02em;color:rgba(10,10,10,.55);transition:color .2s ease}
+      #hero .hx-ring.done span,#hero .hx-ring.on span{color:#4F72FF}
+      @media (max-width:900px){#hero .hx-edyfi{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:10px}}
+      #hero .hx-marq{position:relative;z-index:2;width:100%;overflow:hidden;padding:6px 0 12px;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+      #hero .hx-marq-t{display:flex;width:max-content;animation:hxMarq 28s linear infinite}
+      #hero .hx-marq-t span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(11,18,48,.68);white-space:nowrap}
+      #hero .hx-marq-t i{font-style:normal;color:#FFBD58;font-size:14px}
+      @keyframes hxMarq{to{transform:translateX(-50%)}}
+      @media(prefers-reduced-motion:reduce){#hero .hx-marq-t{animation:none}}
+      @media(max-width:900px){#hero{min-height:auto}#hero .hv{grid-template-columns:1fr;text-align:center;padding-top:108px;padding-bottom:76px}#hero .hv-copy{margin:0 auto}#hero .hx-btns{justify-content:center}#hero .hv-s p{margin-inline:auto}#hero .hv-stage{width:min(100%,520px);justify-self:center}#hero .hx-marq{padding:4px 0 14px}}
     </style>
-    <div class="hx-bg" aria-hidden="true">
-      <div class="hx-sky"></div>
-      <div class="hx-shade"></div>
+    <div class="hx-bg" aria-hidden="true"><div class="hx-sky"></div><div class="hx-shade"></div></div>
+    <div class="wrap hv" id="hv">
+      <div class="hv-copy">
+        <div class="eyebrow">EdyFi · Cloud Education ERP</div>
+        <div class="hv-tx" aria-live="off">
+          <div class="hv-s on"><h1 class="hv-h">One Cloud. Every Institution. <span class="hv-g">Infinite Possibilities.</span></h1><p>Bringing academics, administration and campus operations together in one seamless digital ecosystem.</p></div>
+          <div class="hv-s"><h2 class="hv-h">Admissions, made <span class="hv-g">simple.</span></h2><p>From first enquiry to enrolment, track every applicant in one place.</p></div>
+          <div class="hv-s"><h2 class="hv-h">Teaching, made <span class="hv-g">effortless.</span></h2><p>Mark attendance, share homework and publish results in a few taps.</p></div>
+          <div class="hv-s"><h2 class="hv-h">Learning students <span class="hv-g">love.</span></h2><p>Lessons, assignments and timetables on any device, anywhere.</p></div>
+          <div class="hv-s"><h2 class="hv-h">Parents in the loop. <span class="hv-g">Campus secure.</span></h2><p>Live updates for parents and contactless visitor management at the gate.</p></div>
+        </div>
+        <div class="hx-btns"><a href="register.html">Start Free Trial ↗</a><a class="outline" href="contact.html#demo">Book a Live Demo</a></div>
+      </div>
+      <div class="hv-stage" id="hvStage" aria-hidden="true"></div>
     </div>
-    <div class="wrap hx-c">
-      <div class="eyebrow">EdyFi · Cloud Education ERP</div>
-      <h1 class="hx-h"><span class="word" style="animation-delay:.15s">One Cloud.</span><span class="word" style="animation-delay:.3s">Every Institution.</span><span class="word hx-gold" style="animation-delay:.45s">Infinite Possibilities.</span></h1>
-      <p class="hx-lead">Bringing academics, administration and campus operations together in one seamless digital ecosystem.</p>
-      <div class="hx-btns"><a href="register.html">Start Free Trial ↗</a><a class="outline" href="contact.html#demo">Book a Live Demo</a></div>
-      <ul class="hx-pts"><li>☁ Cloud-based</li><li>▦ 35+ modules, one platform</li><li>🎓 KG to PG, every institution</li></ul>
+    <div class="hx-edyfi" id="hxEdyfi" role="tablist" aria-label="Hero slide navigation">
+      <button class="hx-ring on" type="button" data-idx="0" aria-label="Slide 1: E"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="17"/><circle class="prg" cx="20" cy="20" r="17"/></svg><span>E</span></button>
+      <button class="hx-ring" type="button" data-idx="1" aria-label="Slide 2: d"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="17"/><circle class="prg" cx="20" cy="20" r="17"/></svg><span>d</span></button>
+      <button class="hx-ring" type="button" data-idx="2" aria-label="Slide 3: y"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="17"/><circle class="prg" cx="20" cy="20" r="17"/></svg><span>y</span></button>
+      <button class="hx-ring" type="button" data-idx="3" aria-label="Slide 4: F"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="17"/><circle class="prg" cx="20" cy="20" r="17"/></svg><span>F</span></button>
+      <button class="hx-ring" type="button" data-idx="4" aria-label="Slide 5: i"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="17"/><circle class="prg" cx="20" cy="20" r="17"/></svg><span>i</span></button>
     </div>
-    <div class="wrap hx-show" role="list" aria-label="What EdyFi simplifies">
-      <a class="hx-f" href="#modules-overview"><div class="fv"><div class="tt"><i class="b"></i><i class="l"></i><i class="w"></i><i class="g"></i><i class="w"></i><i class="l"></i><i class="b"></i><i class="w"></i><i class="l"></i><i class="g"></i><i class="w"></i><i class="b"></i><i class="l"></i><i class="w"></i><i class="g"></i></div></div><h3>Academics</h3><p>Classes, subjects, timetable and records.</p></a>
-      <a class="hx-f" href="#modules-overview"><div class="fv"><div class="rg"><b>96%</b></div><div class="ls"><u></u><u></u><u></u></div></div><h3>Attendance</h3><p>Student and staff attendance in a tap.</p></a>
-      <a class="hx-f" href="#modules-overview"><div class="fv"><div class="br"><s style="height:40%"></s><s style="height:62%"></s><s style="height:50%"></s><s style="height:85%"></s><s style="height:70%"></s><s style="height:95%"></s></div></div><h3>Fees &amp; Payroll</h3><p>Collections, receipts and staff payroll.</p></a>
-      <a class="hx-f" href="#modules-overview"><div class="fv"><div class="gr">A+</div><div class="ls"><u></u><u></u><u></u></div></div><h3>Exams &amp; Results</h3><p>Assessments, report cards and results.</p></a>
-      <a class="hx-f" href="#modules-overview"><div class="fv"><div class="ph2"><u></u><u></u><u></u></div><div class="ls"><u></u><u></u></div></div><h3>Parent Connect</h3><p>Live updates on attendance and progress.</p></a>
-      <a class="hx-f" href="#modules-overview"><div class="fv"><svg viewBox="0 0 100 50" width="100%" height="100%"><path d="M6 40C25 40 25 12 48 20S72 40 94 10" fill="none" stroke="#4F72FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="6" cy="40" r="5" fill="#FFBD58"/><circle cx="94" cy="10" r="5" fill="#4F72FF"/><rect x="38" y="8" width="24" height="14" rx="4" fill="#fff"/><circle cx="45" cy="24" r="3" fill="#0B1230"/><circle cx="55" cy="24" r="3" fill="#0B1230"/></svg></div><h3>Campus Operations</h3><p>Transport, library and inventory.</p></a>
+    <div class="hx-marq" aria-hidden="true">
+      <div class="hx-marq-t">
+        <span>K–12 Schools <i>✦</i> Higher Education <i>✦</i> Coaching Institutes <i>✦</i> Early Learning <i>✦</i></span>
+        <span>K–12 Schools <i>✦</i> Higher Education <i>✦</i> Coaching Institutes <i>✦</i> Early Learning <i>✦</i></span>
+        <span>K–12 Schools <i>✦</i> Higher Education <i>✦</i> Coaching Institutes <i>✦</i> Early Learning <i>✦</i></span>
+        <span>K–12 Schools <i>✦</i> Higher Education <i>✦</i> Coaching Institutes <i>✦</i> Early Learning <i>✦</i></span>
+      </div>
     </div>
     <div class="hx-fade" aria-hidden="true"></div>
-  </section>
+    <script>
+      (function(){
+        const hv=document.getElementById('hv'),st=document.getElementById('hvStage'),ed=document.getElementById('hxEdyfi');
+        if(!hv||!st)return;
+        const fc=(i,b,s,v)=>`<div class="fc${v?' v':''}"><i>${i}</i><div><b>${b}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+        const pf=(l,t,h,d)=>`<div class="pf" style="left:${l}cqw;top:${t}cqw;--d:${d}s">${h}</div>`;
+        const AV=['#4F72FF','#FFBD58','#7C97FF','#2F4FE0','#F0A030'];
+        const ai=(n,k)=>`<span class="ai" style="--c:${AV[k%5]}">${n[0]}</span>`;
+        const rw=(n,s,b,k)=>`<div class="rw3">${ai(n,k)}<div><b>${n}</b><small>${s}</small></div><em>${b}</em></div>`;
+        const bd=(bg,x)=>`<div class="bd" style="background:${bg}">${x}</div>`;
+        const gB='linear-gradient(135deg,#4F72FF,#7C97FF)',gG='linear-gradient(135deg,#FFBD58,#F0A030)';
+        const sc=[
+          `<div class="dash"><div class="dt"><u></u><u></u><u></u><span class="sch">🔍 Search students, classes…</span><em class="bell">🔔<s>3</s></em><em class="me"></em></div><div class="db"><div class="rail">${['🏠','🎓','📅','₹','📝','🚌'].map((x,k)=>`<i class="${k?'':'a'}">${x}</i>`).join('')}</div><div class="dm"><div class="kp4">${[['🎓','1,248','Students','▲ 4.2%'],['✅','96%','Present today','▲ 1.1%'],['₹','₹18L','Fees collected','▲ 8%'],['👩‍🏫','86','Staff on duty','●']].map(k=>`<div><span class="ki">${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small><em>${k[3]}</em></div>`).join('')}</div><div class="dr"><div class="ch2"><h5>Weekly attendance <small>Mon – Sat</small></h5><div class="bars2">${[['M',88],['T',92],['W',78],['T',95],['F',90],['S',70]].map((x,k)=>`<div><s${k==3?' class="g"':''} style="height:${x[1]}%"></s><small>${x[0]}</small></div>`).join('')}</div></div><div class="rn2"><h5>Today</h5><div class="rng"><span>96%</span></div><p><i></i>Present 1,198</p><p><i class="g"></i>Absent 32</p><p><i class="l"></i>Late 18</p></div></div><div class="act"><h5>Today’s activity</h5>${rw('Aarav Sharma','Class 8B · attendance marked','Done',0)}${rw('Diya Patel','Fee receipt · ₹12,500','Paid',1)}${rw('Kabir Singh','Leave request · Class 6A','Pending',2)}</div></div></div></div>`+pf(-3,1,fc('👥','Staff Management','',1),0)+pf(80,2,fc('⚙️','Administration','',1),.35)+pf(-3,67,fc('🏛️','Academics','',1),.7)+pf(81,69,fc('🧮','Finance','',1),1.05)+pf(46,-2,bd(gB,'💬'),.5)+pf(92,38,bd(gG,'📈'),.9),
+          `<div class="bw"><div class="bar"><u></u><u></u><u></u><span class="url">🔒 admissions.yourschool.edu</span></div><div class="bn"><div class="bt1"><b>Admissions Open</b><small>Academic year 2027–28</small><span>Apply now →</span></div></div><div class="bt">${[['📩','342','Enquiries'],['📄','218','Applications'],['🗓️','64','Interviews'],['🎓','129','Enrolled']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div><div class="act2">${rw('Aarav Sharma','Class 5 · enquiry received','New',0)}${rw('Diya Patel','Class 2 · form submitted','Review',1)}${rw('Kabir Singh','Class 8 · interview booked','10:30 AM',2)}</div></div>`+pf(-2,3,bd(gB,'🧑‍🎓'),0)+pf(-1,40,bd(gG,'📊'),.3)+pf(87,4,bd(gG,'％'),.6)+pf(90,38,bd(gB,'⬆'),.9)+pf(2,72,fc('✅','Admission confirmed','Meera N. · Class 3'),.4)+pf(54,74,fc('📩','New enquiry','Rohan D. · Class 6'),.8),
+          `<div class="tab"><div class="sr"><div class="th"><h4>Class 7B · Attendance</h4><span class="chip">42 / 44 present</span></div><div class="tg"><div>${[['Aarav Sharma',1],['Diya Patel',1],['Kabir Singh',0],['Meera Nair',1],['Rohan Das',1]].map((r,k)=>`<div class="ar" style="--k:${k}">${ai(r[0],k)}<b>${r[0]}</b><span class="ck${r[1]?'':' ab'}">${r[1]?'✓':'✕'}</span></div>`).join('')}</div><div class="qa"><h5>Quick actions</h5>${[['📝','Homework'],['📊','Enter marks'],['📣','Send notice']].map(x=>`<div><i>${x[0]}</i>${x[1]}</div>`).join('')}</div></div></div></div>`+pf(58,0,fc('✓','Attendance marked','42 of 44 present'),0)+pf(-3,60,fc('📝','Homework published','Class 9B'),.4)+pf(60,74,fc('📊','Rubric ready','NEP aligned'),.8)+pf(-2,6,fc('🔔','Parents notified','1 absence alert'),1.1),
+          `<div class="sd" style="left:0;top:14cqw;width:30cqw"><h5>Today’s timetable</h5>${[['8:00','English'],['8:45','Maths'],['9:30','Physics'],['10:15','Break']].map(x=>`<div class="pr"><span>${x[1]}</span><b>${x[0]}</b></div>`).join('')}</div><div class="phn"><div class="sr"><h4>E-Learning</h4><div class="tl">${[['⚛️','Physics',72],['➗','Maths',58],['🧪','Chemistry',40],['📖','English',85],['🌍','Geography',66],['🎨','Art',92]].map(x=>`<div><span>${x[0]}</span>${x[1]}<em style="--w:${x[2]}%"></em></div>`).join('')}</div></div></div><div class="sd" style="left:71cqw;top:22cqw;width:29cqw"><h5>Course progress</h5>${[['Physics',72],['Maths',58],['English',85]].map(x=>`<small>${x[0]} · ${x[1]}%</small><div class="pg"><i style="--w:${x[1]}%"></i></div>`).join('')}</div>`+pf(64,3,fc('🏆','Quiz score','18 / 20'),0)+pf(66,66,fc('✅','Assignment due','Tomorrow'),.4)+pf(-2,68,fc('⏰','Period 1 · English','8:00 AM'),.8)+pf(2,3,fc('📚','New lesson','Physics · Ch. 4'),1.1),
+          `<div class="phn" style="left:6cqw"><div class="sr"><h4>Today</h4>${[['✓','Present today','Class 6A · 8:05 AM'],['₹','Fee receipt sent','₹12,500 · 9:10 AM'],['★','Report card ready','Term 2 · 10:30 AM'],['🚌','Bus arriving','Route #04 · 3:40 PM']].map(x=>`<div class="nf"><i>${x[0]}</i><div>${x[1]}<small>${x[2]}</small></div></div>`).join('')}</div></div><div class="qrc" style="left:60cqw;top:12cqw;width:34cqw">Visitor pass<small>Mr. R. Verma · Today 10:30<br>Valid till 12:00 PM</small></div><div class="sd" style="left:60cqw;top:56cqw;width:34cqw"><h5>Fee receipt</h5><div class="pr"><span>Term 2 fees</span><b>₹12,500</b></div><div class="pr"><span>Status</span><b>Paid ✓</b></div></div>`+pf(36,0,fc('✅','Visitor Registered','Gate &amp; Bus App'),0)+pf(-2,72,fc('📄','Report card ready','Term 2'),.5)+pf(62,-3,bd(gB,'🔔'),.9)
+        ];
+        st.innerHTML=sc.map((h,i)=>`<div class="sc2${i?'':' on'}">${h}</div>`).join('');
+        const ss=[...hv.querySelectorAll('.hv-s')],ps=[...st.children],rings=ed?[...ed.querySelectorAll('.hx-ring')]:[];
+        const CIRC=106.814,DUR=6500;let i=0,elapsed=0,last=performance.now();
+        function syncRings(p){
+          rings.forEach((r,k)=>{
+            r.classList.toggle('on',k===i);
+            r.classList.toggle('done',k<i);
+            const c=r.querySelector('.prg');
+            if(c)c.style.strokeDashoffset=k<i?0:(k===i?CIRC*(1-p):CIRC);
+          });
+        }
+        function show(n){i=(n+ps.length)%ps.length;elapsed=0;ss.forEach((e,k)=>e.classList.toggle('on',k===i));ps.forEach((e,k)=>e.classList.toggle('on',k===i));syncRings(0);}
+        show(0);
+        rings.forEach((r,k)=>{r.onclick=()=>show(k);});
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          function tick(now){
+            const dt=now-last;last=now;
+            if(!hv.matches(':hover')&&!document.hidden){
+              elapsed+=dt;
+              if(elapsed>=DUR){show(i+1);}else{syncRings(elapsed/DUR);}
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      })();
+    </script>
+</section>
+
 
   <section class="institutes-carousel-section" id="onboarded-institutes">
     <div class="container">
@@ -336,27 +451,28 @@
           </div>
         </div>
 
-        <!-- Ruler Indicator Dots & Side Arrow Controls -->
-        <div class="album-rail-controls">
-          <!-- Left Arrow Button -->
-          <button type="button" class="album-rail-arrow-btn prev-btn" id="albumRailPrev" aria-label="Previous Institution">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
+        <!-- Ruler Indicator Dots -->
+        <div class="album-rail-controls" style="justify-content:center">
           <div class="album-rail-ruler" id="albumRailRuler">
             <!-- Dynamic Ruler Indicator Dots -->
           </div>
-
-          <!-- Right Arrow Button -->
-          <button type="button" class="album-rail-arrow-btn next-btn" id="albumRailNext" aria-label="Next Institution">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
         </div>
 
       </div>
 
     </div>
-  </section>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
+</section>
 <style>
   :root {
     --edy-beige: #FBFAF7;
@@ -517,7 +633,7 @@
     <!-- Left: Interactive Dashboard Showcase -->
     <div class="intro-stage">
       <div class="intro-dash-bar">
-        <div class="intro-dots"><span style="background:#FF5F56"></span><span style="background:#FFBD2E"></span><span style="background:#27C93F"></span></div>
+        <img src="assets/edyfi-logo-nav.png" alt="EdyFi" style="height:22px;width:auto;display:block;object-fit:contain">
         <span style="font-size:11.5px;font-weight:700;color:#4A6CF7;background:rgba(74,108,247,0.1);padding:3px 10px;border-radius:999px">app.edyfi.in</span>
       </div>
       <div class="intro-slide-layer active" data-s="0">
@@ -659,21 +775,15 @@
       var acc = document.getElementById('stageAccordion');
       if (!acc) return;
       var cards = acc.querySelectorAll('.stage-card');
-      var cur = 0, timer;
       function setActive(i) {
-        cur = i;
         cards.forEach(function(c, idx){ c.classList.toggle('is-active', idx === i); });
       }
-      function startAuto() {
-        clearInterval(timer);
-        timer = setInterval(function(){ setActive((cur + 1) % cards.length); }, 4000);
-      }
       cards.forEach(function(c, idx){
-        c.addEventListener('mouseenter', function(){ clearInterval(timer); setActive(idx); });
-        c.addEventListener('click', function(){ clearInterval(timer); setActive(idx); });
+        c.addEventListener('mouseenter', function(){ setActive(idx); });
+        c.addEventListener('click', function(){ setActive(idx); });
       });
-      acc.addEventListener('mouseleave', startAuto);
-      startAuto();
+      acc.addEventListener('mouseleave', function(){ setActive(0); });
+      setActive(0);
     })();
   </script>
 </section>
@@ -755,11 +865,31 @@
     #modules-overview .m35-rows{display:flex;flex-direction:column;gap:8px}
     #modules-overview .m35-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid #E5DEC9;background:#FFFFFF;font-size:13px}
     #modules-overview .m35-pill{padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(74,108,247,0.12);color:#4A6CF7}
-    #modules-overview .m35-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px;position:relative;z-index:20;padding:12px 16px;background:#FFFFFF;border:1.5px solid #E5DEC9;border-radius:16px}
-    #modules-overview .m35-cbtn{padding:7px 14px;border-radius:999px;border:1px solid #E5DEC9;background:#FFFFFF;color:#0A0A0A;font-weight:700;font-size:13px;cursor:pointer}
-    #modules-overview .m35-play{width:38px;height:38px;border-radius:50%;border:0;background:#4A6CF7;color:#FFFFFF;font-weight:700;cursor:pointer;display:grid;place-items:center}
-    #modules-overview .m35-prog{flex:1;min-width:100px;height:6px;background:#E5DEC9;border-radius:99px;overflow:hidden}
-    #modules-overview .m35-prog i{display:block;height:100%;background:#4A6CF7;width:0%;transition:width .3s ease}
+    #modules-overview .m35-nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:25;width:34px;height:34px;border-radius:50%;border:1px solid #E5DEC9;background:rgba(255,255,255,0.92);color:#0A0A0A;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,0.12);transition:transform .2s ease,background .2s ease,color .2s ease}
+    #modules-overview .m35-nav-btn:hover{transform:translateY(-50%) scale(1.08);background:#FFFFFF;color:#4A6CF7}
+    #modules-overview .m35-nav-prev{left:12px}
+    #modules-overview .m35-nav-next{right:12px}
+    #modules-overview .m35-play{width:28px;height:28px;border-radius:50%;border:0;background:#4A6CF7;color:#FFFFFF;font-size:11px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+    #modules-overview .m35-prog-edge{position:relative;width:100%;height:3px;background:#E5DEC9;overflow:hidden;border-radius:0 0 18px 18px}
+    #modules-overview .m35-prog-edge i{display:block;height:100%;background:#4A6CF7;width:0%;transition:width .3s ease}
+    #modules-overview .m35-browser{position:relative;height:auto;min-height:0}
+    #modules-overview .m35-bapp{display:block;padding:0;height:auto;min-height:0}
+    #modules-overview .m35-bmain{padding:0;height:auto;min-height:0}
+    #modules-overview .m35-screen-stage{position:relative;width:100%;aspect-ratio:16/9;background:#FFFFFF;border:none;border-radius:0 0 18px 18px;overflow:hidden}
+    #modules-overview .m35-screen-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;background:#FFFFFF;opacity:0;transform:translateX(12px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+    #modules-overview .m35-screen-img.on{opacity:1;transform:translateX(0)}
+    #modules-overview .m35-zoom-btn{display:grid;place-items:center;position:absolute;right:12px;bottom:12px;z-index:6;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid #E5DEC9;background:rgba(255,255,255,0.92);color:#0A0A0A;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.14);transition:transform .2s ease,background .2s ease}
+    #modules-overview .m35-zoom-btn:hover{transform:scale(1.08);background:#FFFFFF;color:#4A6CF7}
+    #modules-overview .m35-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,10,10,0.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+    .m35-modal.open{opacity:1!important;visibility:visible!important}
+    #modules-overview .m35-modal-box{position:relative;max-width:94vw;max-height:90vh;background:#FFFFFF;border-radius:16px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,0.35);overflow:auto;transform:scale(.95);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+    #modules-overview .m35-modal.open .m35-modal-box{transform:scale(1)}
+    #modules-overview .m35-modal-img{display:block;max-width:88vw;max-height:80vh;object-fit:contain;transform-origin:center center;transition:transform .2s ease}
+    #modules-overview .m35-modal-bar{position:fixed;top:18px;right:22px;display:flex;gap:8px;z-index:100000}
+    #modules-overview .m35-modal-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#FFFFFF;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+    #modules-overview .m35-modal-btn:hover{background:#4A6CF7}
+    @media(max-width:960px){#modules-overview .m35-list{display:flex;flex-direction:row;overflow-x:auto;gap:10px;padding-bottom:8px;scroll-snap-type:x mandatory}#modules-overview .m35-card{flex:0 0 240px;scroll-snap-align:start}}
+    @media(prefers-reduced-motion:reduce){#modules-overview .m35-screen-img,#modules-overview .m35-cursor{transition:none}}
     @media(max-width:960px){#modules-overview .m35-grid{grid-template-columns:1fr}#modules-overview .m35-bapp{grid-template-columns:1fr}#modules-overview .m35-bside{display:none}#modules-overview .m35-kpis{grid-template-columns:1fr}}
   </style>
   <div class="m35-wrap">
@@ -787,38 +917,25 @@
       </div>
       <div class="m35-stage-wrap">
         <div style="position:relative">
-        <div class="m35-float-badge m35-fb-tl" data-m35-jump="5"><span style="color:#FBB040;font-size:16px">⚡</span><div><strong>30-Sec Attendance</strong><small style="color:#065F46">3,364 present • Parents notified ✓</small></div></div>
-        <div class="m35-float-badge m35-fb-bl" data-m35-jump="3"><span style="color:#4A6CF7;font-size:16px">✨</span><div><strong>EdyAI Lesson Copilot</strong><small>Homework &amp; rubric ready in 1 click</small></div></div>
-        <div class="m35-float-badge m35-fb-tr" data-m35-jump="7"><span style="color:#4A6CF7;font-size:16px">🛡️</span><div><strong>Zero-Clash Proxies</strong><small>14/14 classes auto-covered today</small></div></div>
-        <div class="m35-float-badge m35-fb-br" data-m35-jump="15"><span style="color:#FBB040;font-size:16px">💰</span><div><strong>₹42.8L Fees • Auto-Synced</strong><small>Instant UPI receipts • 0 recon errors</small></div></div>
         <div class="m35-browser">
           <div class="m35-bbar">
-            <div class="m35-bdots"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i><i style="background:#27C93F"></i></div>
-            <span id="m35Url">app.edyfi.in/executive-dashboard</span>
-          </div>
-          <div class="m35-erp-top">
-            <strong style="font-family:'Outfit',sans-serif;color:#0A0A0A">Edy<span style="color:#4A6CF7">Fi</span></strong>
-            <div class="m35-erp-search">Search assignments, fees...</div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <span style="position:relative">🔔<i style="position:absolute;top:0;right:-2px;width:6px;height:6px;border-radius:50%;background:#FBB040"></i></span>
-              <span style="background:#F7F1E5;border:1px solid #E5DEC9;padding:3px 8px;border-radius:999px;font-weight:700;font-size:10.5px">Dr. A. Sharma • Principal</span>
+            <img src="assets/edyfi-logo-nav.png" alt="EdyFi" style="height:18px;width:auto;display:block;object-fit:contain">
+            <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+              <span id="m35Counter" style="font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap">Module 01 of 35 — Executive Dashboard</span>
+              <button type="button" class="m35-play" id="m35Play" aria-label="Pause">❚❚</button>
             </div>
           </div>
           <div class="m35-bapp">
-            <div class="m35-bside">
-              <b>EdyFi ERP</b>
-              <span class="on" id="m35SideActive">Executive Dashboard</span>
-              <span>Academics</span>
-              <span>Attendance</span>
-              <span>Finance</span>
-              <span>Operations</span>
-            </div>
             <div class="m35-bmain" id="m35BMain">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <strong id="m35PreviewTitle" style="font-family:'Outfit',sans-serif;font-size:19px">Executive Dashboard</strong>
+              <div id="m35HeadBar" style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #E5DEC9;background:#FAF7F0">
+                <strong id="m35PreviewTitle" style="font-family:'Outfit',sans-serif;font-size:16px">Executive Dashboard</strong>
                 <span class="m35-pill" style="background:rgba(251,176,64,0.22);color:#0A0A0A" id="m35PreviewCat">Core &amp; Academics</span>
               </div>
-              <div class="m35-work-grid">
+              <div class="m35-screen-stage" id="m35ScreenStage" style="display:none">
+                <img id="m35ImgA" class="m35-screen-img on" alt="EdyFi ERP Preview">
+                <img id="m35ImgB" class="m35-screen-img" alt="EdyFi ERP Preview">
+              </div>
+              <div class="m35-work-grid" id="m35WorkGrid">
                 <div style="display:flex;flex-direction:column;gap:10px">
                   <!-- Top Split Row -->
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -874,18 +991,26 @@
               </div>
             </div>
           </div>
+          <button type="button" class="m35-nav-btn m35-nav-prev" id="m35Prev" aria-label="Previous module">‹</button>
+          <button type="button" class="m35-nav-btn m35-nav-next" id="m35Next" aria-label="Next module">›</button>
+          <button type="button" class="m35-zoom-btn" id="m35ZoomBtn" aria-label="View fullscreen" style="z-index:25"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+          <div class="m35-prog-edge"><i id="m35Prog"></i></div>
         </div>
-        </div>
-        <div class="m35-ctrl">
-          <button type="button" class="m35-cbtn" id="m35Prev">&lt; Previous</button>
-          <button type="button" class="m35-play" id="m35Play" aria-label="Pause">❚❚</button>
-          <button type="button" class="m35-cbtn" id="m35Next">Next &gt;</button>
-          <div class="m35-prog"><i id="m35Prog"></i></div>
-          <span id="m35Counter" style="font-size:12.5px;font-weight:700;color:#0A0A0A">Module 01 of 35 — Executive Dashboard</span>
         </div>
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 <!-- 6. PURPOSE-BUILT PORTALS FOR EVERY ROLE -->
 <section class="edy-sec" id="portals-ecosystem" style="overflow-x:hidden">
@@ -1128,6 +1253,17 @@
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 <!-- 8. WHY EDYFI -->
 <section class="edy-sec" id="why-edyfi">
@@ -1141,6 +1277,17 @@
       <div class="edy-card"><h3 style="color:var(--edy-blue)">04. 48-Hr Onboarding</h3><p style="font-size:14px;color:var(--edy-muted);margin:0">Rapid data migration and dedicated onboarding engineers with zero downtime.</p></div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 
 <!-- 9. BENEFITS OF EDYFI -->
@@ -1155,85 +1302,410 @@
       <div class="edy-card"><div class="benefit-num" data-target="3" data-suffix="x">3x</div><strong>Parent Engagement</strong><p style="font-size:13.5px;color:var(--edy-muted);margin:6px 0 0">Real-time updates in regional languages.</p></div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 
 <!-- 10. CLOUD SECURITY & COMPLIANCE -->
 <section class="edy-sec" id="cloud-security">
+  <style>
+    #cloud-security .sec-vault{background:linear-gradient(135deg,#080D1C 0%,#14234B 50%,#243C83 100%);background-size:200% 200%;animation:secBgShift 14s ease infinite;border:1px solid rgba(79,114,255,0.28);border-radius:28px;padding:48px 36px;color:#FFFFFF;position:relative;overflow:hidden}
+    @keyframes secBgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    #cloud-security .sec-top{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center;margin-bottom:34px}
+    #cloud-security .sec-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,189,88,0.14);color:#FFBD58;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+    #cloud-security .sec-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#FFBD58}
+    #cloud-security .sec-h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.12;color:#FFFFFF!important;margin:0 0 12px}
+    #cloud-security .sec-lead{font-size:15.5px;line-height:1.6;color:#B8BDC7!important;margin:0;max-width:520px}
+    #cloud-security .sec-hub{position:relative;height:210px;border-radius:20px;background:radial-gradient(circle at 50% 50%,rgba(79,114,255,0.28),rgba(8,13,28,0.45) 70%);border:1px solid rgba(79,114,255,0.3);display:grid;place-items:center;overflow:hidden}
+    #cloud-security .sec-svg{position:absolute;inset:0;width:100%;height:100%}
+    #cloud-security .sec-flow{stroke:#4F72FF;stroke-width:2;stroke-dasharray:6 6;fill:none;opacity:.75}
+    #cloud-security.sec-in .sec-flow{animation:secFlow 2.4s linear infinite}
+    @keyframes secFlow{to{stroke-dashoffset:-24}}
+    #cloud-security .sec-shield{position:relative;z-index:2;width:68px;height:68px;border-radius:20px;background:rgba(15,23,42,0.9);border:1.5px solid #4F72FF;box-shadow:0 0 28px rgba(79,114,255,0.45);display:grid;place-items:center;color:#FFBD58}
+    #cloud-security.sec-in .sec-shield{animation:secPulse 3s ease-in-out infinite}
+    @keyframes secPulse{0%,100%{box-shadow:0 0 22px rgba(79,114,255,0.4)}50%{box-shadow:0 0 36px rgba(79,114,255,0.75)}}
+    #cloud-security .sec-node{position:absolute;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(17,24,39,0.92);border:1px solid rgba(79,114,255,0.4);color:#FFFFFF;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    #cloud-security .sec-node i{font-style:normal;color:#FFBD58}
+    #cloud-security .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    #cloud-security .sec-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:20px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease,border-color .25s ease,box-shadow .25s ease}
+    #cloud-security.sec-in .sec-card{opacity:1;transform:none}
+    #cloud-security .sec-card:hover{border-color:#4F72FF;box-shadow:0 12px 30px rgba(79,114,255,0.22)}
+    #cloud-security .sec-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,189,88,0.14);color:#FFBD58;display:grid;place-items:center;font-size:16px;margin-bottom:12px}
+    #cloud-security .sec-card h3{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;color:#FFFFFF!important;margin:0 0 6px}
+    #cloud-security .sec-card p{font-size:13.5px;line-height:1.55;color:#B8BDC7!important;margin:0}
+    @media(max-width:960px){#cloud-security .sec-top{grid-template-columns:1fr}#cloud-security .sec-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){#cloud-security .sec-vault{padding:32px 20px}#cloud-security .sec-grid{grid-template-columns:1fr}}
+  </style>
   <div class="edy-wrap">
     <div class="sec-vault">
-      <span class="edy-badge" style="background:rgba(251,176,64,0.18);color:var(--edy-amber)">ENTERPRISE SECURITY</span>
-      <h2 class="edy-h2">Cloud Security &amp; Compliance Vault</h2>
-      <p class="edy-lead">Built for principals, trustees, and IT heads who demand uncompromising data protection.</p>
-      <div class="edy-grid-4">
-        <div class="sec-pillar"><h3>256-Bit Encryption</h3><p>AES-256 at rest and TLS 1.3 in transit for all student and financial records.</p></div>
-        <div class="sec-pillar"><h3>Granular RBAC</h3><p>Role-based permissions ensuring staff only access authorized modules.</p></div>
-        <div class="sec-pillar"><h3>99.9% Cloud Uptime</h3><p>Automated hourly backups and redundant cloud infrastructure.</p></div>
-        <div class="sec-pillar"><h3>DPDP &amp; ISO Aligned</h3><p>Strict audit logs and Indian DPDP Act data privacy compliance.</p></div>
+      <div class="sec-top">
+        <div>
+          <span class="sec-badge">SECURITY &amp; TRUST</span>
+          <h2 class="sec-h2">Your Institution. Your Data. Protected.</h2>
+          <p class="sec-lead">Built with security at its core, so you can focus on education.</p>
+        </div>
+        <div class="sec-hub" aria-hidden="true">
+          <svg class="sec-svg" viewBox="0 0 360 210" preserveAspectRatio="none">
+            <path class="sec-flow" d="M72 44 L180 105 M288 44 L180 105 M72 166 L180 105 M288 166 L180 105"/>
+          </svg>
+          <div class="sec-shield">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <span class="sec-node" style="top:18px;left:18px"><i>☁️</i> AWS Cloud</span>
+          <span class="sec-node" style="top:18px;right:18px"><i>🗄️</i> Isolated DB</span>
+          <span class="sec-node" style="bottom:18px;left:18px"><i>🔐</i> Auth &amp; API</span>
+          <span class="sec-node" style="bottom:18px;right:18px"><i>🛡️</i> Role Access</span>
+        </div>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-card" style="transition-delay:.05s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>AWS Cloud Infrastructure</h3><p>Manage institutional operations through cloud-hosted infrastructure.</p></div>
+        <div class="sec-card" style="transition-delay:.1s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h3>Institutional Data Isolation</h3><p>Separate database architecture for each institution through multi-tenant technology.</p></div>
+        <div class="sec-card" style="transition-delay:.15s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Role-Based Access Control</h3><p>Assign permissions according to administrative, teaching and operational responsibilities.</p></div>
+        <div class="sec-card" style="transition-delay:.2s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Secure Authentication</h3><p>Protect access to institutional resources through authenticated sessions and API access controls.</p></div>
+        <div class="sec-card" style="transition-delay:.25s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div><h3>Controlled Data Access</h3><p>Ensure users can access information according to their assigned permissions.</p></div>
+        <div class="sec-card" style="transition-delay:.3s"><div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><h3>Centralized Cloud Management</h3><p>Simplify infrastructure management and software maintenance.</p></div>
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('cloud-security');
+      if (!sec) return;
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ sec.classList.toggle('sec-in', e.isIntersecting); });
+        }, { threshold: 0.2 });
+        io.observe(sec);
+      } else {
+        sec.classList.add('sec-in');
+      }
+    })();
+  </script>
 </section>
 
 <!-- 11. INTERACTIVE PRICING & ROI ESTIMATOR -->
-<section class="edy-sec edy-sec-white" id="roi-calculator">
+<section class="edy-sec" id="roi-calculator" style="background:#FBFAF7">
+  <style>
+    #roi-calculator .est-wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:28px;align-items:stretch;margin-top:24px;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    #roi-calculator.roi-in .est-wrap{opacity:1;transform:none}
+    #roi-calculator .est-left{background:#FFFFFF;border:1px solid #E4E8F5;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 12px 32px rgba(11,18,48,0.05)}
+    #roi-calculator .est-right{background:linear-gradient(135deg,#080D1C 0%,#14234B 55%,#243C83 100%);border:1px solid rgba(79,114,255,0.35);border-radius:24px;padding:28px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 48px rgba(8,13,28,0.28)}
+    #roi-calculator .est-seg{display:grid;grid-template-columns:repeat(3,1fr);background:#F3F5FC;border-radius:14px;padding:4px;gap:4px}
+    #roi-calculator .est-seg-btn{border:0;background:transparent;padding:10px 8px;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px;color:#55607F;cursor:pointer;transition:all .25s ease}
+    #roi-calculator .est-seg-btn.active{background:#4F72FF;color:#FFFFFF;box-shadow:0 6px 16px rgba(79,114,255,0.28)}
+    #roi-calculator .est-num-box{display:inline-flex;align-items:center;gap:8px;background:#F3F5FC;border:1.5px solid #E4E8F5;border-radius:12px;padding:6px 12px;transition:border-color .2s}
+    #roi-calculator .est-num-box:focus-within{border-color:#4F72FF}
+    #roi-calculator .est-num-box input{width:76px;border:0;background:transparent;font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:#0B1230;outline:none;text-align:right}
+    #roi-calculator .est-slider-wrap{position:relative;padding:26px 0 8px}
+    #roi-calculator .est-track{position:relative;height:8px;border-radius:999px;background:#E4E8F5;cursor:pointer}
+    #roi-calculator .est-fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#4F72FF,#7C97FF);pointer-events:none}
+    #roi-calculator .est-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:2px solid #4F72FF;color:#4F72FF;display:grid;place-items:center;box-shadow:0 4px 12px rgba(79,114,255,0.28);cursor:grab;transition:box-shadow .2s,transform .15s;touch-action:none}
+    #roi-calculator .est-thumb.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 20px rgba(79,114,255,0.65)}
+    #roi-calculator .est-bubble{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#0B1230;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+    #roi-calculator .est-thumb.dragging .est-bubble{opacity:1}
+    #roi-calculator .est-bill{display:inline-flex;background:#F3F5FC;border-radius:12px;padding:4px;gap:4px}
+    #roi-calculator .est-bill button{border:0;background:transparent;padding:7px 16px;border-radius:9px;font-weight:700;font-size:13px;color:#55607F;cursor:pointer;transition:all .2s}
+    #roi-calculator .est-bill button.active{background:#FFFFFF;color:#0B1230;box-shadow:0 2px 8px rgba(11,18,48,0.08)}
+    #roi-calculator .est-total{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(34px,3.8vw,46px);line-height:1.1;color:#FFFFFF;margin:10px 0 4px}
+    #roi-calculator .est-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.12);font-size:14px}
+    #roi-calculator .est-row:last-of-type{border-bottom:0}
+    @media(max-width:860px){#roi-calculator .est-wrap{grid-template-columns:1fr}}
+  </style>
   <div class="edy-wrap">
-    <span class="edy-badge">PRICING &amp; ROI ESTIMATOR</span>
+    <span class="edy-badge">ESTIMATE YOUR COST</span>
     <h2 class="edy-h2">Calculate Your Investment &amp; Savings</h2>
-    <div class="roi-box" style="margin-top:24px">
-      <div>
-        <label style="font-weight:700;display:block;margin-bottom:8px">Total Students: <span id="roiStudentsVal" style="color:var(--edy-blue)">800</span></label>
-        <input type="range" id="roiStudents" min="200" max="5000" step="100" value="800" style="width:100%;accent-color:var(--edy-blue);margin-bottom:20px">
-        <label style="font-weight:700;display:block;margin-bottom:8px">Institution Type</label>
-        <div class="mod-cats" id="roiTypeBtns">
-          <button type="button" class="mod-cat-btn active" data-rate="35">School</button>
-          <button type="button" class="mod-cat-btn" data-rate="45">College</button>
-          <button type="button" class="mod-cat-btn" data-rate="55">Multi-Campus</button>
+    <div class="est-wrap">
+      <div class="est-left">
+        <div>
+          <label style="font-weight:700;font-size:13.5px;color:#0B1230;display:block;margin-bottom:10px">Subscription Plan</label>
+          <div class="est-seg" id="estPlanSeg" role="tablist">
+            <button type="button" class="est-seg-btn active" data-plan="lite">EdyFi Lite</button>
+            <button type="button" class="est-seg-btn" data-plan="elite">EdyFi Elite</button>
+            <button type="button" class="est-seg-btn" data-plan="trial">15-Day Trial</button>
+          </div>
         </div>
-        <label style="font-weight:700;display:block;margin:16px 0 8px">Optional Add-ons</label>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <label><input type="checkbox" class="roi-addon" value="5"> GPS Transport (+₹5)</label>
-          <label><input type="checkbox" class="roi-addon" value="4"> Biometric/RFID (+₹4)</label>
-          <label><input type="checkbox" class="roi-addon" value="3"> WhatsApp API (+₹3)</label>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <label for="estStudentInput" style="font-weight:700;font-size:13.5px;color:#0B1230">Total Students</label>
+            <div class="est-num-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F72FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <input type="number" id="estStudentInput" min="100" max="5000" step="1" value="500" aria-label="Total Students">
+            </div>
+          </div>
+          <div class="est-slider-wrap">
+            <div class="est-track" id="estTrack">
+              <div class="est-fill" id="estFill"></div>
+              <div class="est-thumb" id="estThumb" role="slider" aria-valuemin="100" aria-valuemax="5000" aria-valuenow="500" tabindex="0">
+                <span class="est-bubble" id="estBubble">500</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#55607F"><span>100</span><span>2,500</span><span>5,000+</span></div>
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:13.5px;color:#0B1230;display:block;margin-bottom:10px">Billing Period</label>
+          <div class="est-bill" id="estBillSeg">
+            <button type="button" class="active" data-bill="monthly">Monthly</button>
+            <button type="button" data-bill="yearly">Yearly</button>
+          </div>
         </div>
       </div>
-      <div class="roi-output">
-        <div class="roi-stat"><span>Estimated Monthly</span><strong id="roiMonthly">₹28,000</strong></div>
-        <div class="roi-stat"><span>Estimated Annual</span><strong id="roiAnnual">₹3,36,000</strong></div>
-        <div class="roi-stat" style="border:0"><span>Projected Admin Savings</span><strong id="roiSavings" style="color:#12B76A">₹11,52,000/yr</strong></div>
-        <a href="contact.html#demo" class="btn-action-primary" style="margin-top:16px;width:100%;justify-content:center">Lock This Custom Quote →</a>
+      <div class="est-right">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span id="estPlanBadge" style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(79,114,255,0.28);color:#FFFFFF;font-size:12px;font-weight:800">EdyFi Lite • 500 Students</span>
+            <span style="font-size:12px;font-weight:700;color:#0B1230;background:#FFBD58;padding:4px 10px;border-radius:999px">Staff Management Free</span>
+          </div>
+          <div class="est-total" id="estTotal">₹15,000</div>
+          <div id="estPeriodLabel" style="font-size:13.5px;color:#B8BDC7;font-weight:600;margin-bottom:16px">per month</div>
+          <div class="est-row"><span style="color:#B8BDC7">Per-Student Rate</span><strong id="estRate" style="color:#FFBD58">₹30 / student / mo (₹1/day)</strong></div>
+          <div class="est-row"><span style="color:#B8BDC7">Monthly Estimate</span><strong id="estMonthly">₹15,000</strong></div>
+          <div class="est-row"><span style="color:#B8BDC7">Annual Estimate</span><strong id="estAnnual">₹1,80,000</strong></div>
+        </div>
+        <a href="contact.html#demo" class="btn-action-primary" style="margin-top:18px;width:100%;justify-content:center;background:#4F72FF;color:#FFFFFF">Get My Exact Quote →</a>
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var PLANS = {
+        lite:  { label: 'EdyFi Lite',  monthlyRate: 30, rateText: '₹30 / student / mo (₹1/day)' },
+        elite: { label: 'EdyFi Elite', monthlyRate: 60, rateText: '₹60 / student / mo (₹2/day)' },
+        trial: { label: '15-Day Free Trial', monthlyRate: 0, rateText: '₹0 for 15 days' }
+      };
+      var MIN = 100, MAX = 5000, curPlan = 'lite', curBill = 'monthly', curStudents = 500, dragging = false;
+      var numIn = document.getElementById('estStudentInput'), track = document.getElementById('estTrack');
+      var fill = document.getElementById('estFill'), thumb = document.getElementById('estThumb'), bubble = document.getElementById('estBubble');
+      var badgeEl = document.getElementById('estPlanBadge'), totalEl = document.getElementById('estTotal');
+      var periodEl = document.getElementById('estPeriodLabel'), rateEl = document.getElementById('estRate');
+      var moEl = document.getElementById('estMonthly'), yrEl = document.getElementById('estAnnual');
+      if (!numIn || !track || !thumb) return;
+      function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+      function render() {
+        var pct = Math.max(0, Math.min(100, ((curStudents - MIN) / (MAX - MIN)) * 100));
+        if (fill) fill.style.width = pct + '%';
+        thumb.style.left = pct + '%';
+        thumb.setAttribute('aria-valuenow', curStudents);
+        var disp = curStudents.toLocaleString('en-IN');
+        if (bubble) bubble.textContent = disp;
+        var p = PLANS[curPlan], monthly = curStudents * p.monthlyRate, yearly = monthly * 12;
+        if (badgeEl) badgeEl.textContent = p.label + ' • ' + disp + ' Students';
+        if (rateEl) rateEl.textContent = p.rateText;
+        if (moEl) moEl.textContent = fmt(monthly);
+        if (yrEl) yrEl.textContent = fmt(yearly);
+        if (totalEl) totalEl.textContent = curPlan === 'trial' ? '₹0' : fmt(curBill === 'yearly' ? yearly : monthly);
+        if (periodEl) periodEl.textContent = curPlan === 'trial' ? '15-day full access' : (curBill === 'yearly' ? 'per year' : 'per month');
+      }
+      function setStudents(v) {
+        curStudents = Math.max(MIN, Math.min(MAX, Math.round(v)));
+        numIn.value = curStudents;
+        render();
+      }
+      numIn.removeAttribute('max');
+      numIn.addEventListener('input', function(){
+        var raw = numIn.value.replace(/[^0-9]/g, '');
+        if (raw !== numIn.value) numIn.value = raw;
+        var v = parseInt(raw, 10);
+        if (!isNaN(v) && v >= 1) { curStudents = v; render(); }
+      });
+      numIn.addEventListener('blur', function(){
+        var v = parseInt(numIn.value, 10);
+        if (isNaN(v) || v < 1) { setStudents(MIN); } else { curStudents = v; render(); }
+      });
+      function updateFromClientX(clientX) {
+        var r = track.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+        setStudents(MIN + ratio * (MAX - MIN));
+      }
+      thumb.addEventListener('pointerdown', function(e){ dragging = true; thumb.classList.add('dragging'); updateFromClientX(e.clientX); });
+      track.addEventListener('pointerdown', function(e){ dragging = true; thumb.classList.add('dragging'); updateFromClientX(e.clientX); });
+      window.addEventListener('pointermove', function(e){ if (dragging) updateFromClientX(e.clientX); });
+      window.addEventListener('pointerup', function(){ if (dragging) { dragging = false; thumb.classList.remove('dragging'); } });
+      document.querySelectorAll('#estPlanSeg .est-seg-btn').forEach(function(b){
+        b.onclick = function(){ curPlan = b.getAttribute('data-plan'); document.querySelectorAll('#estPlanSeg .est-seg-btn').forEach(function(x){ x.classList.toggle('active', x === b); }); render(); };
+      });
+      document.querySelectorAll('#estBillSeg button').forEach(function(b){
+        b.onclick = function(){ curBill = b.getAttribute('data-bill'); document.querySelectorAll('#estBillSeg button').forEach(function(x){ x.classList.toggle('active', x === b); }); render(); };
+      });
+      var sec = document.getElementById('roi-calculator');
+      if (sec && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) sec.classList.add('roi-in'); }); }, { threshold: 0.15 }).observe(sec);
+      } else if (sec) { sec.classList.add('roi-in'); }
+      render();
+    })();
+  </script>
+</section>
+
+<!-- 11B. TRUSTED AT SCALE -->
+<section class="edy-sec" id="trusted-at-scale" style="background:#FFFFFF">
+  <style>
+    #trusted-at-scale .ts-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px}
+    #trusted-at-scale .ts-item{padding:12px 20px;text-align:center;border-right:1px solid #E4E8F5}
+    #trusted-at-scale .ts-item:last-child{border-right:0}
+    #trusted-at-scale .ts-num{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.1;color:#0B1230;display:block}
+    #trusted-at-scale .ts-num i{font-style:normal;color:#FFBD58}
+    #trusted-at-scale .ts-lbl{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:#55607F}
+    @media(max-width:768px){#trusted-at-scale .ts-grid{grid-template-columns:repeat(2,1fr);gap:16px 0}#trusted-at-scale .ts-item:nth-child(2n){border-right:0}}
+  </style>
+  <div class="edy-wrap" style="text-align:center">
+    <h2 class="edy-h2">Trusted at Scale</h2>
+    <div class="ts-grid">
+      <div class="ts-item"><span class="ts-num"><b data-target="550" data-suf="">0</b><i>+</i></span><span class="ts-lbl">Institutions</span></div>
+      <div class="ts-item"><span class="ts-num"><b data-target="15" data-suf=" Lakh">0</b><i>+</i></span><span class="ts-lbl">Students Onboarded</span></div>
+      <div class="ts-item"><span class="ts-num"><b data-target="1" data-suf=" Lakh">0</b><i>+</i></span><span class="ts-lbl">App Downloads</span></div>
+      <div class="ts-item"><span class="ts-num"><b data-target="13" data-suf="">0</b><i>+</i></span><span class="ts-lbl">Years</span></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('trusted-at-scale');
+      if (!sec) return;
+      var nums = sec.querySelectorAll('b[data-target]');
+      function runCount() {
+        nums.forEach(function(el){
+          var target = parseInt(el.getAttribute('data-target'), 10), suf = el.getAttribute('data-suf') || '', start = performance.now(), dur = 1100;
+          function step(now) {
+            var p = Math.min(1, (now - start) / dur);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) runCount(); }); }, { threshold: 0.25 }).observe(sec);
+      } else { runCount(); }
+    })();
+  </script>
 </section>
 
 <!-- 12. CUSTOMER TESTIMONIALS -->
-<section class="edy-sec" id="testimonials">
-  <div class="edy-wrap">
-    <span class="edy-badge">TRUSTED BY LEADERS</span>
+<section class="edy-sec" id="testimonials" style="padding:56px 0;background:#000000;color:#FFFFFF;overflow:hidden;position:relative">
+  <style>
+    #testimonials::before{content:"";position:absolute;inset:-20%;background:radial-gradient(55% 45% at 20% 35%,rgba(79,114,255,0.28),transparent 65%),radial-gradient(45% 40% at 80% 65%,rgba(255,189,88,0.18),transparent 65%),radial-gradient(50% 50% at 50% 50%,rgba(79,114,255,0.16),transparent 70%);background-size:180% 180%;animation:tAurora 16s ease-in-out infinite;pointer-events:none;z-index:0}
+    #testimonials .t-spot{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s ease;background:radial-gradient(340px circle at var(--tx,50%) var(--ty,50%),rgba(79,114,255,0.32),rgba(255,189,88,0.18) 42%,transparent 72%)}
+    #testimonials:hover .t-spot{opacity:1}
+    @keyframes tAurora{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.06)}}
+    #testimonials .edy-badge{background:rgba(255,189,88,0.14);color:#FFBD58;position:relative;z-index:2}
+    #testimonials .edy-h2{color:#FFFFFF!important;position:relative;z-index:2}
+    #testimonials .t-p{color:#FFFFFF!important;font-weight:700}
+    #testimonials .t-foot strong{color:#FFFFFF!important}
+    #testimonials .t-foot small{color:#B8BDC7!important}
+    #testimonials .t-marq-wrap{position:relative;margin-top:16px;padding:28px 0 32px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    #testimonials .t-track{display:flex;gap:56px;width:max-content;animation:tMarq 34s linear infinite}
+    #testimonials .t-marq-wrap:hover .t-track{animation-play-state:paused}
+    @keyframes tMarq{to{transform:translateX(-50%)}}
+    #testimonials .t-card{position:relative;width:420px;flex-shrink:0;background:transparent;border:none;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;opacity:0.72;transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+    #testimonials .t-spot,#testimonials .t-card::before{display:none!important}
+    #testimonials .t-card{transition:opacity .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+    #testimonials .t-track:hover .t-card:not(:hover){opacity:0.35}
+    #testimonials .t-card:hover{opacity:1;transform:translateY(-4px) scale(1.04)}
+    #testimonials .t-foot strong{position:relative;display:inline-block;padding-bottom:3px}
+    #testimonials .t-foot strong::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#4F72FF,#FFBD58);transition:width .4s cubic-bezier(.22,1,.36,1)}
+    #testimonials .t-card:hover .t-foot strong::after{width:100%}
+    #testimonials .t-card:hover{opacity:1;transform:scale(1.03)}
+    #testimonials .t-card:hover::before{opacity:1}
+    #testimonials .t-q{font-family:Georgia,serif;font-size:32px;line-height:1;color:#FFBD58;display:inline-block}
+    #testimonials .t-p{font-family:'Outfit',sans-serif;font-size:17px;line-height:1.5;font-weight:600;color:#0B1230;margin:4px 0 0;letter-spacing:-0.01em}
+    #testimonials .t-foot{display:flex;align-items:center;gap:10px;padding-top:4px}
+    #testimonials .t-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4F72FF,#7C97FF);color:#FFFFFF;font-family:'Outfit',sans-serif;font-weight:800;font-size:13.5px;display:grid;place-items:center;flex-shrink:0}
+    @media(max-width:768px){#testimonials .t-card{width:82vw}}
+    @media(prefers-reduced-motion:reduce){#testimonials .t-track{animation:none;overflow-x:auto}}
+  </style>
+  <div class="edy-wrap" style="text-align:center;position:relative;z-index:2">
     <h2 class="edy-h2">What Principals &amp; Directors Say</h2>
-    <div class="testi-viewport" style="margin-top:24px">
-      <div class="testi-track" id="testiTrack">
-        <div class="testi-slide"><div class="edy-card"><div style="color:var(--edy-amber);font-size:18px;margin-bottom:8px">★★★★★</div><p style="font-size:17px;font-weight:500;color:var(--edy-ink)">"EdyFi cut our fee reconciliation time from 10 days to 10 minutes. Parents love the instant WhatsApp receipts."</p><strong>Dr. Meera Nair</strong> · <span style="color:var(--edy-muted)">Principal, Horizon Public School</span></div></div>
-        <div class="testi-slide"><div class="edy-card"><div style="color:var(--edy-amber);font-size:18px;margin-bottom:8px">★★★★★</div><p style="font-size:17px;font-weight:500;color:var(--edy-ink)">"Migrating 3,200 student records took less than 48 hours. Our teachers started using attendance on day one."</p><strong>Rajeshwar Rao</strong> · <span style="color:var(--edy-muted)">Director, Vignan Junior College</span></div></div>
-        <div class="testi-slide"><div class="edy-card"><div style="color:var(--edy-amber);font-size:18px;margin-bottom:8px">★★★★★</div><p style="font-size:17px;font-weight:500;color:var(--edy-ink)">"Managing 4 campuses from a single principal dashboard has transformed our operational visibility."</p><strong>Ananya Sen</strong> · <span style="color:var(--edy-muted)">Registrar, Lotus Valley Group</span></div></div>
-      </div>
-    </div>
-    <div class="testi-arrows"><button type="button" id="testiPrev" aria-label="Previous testimonial">←</button><button type="button" id="testiNext" aria-label="Next testimonial">→</button></div>
   </div>
+  <div class="t-marq-wrap">
+    <div class="t-track">
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"EdyFi cut our fee reconciliation time from 10 days to 10 minutes. Parents love the instant WhatsApp receipts."</p></div><div class="t-foot"><span class="t-av">MN</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Dr. Meera Nair</strong><small style="color:#55607F;font-size:12px">Principal, Horizon Public School</small></div></div></div>
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"Migrating 3,200 student records took less than 48 hours. Our teachers started using attendance on day one."</p></div><div class="t-foot"><span class="t-av">RR</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Rajeshwar Rao</strong><small style="color:#55607F;font-size:12px">Director, Vignan Junior College</small></div></div></div>
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"Managing 4 campuses from a single principal dashboard has transformed our operational visibility."</p></div><div class="t-foot"><span class="t-av">AS</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Ananya Sen</strong><small style="color:#55607F;font-size:12px">Registrar, Lotus Valley Group</small></div></div></div>
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"EdyFi cut our fee reconciliation time from 10 days to 10 minutes. Parents love the instant WhatsApp receipts."</p></div><div class="t-foot"><span class="t-av">MN</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Dr. Meera Nair</strong><small style="color:#55607F;font-size:12px">Principal, Horizon Public School</small></div></div></div>
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"Migrating 3,200 student records took less than 48 hours. Our teachers started using attendance on day one."</p></div><div class="t-foot"><span class="t-av">RR</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Rajeshwar Rao</strong><small style="color:#55607F;font-size:12px">Director, Vignan Junior College</small></div></div></div>
+      <div class="t-card"><div><span class="t-q" aria-hidden="true">“</span><p class="t-p">"Managing 4 campuses from a single principal dashboard has transformed our operational visibility."</p></div><div class="t-foot"><span class="t-av">AS</span><div><strong style="display:block;font-size:13.5px;color:#0B1230">Ananya Sen</strong><small style="color:#55607F;font-size:12px">Registrar, Lotus Valley Group</small></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 
 <!-- 13. FREQUENTLY ASKED QUESTIONS -->
 <section class="edy-sec edy-sec-white" id="faqs">
-  <div class="edy-wrap" style="max-width:860px">
-    <span class="edy-badge">FREQUENTLY ASKED QUESTIONS</span>
-    <h2 class="edy-h2">Clear Answers Before You Begin</h2>
-    <div id="homeFaqAcc" style="margin-top:24px">
-      <div class="faq-acc-item"><button class="faq-acc-btn" aria-expanded="true">How long does data migration and onboarding take?<span>+</span></button><div class="faq-acc-panel">Typically 48 to 72 hours. Our onboarding engineers handle student records, fee balances, and staff profiles with zero downtime.</div></div>
-      <div class="faq-acc-item"><button class="faq-acc-btn" aria-expanded="false">Can EdyFi manage multiple branches or campuses?<span>+</span></button><div class="faq-acc-panel" hidden>Yes. Trustees and directors can oversee multiple schools or colleges from one unified multi-campus dashboard.</div></div>
-      <div class="faq-acc-item"><button class="faq-acc-btn" aria-expanded="false">Does it work on mobile phones for teachers and parents?<span>+</span></button><div class="faq-acc-panel" hidden>Yes. Dedicated Android and iOS apps are included for Teachers, Non-Teaching Staff, and Parents/Students.</div></div>
-      <div class="faq-acc-item"><button class="faq-acc-btn" aria-expanded="false">How is pricing structured?<span>+</span></button><div class="faq-acc-panel" hidden>Simple per-student monthly pricing with free unlimited staff accounts and a 15-day zero-risk free trial.</div></div>
+  <style>
+    #faqs .fq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+    #faqs .fq-list{border-top:1px solid #E4E8F5}
+    #faqs .fq-item{position:relative;border-bottom:1px solid #E4E8F5;overflow:hidden}
+    #faqs .fq-item::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(79,114,255,0.06),rgba(255,189,88,0.07));opacity:0;transition:opacity .3s ease;pointer-events:none}
+    #faqs .fq-item:hover::before{opacity:1}
+    #faqs .fq-btn{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:18px;padding:20px 8px;background:transparent;border:0;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:clamp(16px,1.6vw,18px);color:#0B1230;cursor:pointer;transition:color .2s}
+    #faqs .fq-num{font-size:13px;font-weight:800;color:#4F72FF;min-width:26px}
+    #faqs .fq-q{flex:1}
+    #faqs .fq-item.open .fq-q{color:#4F72FF}
+    #faqs .fq-ico{width:30px;height:30px;border-radius:50%;border:1.5px solid #E4E8F5;background:#FFFFFF;color:#0B1230;display:grid;place-items:center;font-size:17px;font-weight:600;flex-shrink:0;transition:transform .28s ease,background .25s ease,color .25s ease,border-color .25s ease}
+    #faqs .fq-item.open .fq-ico{background:#4F72FF;border-color:#4F72FF;color:#FFFFFF;transform:rotate(45deg)}
+    #faqs .fq-panel{position:relative;z-index:1;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 8px 0 52px;font-size:15px;line-height:1.65;color:#55607F}
+    #faqs .fq-item.open .fq-panel{max-height:200px;padding:0 8px 20px 52px}
+    #faqs .fq-line{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#4F72FF,#FFBD58);transition:width .4s cubic-bezier(.22,1,.36,1)}
+    #faqs .fq-item.open .fq-line{width:100%}
+    @media(max-width:640px){#faqs .fq-panel,#faqs .fq-item.open .fq-panel{padding-left:8px}}
+  </style>
+  <div class="edy-wrap" style="max-width:920px">
+    <div class="fq-head">
+      <h2 class="edy-h2" style="margin:0">Got questions? <span style="color:#4F72FF">We've got answers.</span></h2>
+      <a href="faq.html" style="font-weight:700;font-size:14.5px;color:#4F72FF;text-decoration:none">View All FAQs →</a>
+    </div>
+    <div class="fq-list" id="homeFaqAcc">
+      <div class="fq-item open"><button type="button" class="fq-btn" aria-expanded="true"><span class="fq-num">01</span><span class="fq-q">How long does data migration and onboarding take?</span><span class="fq-ico">+</span></button><div class="fq-panel">Typically 48 to 72 hours. Our onboarding engineers handle student records, fee balances, and staff profiles with zero downtime.</div><span class="fq-line" aria-hidden="true"></span></div>
+      <div class="fq-item"><button type="button" class="fq-btn" aria-expanded="false"><span class="fq-num">02</span><span class="fq-q">Can EdyFi manage multiple branches or campuses?</span><span class="fq-ico">+</span></button><div class="fq-panel">Yes. Trustees and directors can oversee multiple schools or colleges from one unified multi-campus dashboard.</div><span class="fq-line" aria-hidden="true"></span></div>
+      <div class="fq-item"><button type="button" class="fq-btn" aria-expanded="false"><span class="fq-num">03</span><span class="fq-q">Does it work on mobile phones for teachers and parents?</span><span class="fq-ico">+</span></button><div class="fq-panel">Yes. Dedicated Android and iOS apps are included for Teachers, Non-Teaching Staff, and Parents/Students.</div><span class="fq-line" aria-hidden="true"></span></div>
+      <div class="fq-item"><button type="button" class="fq-btn" aria-expanded="false"><span class="fq-num">04</span><span class="fq-q">How is pricing structured?</span><span class="fq-ico">+</span></button><div class="fq-panel">Simple per-student monthly pricing starting at ₹30/student/month (EdyFi Lite) with free unlimited staff accounts and a 15-day free trial.</div><span class="fq-line" aria-hidden="true"></span></div>
+      <div class="fq-item"><button type="button" class="fq-btn" aria-expanded="false"><span class="fq-num">05</span><span class="fq-q">How is institutional data protected?</span><span class="fq-ico">+</span></button><div class="fq-panel">Each institution operates on isolated multi-tenant database architecture hosted on AWS cloud infrastructure with role-based access control.</div><span class="fq-line" aria-hidden="true"></span></div>
     </div>
   </div>
+  <script>
+    (function(){
+      var items = document.querySelectorAll('#homeFaqAcc .fq-item');
+      items.forEach(function(item){
+        var btn = item.querySelector('.fq-btn');
+        if (!btn) return;
+        btn.onclick = function(){
+          var isOpen = item.classList.contains('open');
+          items.forEach(function(x){ x.classList.remove('open'); x.querySelector('.fq-btn').setAttribute('aria-expanded', 'false'); });
+          if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        };
+      });
+    })();
+  </script>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 
 <!-- 14. CONSULTATION & LIVE DEMO CTA BANNER -->
@@ -1249,6 +1721,17 @@
       </div>
     </div>
   </div>
+  <script>
+    (function(){
+      var sec = document.getElementById('testimonials');
+      if (!sec) return;
+      sec.addEventListener('pointermove', function(e){
+        var r = sec.getBoundingClientRect();
+        sec.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+        sec.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+      });
+    })();
+  </script>
 </section>
 
 <script>
@@ -1315,65 +1798,79 @@
 })();
 </script>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top-grid">
-        <div>
-          <h4 class="footer-brand-title">EdyFi Education Systems</h4>
-          <p style="color:#A0A0AC; font-size:0.9rem; line-height:1.6; max-width:380px;">
-            The unified smart education management system connecting Pre-Schools, K-12 Schools, Colleges, Universities,
-            and Coaching Institutes across India and globally.
-          </p>
+          <footer class="site-footer" id="edyFooter" style="background:linear-gradient(135deg,#080D1C 0%,#14234B 55%,#243C83 100%);color:#FFFFFF;position:relative;overflow:hidden;padding:52px 0 26px;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+    <style>
+      #edyFooter::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+      #edyFooter .ft-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+      #edyFooter .ft-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.12)}
+      #edyFooter .ft-brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+      #edyFooter .ft-logo{width:185px;height:auto;display:block;object-fit:contain}
+      #edyFooter .ft-div{width:1px;height:40px;background:rgba(255,255,255,0.22)}
+      #edyFooter .ft-tag{font-size:13.5px;line-height:1.55;color:#B8BDC7;max-width:420px;margin:0}
+      #edyFooter .ft-apps{display:flex;gap:10px;flex-wrap:wrap}
+      #edyFooter .ft-app-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none;font-size:12.5px;font-weight:700;transition:all .2s}
+      #edyFooter .ft-app-btn:hover{background:#4F72FF;border-color:#4F72FF;transform:translateY(-2px)}
+      #edyFooter .ft-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+      #edyFooter .ft-loc{flex:1 1 380px;display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:12.5px;line-height:1.45;color:#E2E8F0}
+      #edyFooter .ft-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:#FFFFFF;text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap;transition:all .2s}
+      #edyFooter .ft-pill:hover{border-color:#4F72FF;background:rgba(79,114,255,0.16);transform:translateY(-2px)}
+      #edyFooter .ft-loc svg,#edyFooter .ft-pill svg{color:#FFBD58;flex-shrink:0}
+      #edyFooter .ft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+      #edyFooter .ft-col h5{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:800;color:#FFBD58;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
+      #edyFooter .ft-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+      #edyFooter .ft-col a{position:relative;display:inline-block;color:#D0D6E2;text-decoration:none;font-size:13.5px;padding-bottom:2px;transition:color .2s}
+      #edyFooter .ft-col a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:#4F72FF;transition:width .25s ease}
+      #edyFooter .ft-col a:hover{color:#FFFFFF}
+      #edyFooter .ft-col a:hover::after{width:100%}
+      #edyFooter .ft-soc{display:flex;gap:10px;flex-wrap:wrap}
+      #edyFooter .ft-soc a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);display:grid;place-items:center;color:#FFFFFF;text-decoration:none;transition:all .2s}
+      #edyFooter .ft-soc a:hover{background:#4F72FF;border-color:#4F72FF;transform:translateY(-2px)}
+      #edyFooter .ft-bot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);font-size:12.5px;color:#9CA3AF}
+      #edyFooter .ft-legal{display:flex;gap:18px;flex-wrap:wrap}
+      #edyFooter .ft-legal a{color:#9CA3AF;text-decoration:none}
+      #edyFooter .ft-legal a:hover{color:#FFFFFF}
+      @media(max-width:960px){#edyFooter .ft-cols{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:560px){#edyFooter .ft-cols{grid-template-columns:1fr}#edyFooter .ft-div{display:none}}
+    </style>
+    <div class="ft-wrap">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="assets/edyfi-logo-footer.png" alt="EdyFi" class="ft-logo">
+          <span class="ft-div" aria-hidden="true"></span>
+          <p class="ft-tag">The unified smart education management system connecting Pre-Schools, K-12 Schools, Colleges, Universities, and Coaching Institutes across India and globally.</p>
         </div>
-
-        <div class="footer-col">
-          <h5>Institutions</h5>
-          <ul>
-            <li><a href="features.html#preschool">Pre & Play Schools</a></li>
-            <li><a href="features.html#school">K-12 Schools</a></li>
-            <li><a href="features.html#college">Colleges & Universities</a></li>
-            <li><a href="features.html#coaching">Coaching Centers</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>35+ Modules</h5>
-          <ul>
-            <li><a href="features.html">Student Management</a></li>
-            <li><a href="features.html">AI Timetable Generator</a></li>
-            <li><a href="features.html">Live GPS Bus Tracker</a></li>
-            <li><a href="features.html">360° NEP Holistic Reports</a></li>
-            <li><a href="features.html">View All 35 Modules →</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Connect</h5>
-          <ul>
-            <li><a href="contact.html">Contact Support</a></li>
-            <li><a href="contact.html#demo">Book a Live Demo</a></li>
-            <li><a href="#register">Register Institution</a></li>
-            <li><a href="#privacy">Privacy & Security</a></li>
-          </ul>
+        <div class="ft-apps">
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span>iOS App</span></a>
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg><span>Android App</span></a>
         </div>
       </div>
-
-        <div class="footer-direct-contact" style="max-width:1200px;margin:20px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;line-height:1.55">
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">DIRECT INSTITUTIONAL HELPLINE</div><a href="tel:+919090301055" style="color:inherit;font-weight:700;text-decoration:none">+91-9090301055</a></div>
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">EMAIL INQUIRIES</div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a></div>
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">CAMPUS HEADQUARTERS</div><div><strong>Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span><strong>Operational Office (Odisha):</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</div></div>
-  </div>
-  <div class="footer-bottom-row">
-        <div>&copy; 2026&copy; <a href="https://www.edyfi.in/" target="_blank" rel="noopener noreferrer">EdyFi</a>. All Rights Reserved <a href="https://infophy.com/" target="_blank" rel="noopener noreferrer">Infophy Technologies Private Limited</a></div>
-        <div style="display:flex; gap:1.5rem;">
-          <a href="privacy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
-          <a href="terms.html" style="color:inherit; text-decoration:none;">Terms &amp; Conditions</a>
-          <a href="#" style="color:inherit; text-decoration:none;">ISO 27001 Certified</a>
+      <div class="ft-contact">
+        <div class="ft-loc">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><strong style="color:#FFBD58">Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha – 751029. <span style="opacity:.6">•</span> <strong style="color:#FFBD58">Operational Office:</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha – 751024.</div>
         </div>
+        <a href="tel:+919090301055" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+91-9090301055</span></a>
+        <a href="mailto:care@edyfi.in" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>care@edyfi.in</span></a>
+        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp Us</span></a>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col"><h5>Institutions</h5><ul><li><a href="features.html#preschool">Pre &amp; Play Schools</a></li><li><a href="features.html#school">K-12 Schools</a></li><li><a href="features.html#college">Colleges &amp; Universities</a></li><li><a href="features.html#coaching">Coaching Centers</a></li></ul></div>
+        <div class="ft-col"><h5>35+ Modules</h5><ul><li><a href="features.html">Student Management</a></li><li><a href="#modules-overview">AI Timetable Generator</a></li><li><a href="#modules-overview">Live GPS Bus Tracker</a></li><li><a href="#modules-overview">360° NEP Holistic Reports</a></li><li><a href="#modules-overview">View All 35 Modules →</a></li></ul></div>
+        <div class="ft-col"><h5>Connect</h5><ul><li><a href="contact.html">Contact Support</a></li><li><a href="contact.html#demo">Book a Live Demo</a></li><li><a href="register.html">Register Institution</a></li><li><a href="privacy.html">Privacy &amp; Security</a></li></ul></div>
+        <div class="ft-col"><h5>Follow Us</h5><div class="ft-soc">
+          <a href="#edyFooter" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#edyFooter" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#edyFooter" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#edyFooter" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#14234B"/></svg></a>
+          <a href="#edyFooter" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div></div>
+      </div>
+      <div class="ft-bot">
+        <span>© 2026 EdyFi. All Rights Reserved. Infophy Technologies Private Limited.</span>
+        <div class="ft-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div>
       </div>
     </div>
-  
-</footer>
+  </footer>
 
   <!-- =========================================================================
        REGISTRATION FORM MODAL (Create School)
@@ -1506,17 +2003,6 @@
   <!-- Edy Hero Multi-Slide Animation Controller -->
   <script src="js/edy-hero-slider.js?v=2.0"></script>
   <!-- Floating Glass WhatsApp Connect Badge -->
-  <a href="https://wa.me/919090301055?text=Hello%20Edyfi,%20I%20would%20like%20to%20learn%20more%20about%20your%20campus%20management%20solutions" target="_blank" rel="noopener noreferrer" class="glass-floating-wa" aria-label="Chat with Edyfi Team on WhatsApp">
-    <div class="floating-wa-bubble">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.02L7.55 18.84L4.44 19.65L5.27 16.62L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.95 7.15C8.76 7.15 8.46 7.22 8.21 7.49C7.96 7.76 7.25 8.42 7.25 9.77C7.25 11.12 8.23 12.42 8.37 12.61C8.51 12.8 10.3 15.54 13.04 16.73C13.69 17.01 14.19 17.18 14.59 17.3C15.25 17.52 15.84 17.48 16.32 17.41C16.85 17.33 17.95 16.74 18.18 16.09C18.41 15.43 18.41 14.88 18.34 14.76C18.27 14.64 18.08 14.57 17.8 14.43C17.52 14.29 16.14 13.61 15.89 13.52C15.63 13.42 15.45 13.38 15.26 13.66C15.08 13.94 14.55 14.57 14.39 14.76C14.23 14.94 14.07 14.97 13.79 14.83C13.51 14.69 12.61 14.39 11.55 13.45C10.72 12.71 10.16 11.8 10.02 11.55C9.88 11.3 10.01 11.17 10.15 11.03C10.27 10.91 10.42 10.72 10.56 10.56C10.7 10.39 10.75 10.28 10.84 10.09C10.93 9.91 10.89 9.75 10.82 9.61C10.75 9.47 10.2 8.12 9.97 7.57C9.75 7.03 9.52 7.11 9.35 7.1C9.19 7.09 9.01 7.15 8.95 7.15Z"/>
-      </svg>
-    </div>
-    <div class="floating-wa-text">
-      <span class="floating-wa-label">WhatsApp Us</span>
-      <span class="floating-wa-status">Instant Help</span>
-    </div>
-  </a>
   <script src="js/album-rail.js?v=2.0"></script>
   <style>
     .edy-eye-blink{animation-duration:18s!important}
@@ -1625,7 +2111,63 @@
   ];
   var M35_FLAT = [];
   M35.forEach(function(g, ci){ g.items.forEach(function(it, ii){ M35_FLAT.push({ ci:ci, ii:ii, cat:g.cat, item:it }); }); });
-  var mTabs = document.getElementById('m35Tabs'), mList = document.getElementById('m35List'), mCur = 0, mPlaying = true, mTimer;
+  var M35_SCREENS = {
+    'Executive Dashboard': ['assets/erp-screens/b1-ss01-dashboard.png'],
+    'Student Lifecycle': ['assets/erp-screens/b1-ss02-students.png'],
+    'Academic Management': ['assets/erp-screens/b1-ss03-academic.png'],
+    'Reports & Analytics': ['assets/erp-screens/b1-ss04-reports.jpg'],
+    'Faculty & Subject Lessons': ['assets/erp-screens/b1-ss05-subjects.png'],
+    'Student Attendance': ['assets/erp-screens/b1-ss06-student-att.png'],
+    'Staff Attendance & Logs': ['assets/erp-screens/b4-staff-att.png'],
+    'Smart Substitutions': ['assets/erp-screens/b1-ss08-substitutions.jpg'],
+    'Leave Management': ['assets/erp-screens/b1-ss09-leaves.png'],
+    'Holiday & Event Calendar': ['assets/erp-screens/b1-ss10-holiday.png'],
+    'Online & Offline Exams': ['assets/erp-screens/b2-ss01-exams1.jpg', 'assets/erp-screens/b2-ss02-exams2.png'],
+    'Assignment & Evaluation': ['assets/erp-screens/b2-ss03-assignments.png'],
+    'Live Classroom & Online PTM': ['assets/erp-screens/b2-ss04-liveclass.png'],
+    'LMS Academy & Video Shelf': ['assets/erp-screens/b4-lms-portal.png', 'assets/erp-screens/b4-video-shelf.jpg'],
+    'Holistic Progress Reports': ['assets/erp-screens/b1-ss04-reports.jpg'],
+    'Fee Collection & Ledger': ['assets/erp-screens/b3-fees-log.png'],
+    'Fee & Revenue Analytics': ['assets/erp-screens/b3-fee-analytics.png'],
+    'Scholarship & Concessions': ['assets/erp-screens/b4-scholarship.png'],
+    'Refund & Expense Desk': ['assets/erp-screens/b3-expenses.png'],
+    'Automated Staff Payroll': ['assets/erp-screens/b3-payroll.png'],
+    'Transportation & Live GPS': ['assets/erp-screens/b3-transport.png'],
+    'Hostel & Dining Management': ['assets/erp-screens/b3-hostel.jpg'],
+    'Inventory & Asset Auditing': ['assets/erp-screens/b3-inventory.jpg'],
+    'E-Library & Digital eBooks': ['assets/erp-screens/b3-elibrary.png'],
+    'Certificate & Smart ID Cards': ['assets/erp-screens/b4-idcard.png', 'assets/erp-screens/b4-certificate.jpg'],
+    'OBE Radar & CO/PO Mapping': ['assets/erp-screens/b3-obe-radar.png'],
+    'Articulation Matrix & Blueprints': ['assets/erp-screens/b3-obe-matrix.png'],
+    'NBA SAR & NAAC SSR Dossiers': ['assets/erp-screens/b3-naac.png'],
+    'NEP & NAAC Guidelines': ['assets/erp-screens/b4-naac-guidelines.png'],
+    'Placement Portal & Drives': ['assets/erp-screens/b4-placement.png'],
+    'Alumni Network & Directory': ['assets/erp-screens/b3-alumni.jpg'],
+    'Campus Community & Clubs': ['assets/erp-screens/b3-clubs.png'],
+    'Counseling & Student Diary': ['assets/erp-screens/b3-counseling.jpg'],
+    'WhatsApp Connect & Inquiries': ['assets/erp-screens/b4-whatsapp.jpg']
+  };
+  Object.keys(M35_SCREENS).forEach(function(k){
+    M35_SCREENS[k].forEach(function(src){ var im = new Image(); im.src = src; });
+  });
+  var mTabs = document.getElementById('m35Tabs'), mList = document.getElementById('m35List'), mCur = 0, mPlaying = true, mTimer = null, mSubTimer = null, mResumeTimer = null, mSecVisible = false, mUseA = true;
+  var mCursorPts = [[24,32],[58,44],[42,66],[74,28]];
+  function showScreenSrc(src) {
+    var imgA = document.getElementById('m35ImgA'), imgB = document.getElementById('m35ImgB'), stage = document.getElementById('m35ScreenStage');
+    if (!imgA || !imgB) return;
+    var next = mUseA ? imgB : imgA, prev = mUseA ? imgA : imgB;
+    mUseA = !mUseA;
+    function fitStage() {
+      if (stage && next.naturalWidth && next.naturalHeight) {
+        stage.style.aspectRatio = next.naturalWidth + ' / ' + next.naturalHeight;
+      }
+    }
+    next.onload = fitStage;
+    next.src = src;
+    if (next.complete && next.naturalWidth) fitStage();
+    next.classList.add('on');
+    prev.classList.remove('on');
+  }
   function renderM35(gIdx) {
     mCur = (gIdx + M35_FLAT.length) % M35_FLAT.length;
     var cur = M35_FLAT[mCur];
@@ -1635,38 +2177,116 @@
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'm35-card' + (i === cur.ii ? ' active' : '');
       btn.innerHTML = '<div class="m35-card-top"><span class="m35-ico">'+m.ico+'</span><span class="m35-name">'+m.name+'</span></div><div class="m35-desc">'+m.desc+'</div>';
-      btn.onclick = function(){ pauseM35(); renderM35(M35_FLAT.findIndex(function(x){ return x.ci === cur.ci && x.ii === i; })); };
+      btn.onclick = function(){ pauseM35(true); renderM35(M35_FLAT.findIndex(function(x){ return x.ci === cur.ci && x.ii === i; })); };
       mList.appendChild(btn);
+      if (i === cur.ii) {
+        try { btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch(e){}
+      }
     });
+    clearInterval(mSubTimer);
+    var stage = document.getElementById('m35ScreenStage'), workGrid = document.getElementById('m35WorkGrid'), headBar = document.getElementById('m35HeadBar');
+    var imgs = M35_SCREENS[cur.item.name];
+    if (imgs && imgs.length && stage && workGrid) {
+      stage.style.display = 'block';
+      workGrid.style.display = 'none';
+      if (headBar) headBar.style.display = 'none';
+      var subIdx = 0;
+      showScreenSrc(imgs[0]);
+      if (imgs.length > 1) {
+        mSubTimer = setInterval(function(){
+          subIdx = (subIdx + 1) % imgs.length;
+          showScreenSrc(imgs[subIdx]);
+        }, 2000);
+      }
+    } else if (stage && workGrid) {
+      stage.style.display = 'none';
+      workGrid.style.display = '';
+      if (headBar) headBar.style.display = 'flex';
+    }
     var bmain = document.getElementById('m35BMain');
     if (bmain) { bmain.style.animation = 'none'; bmain.offsetHeight; bmain.style.animation = 'm35In .3s ease'; }
-    document.getElementById('m35Url').textContent = 'app.edyfi.in/' + cur.item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-    document.getElementById('m35SideActive').textContent = cur.item.name;
-    document.getElementById('m35PreviewTitle').textContent = cur.item.name;
-    document.getElementById('m35PreviewCat').textContent = cur.cat;
-    document.getElementById('m35Kpis').innerHTML = cur.item.kpis.map(function(k){ return '<div class="m35-kpi"><small>'+k[0]+'</small><strong>'+k[1]+'</strong></div>'; }).join('');
-    document.getElementById('m35Rows').innerHTML = cur.item.rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>10 Dec</td><td>Live</td><td><span class="m35-mbadge" style="background:rgba(74,108,247,0.12);color:#4A6CF7">'+r[1]+'</span></td></tr>'; }).join('');
-    document.getElementById('m35Prog').style.width = (((mCur + 1) / M35_FLAT.length) * 100) + '%';
+    var uEl = document.getElementById('m35Url'); if (uEl) uEl.textContent = 'app.edyfi.in/' + cur.item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    var sEl = document.getElementById('m35SideActive'); if (sEl) sEl.textContent = cur.item.name;
+    var tEl = document.getElementById('m35PreviewTitle'); if (tEl) tEl.textContent = cur.item.name;
+    var cEl = document.getElementById('m35PreviewCat'); if (cEl) cEl.textContent = cur.cat;
+    var kEl = document.getElementById('m35Kpis'); if (kEl) kEl.innerHTML = cur.item.kpis.map(function(k){ return '<div class="m35-kpi"><small>'+k[0]+'</small><strong>'+k[1]+'</strong></div>'; }).join('');
+    var rEl = document.getElementById('m35Rows'); if (rEl) rEl.innerHTML = cur.item.rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>10 Dec</td><td>Live</td><td><span class="m35-mbadge" style="background:rgba(74,108,247,0.12);color:#4A6CF7">'+r[1]+'</span></td></tr>'; }).join('');
+    var pEl = document.getElementById('m35Prog'); if (pEl) pEl.style.width = (((mCur + 1) / M35_FLAT.length) * 100) + '%';
     var numStr = (mCur + 1) < 10 ? '0' + (mCur + 1) : '' + (mCur + 1);
-    document.getElementById('m35Counter').textContent = 'Module ' + numStr + ' of ' + M35_FLAT.length + ' — ' + cur.item.name;
+    var cntEl = document.getElementById('m35Counter'); if (cntEl) cntEl.textContent = 'Module ' + numStr + ' of ' + M35_FLAT.length + ' — ' + cur.item.name;
   }
-  function startM35(){ clearInterval(mTimer); mPlaying = true; document.getElementById('m35Play').textContent = '❚❚'; mTimer = setInterval(function(){ renderM35(mCur + 1); }, 3500); }
-  function pauseM35(){ clearInterval(mTimer); mPlaying = false; document.getElementById('m35Play').textContent = '▶'; }
+  function startM35(){
+    clearInterval(mTimer); clearTimeout(mResumeTimer);
+    if (!mSecVisible) return;
+    mPlaying = true;
+    document.getElementById('m35Play').textContent = '❚❚';
+    mTimer = setInterval(function(){ renderM35(mCur + 1); }, 4000);
+  }
+  function pauseM35(autoResume){
+    clearInterval(mTimer); clearTimeout(mResumeTimer);
+    mPlaying = false;
+    document.getElementById('m35Play').textContent = '▶';
+    if (autoResume) {
+      mResumeTimer = setTimeout(function(){ if (mSecVisible) startM35(); }, 6000);
+    }
+  }
   mTabs.innerHTML = '';
   M35.forEach(function(g, ci){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'm35-tab' + (ci === 0 ? ' active' : ''); b.textContent = g.cat;
-    b.onclick = function(){ pauseM35(); renderM35(M35_FLAT.findIndex(function(x){ return x.ci === ci; })); };
+    b.onclick = function(){ pauseM35(true); renderM35(M35_FLAT.findIndex(function(x){ return x.ci === ci; })); };
     mTabs.appendChild(b);
   });
-        document.getElementById('m35Prev').onclick = function(e){ if(e)e.stopPropagation(); pauseM35(); renderM35(mCur - 1); };
-  document.getElementById('m35Next').onclick = function(e){ if(e)e.stopPropagation(); pauseM35(); renderM35(mCur + 1); };
-  document.getElementById('m35Play').onclick = function(e){ if(e)e.stopPropagation(); mPlaying ? pauseM35() : startM35(); };
+  document.getElementById('m35Prev').onclick = function(e){ if(e)e.stopPropagation(); pauseM35(true); renderM35(mCur - 1); };
+  document.getElementById('m35Next').onclick = function(e){ if(e)e.stopPropagation(); pauseM35(true); renderM35(mCur + 1); };
+  document.getElementById('m35Play').onclick = function(e){ if(e)e.stopPropagation(); mPlaying ? pauseM35(false) : startM35(); };
   document.querySelectorAll('#modules-overview .m35-float-badge[data-m35-jump]').forEach(function(b){
-    b.onclick = function(e){ if(e)e.stopPropagation(); pauseM35(); renderM35(parseInt(b.getAttribute('data-m35-jump'), 10)); };
+    b.onclick = function(e){ if(e)e.stopPropagation(); pauseM35(true); renderM35(parseInt(b.getAttribute('data-m35-jump'), 10)); };
   });
+  var zBtn = document.getElementById('m35ZoomBtn');
+  function closeModal() {
+    var modal = document.getElementById('m35Modal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.style.opacity = '0';
+    modal.style.visibility = 'hidden';
+    if (mSecVisible) startM35();
+  }
+  if (zBtn) {
+    zBtn.onclick = function(e){
+      if (e) e.stopPropagation();
+      var modal = document.getElementById('m35Modal'), mImg = document.getElementById('m35ModalImg');
+      var img = document.querySelector('#m35ScreenStage .m35-screen-img.on');
+      if (!img || !img.src || !modal || !mImg) return;
+      pauseM35(false);
+      mImg.src = img.src;
+      modal.classList.add('open');
+      modal.style.opacity = '1';
+      modal.style.visibility = 'visible';
+      modal.onclick = function(ev){ if (ev.target === modal) closeModal(); };
+    };
+    document.addEventListener('keydown', function(e){
+      var modal = document.getElementById('m35Modal');
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+    });
+  }
   renderM35(0);
-  startM35();
+  var mSec = document.getElementById('modules-overview');
+  if (mSec && 'IntersectionObserver' in window) {
+    var mIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          if (!mSecVisible) { mSecVisible = true; renderM35(0); startM35(); }
+        } else {
+          if (mSecVisible) { mSecVisible = false; pauseM35(false); clearInterval(mSubTimer); }
+        }
+      });
+    }, { threshold: 0.2 });
+    mIo.observe(mSec);
+  } else {
+    mSecVisible = true;
+    startM35();
+  }
   } catch (err) { console.error('M35 Error:', err); }
 })();
 </script>
@@ -1791,16 +2411,36 @@
     var layers = sec.querySelectorAll('.intro-slide-layer');
     var cards = sec.querySelectorAll('.intro-bento-card');
     var prog = document.getElementById('introProgBar');
-    var cur = 0, timer;
+    var cur = 0, rafId = null, isVisible = false, slideStart = 0, SLIDE_MS = 4000;
+    layers.forEach(function(l){ l.style.willChange = 'opacity, transform'; });
+    if (prog) prog.style.transition = 'none';
     function showIntroSlide(idx) {
       cur = idx;
+      slideStart = performance.now();
       layers.forEach(function(l){ l.classList.toggle('active', parseInt(l.getAttribute('data-s'), 10) === idx); });
       cards.forEach(function(c, i){ c.classList.toggle('is-active', (i + 1) === idx); });
-      if (prog) prog.style.width = (((idx + 1) / 7) * 100) + '%';
+    }
+    function stopIntroAuto() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+    function tickIntro(now) {
+      if (!isVisible) return;
+      var elapsed = now - slideStart;
+      if (elapsed >= SLIDE_MS) {
+        showIntroSlide((cur + 1) % 7);
+        elapsed = 0;
+      }
+      if (prog) {
+        var totalPct = ((cur + Math.min(elapsed / SLIDE_MS, 1)) / 7) * 100;
+        prog.style.width = totalPct.toFixed(2) + '%';
+      }
+      rafId = requestAnimationFrame(tickIntro);
     }
     function startIntroAuto() {
-      clearInterval(timer);
-      timer = setInterval(function(){ showIntroSlide((cur + 1) % 7); }, 4500);
+      stopIntroAuto();
+      if (!isVisible) return;
+      slideStart = performance.now();
+      rafId = requestAnimationFrame(tickIntro);
     }
     cards.forEach(function(c, i){
       c.style.cursor = 'pointer';
@@ -1808,10 +2448,64 @@
       c.addEventListener('click', function(){ showIntroSlide(i + 1); startIntroAuto(); });
     });
     showIntroSlide(0);
-    startIntroAuto();
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            if (!isVisible) {
+              isVisible = true;
+              showIntroSlide(0);
+              startIntroAuto();
+            }
+          } else {
+            if (isVisible) {
+              isVisible = false;
+              stopIntroAuto();
+              showIntroSlide(0);
+              if (prog) prog.style.width = '0%';
+            }
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(sec);
+    } else {
+      isVisible = true;
+      startIntroAuto();
+    }
   } catch (err) { console.error('IntroStory Error:', err); }
 })();
 </script>
+  <div class="m35-modal" id="m35Modal" role="dialog" aria-modal="true" aria-label="Dashboard Preview" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,10,10,0.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease">
+    <div class="m35-modal-box" id="m35ModalBox" style="position:relative;max-width:94vw;max-height:90vh;background:#FFFFFF;border-radius:16px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,0.35);overflow:auto">
+      <img id="m35ModalImg" class="m35-modal-img" alt="" style="display:block;max-width:88vw;max-height:84vh;object-fit:contain">
+    </div>
+  </div>
+  <style>
+    .edy-dock{position:fixed;right:24px;bottom:28px;z-index:9990;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px;border-radius:999px;background:rgba(255,255,255,0.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(228,232,245,0.95);box-shadow:0 14px 36px rgba(11,18,48,0.14)}
+    #edyDock a.edy-dock-item{position:relative;width:48px;height:48px;border-radius:50%;display:grid!important;place-items:center;color:#FFFFFF;text-decoration:none;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}
+    .edy-dock-item:hover{transform:scale(1.18) translateX(-3px);box-shadow:0 8px 18px rgba(11,18,48,0.2)}
+    .edy-dock-tip{position:absolute;right:60px;top:50%;transform:translateY(-50%) translateX(6px);background:#0B1230;color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+    .edy-dock-item:hover .edy-dock-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+    .edy-dock-toggle{display:none;width:46px;height:46px;border-radius:50%;border:0;background:#4F72FF;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer;place-items:center;box-shadow:0 10px 24px rgba(79,114,255,0.35)}
+    @media(max-width:640px){
+      .edy-dock{right:16px;bottom:18px;padding:6px}
+      .edy-dock:not(.open) .edy-dock-item{display:none}
+      .edy-dock-toggle{display:grid}
+    }
+  </style>
+  <div class="edy-dock" id="edyDock" aria-label="Quick contact dock">
+    <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="edy-dock-item" style="background:#25D366;display:grid!important" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.46 15.16L2 22l4.98-1.53A9.93 9.93 0 1 0 12.03 2zm5.8 14.08c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.34.08.13.08.73-.17 1.43z"/></svg><span class="edy-dock-tip">WhatsApp</span></a>
+    <a href="tel:+919090301055" class="edy-dock-item" style="background:#4F72FF" aria-label="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="edy-dock-tip">Call +91-9090301055</span></a>
+    <a href="mailto:care@edyfi.in" class="edy-dock-item" style="background:#FFBD58;color:#0B1230" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="edy-dock-tip">Email care@edyfi.in</span></a>
+    <a href="contact.html#demo" class="edy-dock-item" style="background:#0B1230" aria-label="Book a Demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="edy-dock-tip">Book a Demo</span></a>
+    <button type="button" class="edy-dock-toggle" id="edyDockToggle" aria-label="Toggle contact dock">💬</button>
+  </div>
+  <script>
+    (function(){
+      var d = document.getElementById('edyDock'), t = document.getElementById('edyDockToggle');
+      if (d && t) t.onclick = function(){ d.classList.toggle('open'); };
+    })();
+  </script>
 </body>
 
 </html>

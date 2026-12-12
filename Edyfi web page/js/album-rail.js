@@ -1,12 +1,10 @@
 /* =========================================================================
-   REACTBITS ALBUM RAIL (PRESET: RAIL) - HORIZONTAL SQUEEZED RAIL ENGINE
+   CONTINUOUS 3D COVERFLOW RAIL ENGINE (INFINITE SMOOTH LOOP)
    ========================================================================= */
 
 (function() {
   function initAlbumRail() {
     const stage = document.getElementById('albumRailStage');
-    const prevBtn = document.getElementById('albumRailPrev');
-    const nextBtn = document.getElementById('albumRailNext');
     const ruler = document.getElementById('albumRailRuler');
     const activeTitle = document.getElementById('albumRailActiveTitle');
     if (!stage) return;
@@ -14,25 +12,24 @@
     const items = Array.from(stage.querySelectorAll('.album-sleeve-item'));
     if (!items.length) return;
 
-    let currentIndex = 0;
     const total = items.length;
-    let autoPlayTimer = null;
-    let isDragging = false;
-    let startX = 0;
-    let dragDistance = 0;
+    const SPEED = 0.42; // cards per second (smooth continuous motion)
+    const FOCUS_PAUSE_MS = 2200;
 
-    // ReactBits Preset: Rail Configuration for Horizontal Card Row
-    // spread: horizontal spacing fraction
-    // fan: 0 for clean upright alignment (as shown in Screenshot 1)
-    // turn: 0 to keep face forward (or very slight 8deg)
-    // depth: Z-axis translation into screen
+    let pos = 0; // continuous floating-point index [0, total)
+    let targetPos = null; // non-null when tweening to a clicked/selected card
+    let pauseUntil = 0;
+    let lastTime = performance.now();
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartPos = 0;
+    let dragMoved = false;
+
     const config = {
-      spread: 220, // horizontal distance in px
-      fan: 0,      // keep upright
-      turn: 0,     // face straight forward
-      depth: 100,  // slight perspective depth
-      scaleStep: 0.15, // neighboring cards slightly smaller
-      dimStep: 0.2     // neighboring cards slightly dimmed
+      spread: 220,
+      depth: 100,
+      scaleStep: 0.15,
+      dimStep: 0.2
     };
 
     // Build ruler indicator dots
@@ -42,66 +39,83 @@
         const dot = document.createElement('span');
         dot.className = 'album-rail-dot' + (idx === 0 ? ' active' : '');
         dot.setAttribute('aria-label', `Slide ${idx + 1}`);
-        dot.addEventListener('click', () => {
-          goTo(idx);
-          restartAutoPlay();
-        });
+        dot.addEventListener('click', () => focusCard(idx));
         ruler.appendChild(dot);
       });
     }
 
     const dots = ruler ? Array.from(ruler.querySelectorAll('.album-rail-dot')) : [];
 
-    function updateRail(animated = true) {
+    function wrapPos(p) {
+      return ((p % total) + total) % total;
+    }
+
+    function shortestDelta(from, to) {
+      let d = wrapPos(to) - wrapPos(from);
+      if (d > total / 2) d -= total;
+      if (d < -total / 2) d += total;
+      return d;
+    }
+
+    function focusCard(idx) {
+      targetPos = idx;
+      pauseUntil = performance.now() + FOCUS_PAUSE_MS;
+    }
+
+    function getScale(absOffset) {
+      if (absOffset < 1) {
+        return 1.12 - absOffset * (1.12 - 0.86);
+      }
+      return Math.max(0.86 - 0.10 * (absOffset - 1), 0.68);
+    }
+
+    function getTx(offset, baseWidth, gap) {
+      const steps = 8;
+      const dt = offset / steps;
+      let sum = 0;
+      for (let s = 0; s < steps; s++) {
+        const mid = (s + 0.5) * dt;
+        sum += baseWidth * getScale(Math.abs(mid)) + gap;
+      }
+      return sum * dt;
+    }
+
+    function render() {
       const isMobile = window.innerWidth <= 768;
-      const spread = isMobile ? 150 : config.spread;
+      const gap = isMobile ? 16 : 22;
+      const baseWidth = items[0].offsetWidth || (isMobile ? 200 : 240);
+      const centerIdx = Math.round(wrapPos(pos)) % total;
 
       items.forEach((item, idx) => {
-        // Calculate shortest circular offset
-        let offset = idx - currentIndex;
+        let offset = idx - pos;
         if (offset > total / 2) offset -= total;
         if (offset < -total / 2) offset += total;
 
         const absOffset = Math.abs(offset);
+        item.style.transition = 'none';
 
-        if (!animated) {
-          item.style.transition = 'none';
+        if (absOffset <= 3.5) {
+          const isCenter = absOffset < 0.35;
+          item.classList.toggle('is-focused', isCenter);
+
+          const tx = getTx(offset, baseWidth, gap);
+          const centerFactor = Math.max(0, 1 - absOffset);
+          const tz = centerFactor * 60 - (1 - centerFactor) * config.depth * Math.min(absOffset, 3);
+          const scale = getScale(absOffset);
+          const opacity = absOffset <= 3
+            ? Math.max(1 - config.dimStep * absOffset, 0.3)
+            : Math.max(0, 0.3 * (1 - (absOffset - 3) * 2));
+          const blur = absOffset > 1 ? Math.min((absOffset - 1) * 1.4, 3.5) : 0;
+
+          item.style.transform = `translateX(${tx.toFixed(2)}px) translateZ(${tz.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+          item.style.opacity = opacity.toFixed(3);
+          item.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+          item.style.zIndex = Math.round(50 - absOffset * 10).toString();
+          item.style.pointerEvents = opacity > 0.08 ? 'auto' : 'none';
         } else {
-          item.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.4s ease';
-        }
-
-        if (absOffset === 0) {
-          // Focused Center Sleeve
-          item.classList.add('is-focused');
-          item.style.transform = `translateX(0px) translateZ(60px) scale(1.12)`;
-          item.style.opacity = '1';
-          item.style.filter = 'none';
-          item.style.zIndex = '50';
-          item.style.pointerEvents = 'auto';
-
-          // Update active caption title below
-          if (activeTitle) {
-            const title = item.getAttribute('data-title') || '';
-            activeTitle.textContent = title;
-          }
-        } else if (absOffset <= 3) {
-          // Visible Neighboring Cards on Horizontal Rail
           item.classList.remove('is-focused');
-          const dir = offset > 0 ? 1 : -1;
-          const tx = dir * (spread * absOffset);
-          const tz = - (config.depth * absOffset);
-          const scale = Math.max(1 - (config.scaleStep * absOffset), 0.72);
-          const opacity = Math.max(1 - (config.dimStep * absOffset), 0.35);
-
-          item.style.transform = `translateX(${tx}px) translateZ(${tz}px) scale(${scale})`;
-          item.style.opacity = opacity.toString();
-          item.style.filter = absOffset > 1 ? `blur(${absOffset - 0.5}px)` : 'none';
-          item.style.zIndex = (40 - absOffset * 10).toString();
-          item.style.pointerEvents = 'auto';
-        } else {
-          // Far Sleeves Hidden
-          item.classList.remove('is-focused');
-          item.style.transform = `translateX(${offset > 0 ? 450 : -450}px) translateZ(-300px) scale(0.6)`;
+          const farTx = getTx(offset > 0 ? 3.8 : -3.8, baseWidth, gap);
+          item.style.transform = `translateX(${farTx.toFixed(2)}px) translateZ(-300px) scale(0.6)`;
           item.style.opacity = '0';
           item.style.filter = 'blur(4px)';
           item.style.zIndex = '0';
@@ -109,148 +123,75 @@
         }
       });
 
-      // Update ruler dots
-      dots.forEach((dot, idx) => {
-        if (idx === currentIndex) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
-      });
-    }
-
-    function goTo(idx) {
-      currentIndex = (idx + total) % total;
-      updateRail(true);
-    }
-
-    function next() {
-      goTo(currentIndex + 1);
-    }
-
-    function prev() {
-      goTo(currentIndex - 1);
-    }
-
-    // Click or hover on sleeve to bring to focus
-    let hoverTimer = null;
-    items.forEach((item, idx) => {
-      item.addEventListener('click', () => {
-        if (hoverTimer) clearTimeout(hoverTimer);
-        if (Math.abs(dragDistance) > 25) return;
-        goTo(idx);
-        restartAutoPlay();
-      });
-      item.addEventListener('mouseenter', () => {
-        if (hoverTimer) clearTimeout(hoverTimer);
-        if (idx !== currentIndex) {
-          hoverTimer = setTimeout(() => {
-            goTo(idx);
-          }, 150);
-        }
-      });
-      item.addEventListener('mouseleave', () => {
-        if (hoverTimer) clearTimeout(hoverTimer);
-      });
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        prev();
-        restartAutoPlay();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        next();
-        restartAutoPlay();
-      });
-    }
-
-    // Keyboard Arrow Left & Arrow Right Navigation
-    window.addEventListener('keydown', (e) => {
-      // Check if user is typing in an input or textarea
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-      if (e.key === 'ArrowLeft') {
-        prev();
-        restartAutoPlay();
-      } else if (e.key === 'ArrowRight') {
-        next();
-        restartAutoPlay();
+      if (activeTitle) {
+        activeTitle.textContent = items[centerIdx].getAttribute('data-title') || '';
       }
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === centerIdx);
+      });
+    }
+
+    // Click-to-focus on every institutional card
+    items.forEach((item, idx) => {
+      item.style.cursor = 'pointer';
+      item.addEventListener('click', () => {
+        if (!dragMoved) focusCard(idx);
+      });
     });
 
-    // Touch & Mouse Drag / Swipe
-    stage.addEventListener('mousedown', (e) => {
+    // Touch & pointer swipe support
+    stage.addEventListener('pointerdown', (e) => {
       isDragging = true;
-      startX = e.clientX;
-      dragDistance = 0;
-      stopAutoPlay();
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartPos = pos;
+      targetPos = null;
     });
 
-    window.addEventListener('mousemove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
-      dragDistance = e.clientX - startX;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 5) dragMoved = true;
+      const spread = window.innerWidth <= 768 ? 150 : config.spread;
+      pos = wrapPos(dragStartPos - dx / spread);
+      render();
     });
 
-    window.addEventListener('mouseup', () => {
+    window.addEventListener('pointerup', () => {
       if (!isDragging) return;
       isDragging = false;
-      if (dragDistance < -40) {
-        next();
-      } else if (dragDistance > 40) {
-        prev();
+      if (dragMoved) {
+        pauseUntil = performance.now() + 900;
       }
-      restartAutoPlay();
     });
 
-    stage.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
-      dragDistance = 0;
-      stopAutoPlay();
-    }, { passive: true });
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
 
-    stage.addEventListener('touchmove', (e) => {
-      dragDistance = e.touches[0].clientX - startX;
-    }, { passive: true });
-
-    stage.addEventListener('touchend', () => {
-      if (dragDistance < -40) {
-        next();
-      } else if (dragDistance > 40) {
-        prev();
+      if (!isDragging && !document.hidden) {
+        if (targetPos !== null) {
+          const delta = shortestDelta(pos, targetPos);
+          if (Math.abs(delta) < 0.004) {
+            pos = wrapPos(targetPos);
+            targetPos = null;
+          } else {
+            pos = wrapPos(pos + delta * Math.min(1, dt * 8));
+          }
+        } else if (now >= pauseUntil) {
+          pos = wrapPos(pos + SPEED * dt);
+        }
       }
-      restartAutoPlay();
-    });
 
-    // Autosliding with exact 2-second interval (2000ms)
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(next, 2000);
+      render();
+      requestAnimationFrame(tick);
     }
 
-    function stopAutoPlay() {
-      if (autoPlayTimer) clearInterval(autoPlayTimer);
+    render();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(tick);
     }
-
-    function restartAutoPlay() {
-      stopAutoPlay();
-      startAutoPlay();
-    }
-
-    // Pause on hover
-    stage.addEventListener('mouseenter', stopAutoPlay);
-    stage.addEventListener('mouseleave', startAutoPlay);
-
-    // Window resize
-    window.addEventListener('resize', () => {
-      updateRail(false);
-    });
-
-    // Initial render
-    updateRail(false);
-    startAutoPlay();
   }
 
   if (document.readyState === 'loading') {
