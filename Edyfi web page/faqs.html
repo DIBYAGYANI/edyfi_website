@@ -47,6 +47,7 @@ h1{font-size:clamp(30px,5vw,40px);font-weight:800}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 30%,transparent 0 300px,rgba(79,110,247,.07) 301px 302px,transparent 303px 460px,rgba(79,110,247,.05) 461px 462px,transparent 463px 640px,rgba(79,110,247,.035) 641px 642px,transparent 643px),radial-gradient(ellipse at 15% 80%,rgba(255,255,255,.7),transparent 50%),radial-gradient(ellipse at 90% 8%,rgba(246,180,75,.16),transparent 45%)}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'><path d='M0 120 C240 60 480 170 720 120 C960 70 1200 170 1440 110 L1440 300 L0 300 Z' fill='rgba(255,255,255,.45)'/><path d='M0 180 C260 130 520 230 780 180 C1040 130 1260 220 1440 170 L1440 300 L0 300 Z' fill='rgba(255,255,255,.35)'/></svg>") center bottom/100% 100% no-repeat}
 </style>
+  <link rel="stylesheet" href="css/navbar.css">
 </head>
 <body>
   <header class="header-nav-wrap" id="navbarWrap">
@@ -64,7 +65,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
         <ul class="nav-menu">
           <!-- Services Dropdown with Portals Option -->
                     <li class="nav-item-dropdown">
-            <a href="services.html" class="nav-link">
+            <a href="services.html" class="nav-link active">
               Services
               <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </a>
@@ -136,7 +137,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
             </div>
           </li>
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="faqs.html" class="nav-link active">FAQs</a></li>
+          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -313,5 +314,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
 })();
 </script>
 <script src="js/main.js"></script>
+  <script src="js/navbar.js" defer></script>
 </body>
 </html>

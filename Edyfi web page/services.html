@@ -18,6 +18,14 @@
   <!-- Core Stylesheet (Theme v6.3 - Enterprise Data Security) -->
   <link rel="stylesheet" href="css/style.css?v=16.0">
   <link rel="stylesheet" href="css/glass-concept.css">
+  <style id="srvPolish">
+    section{width:100%;max-width:100%;box-sizing:border-box}
+    section>.container{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
+    .service-card,.journey-step,.security-card,.support-card{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease}
+    .service-card:hover,.journey-step:hover,.security-card:hover,.support-card:hover{transform:translateY(-4px);border-color:#4F72FF;box-shadow:0 16px 36px rgba(79,114,255,0.12)}
+    @media(max-width:768px){section>.container{padding-left:18px;padding-right:18px}}
+  </style>
+  <link rel="stylesheet" href="css/navbar.css">
 </head>
 
 <body style="background-color: var(--bg-sky-ice);">
@@ -1744,6 +1752,7 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
   }
 })();
 </script>
+  <script src="js/navbar.js" defer></script>
 </body>
 
 </html>

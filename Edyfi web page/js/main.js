@@ -1006,19 +1006,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Global Fixed WhatsApp Icon (All Pages) + Click-to-Toggle Language Dropdown
 (function () {
-  if (!document.getElementById('floatingWaBtn')) {
-    const wa = document.createElement('a');
-    wa.id = 'floatingWaBtn';
-    wa.href = 'https://wa.me/919090301055';
-    wa.target = '_blank';
-    wa.rel = 'noopener';
-    wa.setAttribute('aria-label', 'WhatsApp');
-    wa.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;width:66px;height:66px;border-radius:50%;display:block;filter:drop-shadow(0 8px 18px rgba(23,37,84,.25));transition:transform .2s ease';
-    wa.innerHTML = '<img src="assets/whatsapp-icon.png" alt="WhatsApp" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
-    wa.addEventListener('mouseenter', () => { wa.style.transform = 'scale(1.08) translateY(-2px)'; });
-    wa.addEventListener('mouseleave', () => { wa.style.transform = ''; });
-    document.body.appendChild(wa);
-  }
   const langBtn = document.querySelector('.lang-selector-btn, .language-selector > button, .language-btn');
   const langWrap = langBtn && langBtn.closest('.lang-selector-wrap, .language-selector');
   if (langWrap) {

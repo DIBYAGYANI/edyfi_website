@@ -20,28 +20,22 @@
   <!-- Edy Hero Multi-Slide Animation Stylesheet -->
   <link rel="stylesheet" href="css/edy-hero-slider.css?v=18.0">
   <style id="edyCohesiveLayout">
+    html, body { overflow-x: clip; scroll-behavior: smooth; }
     .edy-sec, #what-is-edyfi, #education-stages, #modules-overview, #onboarded-institutes {
-      padding-top: 72px !important;
-      padding-bottom: 72px !important;
+      padding-top: clamp(42px, 5.5dvh, 68px) !important;
+      padding-bottom: clamp(42px, 5.5dvh, 68px) !important;
     }
+    .edy-h2 { font-size: clamp(26px, 3.2vw, 40px) !important; }
     .edy-wrap, #modules-overview .m35-wrap, #what-is-edyfi .intro-grid, #onboarded-institutes .container {
       max-width: 1200px !important;
       margin-left: auto !important;
       margin-right: auto !important;
-      padding-left: 24px !important;
-      padding-right: 24px !important;
-    }
-    @media (max-width: 768px) {
-      .edy-sec, #what-is-edyfi, #education-stages, #modules-overview, #onboarded-institutes {
-        padding-top: 52px !important;
-        padding-bottom: 52px !important;
-      }
-      .edy-wrap, #modules-overview .m35-wrap, #what-is-edyfi .intro-grid, #onboarded-institutes .container {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-      }
+      padding-left: clamp(16px, 2.5vw, 24px) !important;
+      padding-right: clamp(16px, 2.5vw, 24px) !important;
+      box-sizing: border-box !important;
     }
   </style>
+  <link rel="stylesheet" href="css/navbar.css">
 </head>
 
 <body>
@@ -197,7 +191,7 @@
       #hero .hx-sky{position:absolute;inset:-4%;background:radial-gradient(60% 50% at 12% 18%,rgba(79,114,255,.34),transparent 62%),radial-gradient(50% 45% at 88% 12%,rgba(255,189,88,.42),transparent 62%),radial-gradient(55% 50% at 78% 88%,rgba(124,151,255,.32),transparent 62%),radial-gradient(45% 40% at 8% 92%,rgba(255,189,88,.28),transparent 62%),linear-gradient(180deg,#F5F8FF,#fff 55%,#FFF7EA);transform:translate3d(calc(var(--mx,0)*10px),calc(var(--p,0)*40px),0);will-change:transform}
       #hero .hx-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.3) 40%,rgba(255,255,255,.08) 72%,rgba(255,255,255,0) 100%)}
       #hero .hx-fade{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(251,250,247,0),#FBFAF7)}
-      #hero .hv{position:relative;z-index:2;flex:1;width:100%;display:grid;grid-template-columns:.85fr 1.25fr;align-items:center;gap:16px;padding-top:clamp(78px,10dvh,104px);padding-bottom:clamp(24px,4dvh,48px)}
+      #hero .hv{position:relative;z-index:2;flex:1;width:100%;display:grid;grid-template-columns:.85fr 1.25fr;align-items:center;gap:16px;padding-top:112px;padding-bottom:clamp(24px,4dvh,48px)}
       #hero .hv-copy{max-width:560px}
       #hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.8);color:#3555E0;border:1px solid rgba(79,114,255,.25)}
       #hero .hv-tx{display:grid;margin:16px 0 24px}
@@ -207,18 +201,22 @@
       #hero .hv-g{color:var(--blue)}
       #hero .hv-s p{color:var(--blue);font-weight:600;font-size:clamp(16px,1.5vw,19px);max-width:480px;margin:0}
       #hero .hx-btns{display:flex;flex-wrap:wrap;gap:12px}
-      #hero .hx-btns a{cursor:pointer;border:0;border-radius:14px;padding:13px 22px;background:var(--blue);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 10px 26px rgba(79,114,255,.28)}
+      #hero .hx-btns a{position:relative;overflow:hidden;cursor:pointer;border:0;border-radius:14px;padding:13px 22px;background:var(--blue);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-shadow:0 10px 26px rgba(79,114,255,.28);transition:transform .25s ease,box-shadow .25s ease}
+      #hero .hx-btns a::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.42) 50%,transparent 80%);transform:skewX(-18deg);animation:hxShine 3.4s ease-in-out infinite;pointer-events:none}
+      #hero .hx-btns a:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(79,114,255,.38)}
+      @keyframes hxShine{0%{left:-120%}55%,100%{left:140%}}
       #hero .hx-btns a.outline{background:rgba(255,255,255,.88);color:var(--ink);border:1px solid rgba(79,114,255,.3);box-shadow:none}
-      #hero .hv-stage{container-type:inline-size;position:relative;width:min(100%,660px,calc((100dvh - 150px) * 620 / 520));aspect-ratio:620/520;justify-self:end}
+      #hero .hx-btns a.outline:hover{box-shadow:0 10px 24px rgba(79,114,255,.16)}
+      #hero .hv-stage{container-type:inline-size;position:relative;width:min(100%,640px,calc((100dvh - 185px) * 620 / 520));aspect-ratio:620/520;justify-self:end}
       #hero .hv-stage::before{content:"";position:absolute;inset:6% 4%;border-radius:8cqw;background:linear-gradient(135deg,rgba(79,114,255,.22),rgba(255,189,88,.3))}
       #hero .sc2{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(5cqw) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),visibility .7s}
       #hero .sc2.on{opacity:1;visibility:visible;transform:none}
       #hero .sc2:first-child{transform-origin:center center}
-      #hero .sc2:first-child.on{transform:scale(.9)}
+      #hero .sc2:first-child.on{transform:scale(.86)}
       #hero .pf{position:absolute;z-index:3;opacity:0;transform:scale(.6) translateY(3cqw);transition:opacity .5s,transform .6s;animation:hvb 5s ease-in-out infinite alternate}
       #hero .sc2.on .pf{opacity:1;transform:none}
       @keyframes hvb{to{translate:0 -1.6cqw}}
-      #hero .fc{display:flex;align-items:center;gap:1.4cqw;padding:1.5cqw 2cqw;border-radius:2.2cqw;background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 2cqw 5cqw rgba(79,114,255,.25);white-space:nowrap;color:var(--ink)}
+      #hero .fc{display:flex;align-items:center;gap:1.4cqw;padding:1.5cqw 2cqw;border-radius:2.2cqw;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.92);box-shadow:0 2cqw 5cqw rgba(79,114,255,.22);white-space:nowrap;color:var(--ink)}
       #hero .fc i{font-style:normal;width:5.4cqw;height:5.4cqw;border-radius:1.6cqw;display:grid;place-items:center;font-size:2.8cqw;background:linear-gradient(135deg,#E8EEFF,#FFF0D2)}
       #hero .fc b{display:block;font-size:2.1cqw;line-height:1.25}#hero .fc small{font-size:1.7cqw;color:var(--muted)}
       #hero .fc.v{flex-direction:column;gap:.8cqw;padding:1.8cqw 2.2cqw;text-align:center}
@@ -262,6 +260,8 @@
       #hero .hx-ring .prg{fill:none;stroke:#4F72FF;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:106.814;stroke-dashoffset:106.814}
       #hero .hx-ring span{position:relative;z-index:1;font-size:13px;font-weight:800;letter-spacing:.02em;color:rgba(10,10,10,.55);transition:color .2s ease}
       #hero .hx-ring.done span,#hero .hx-ring.on span{color:#4F72FF}
+      #hero .hx-ring:nth-child(3) .prg,#hero .hx-ring:nth-child(5) .prg{stroke:#FFC262}
+      #hero .hx-ring:nth-child(3).done span,#hero .hx-ring:nth-child(3).on span,#hero .hx-ring:nth-child(5).done span,#hero .hx-ring:nth-child(5).on span{color:#FFC262}
       @media (max-width:900px){#hero .hx-edyfi{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:10px}}
       #hero .hx-marq{position:relative;z-index:2;width:100%;overflow:hidden;padding:6px 0 12px;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
       #hero .hx-marq-t{display:flex;width:max-content;animation:hxMarq 28s linear infinite}
@@ -318,7 +318,7 @@
           `<div class="bw"><div class="bar"><u></u><u></u><u></u><span class="url">🔒 admissions.yourschool.edu</span></div><div class="bn"><div class="bt1"><b>Admissions Open</b><small>Academic year 2027–28</small><span>Apply now →</span></div></div><div class="bt">${[['📩','342','Enquiries'],['📄','218','Applications'],['🗓️','64','Interviews'],['🎓','129','Enrolled']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div><div class="act2">${rw('Aarav Sharma','Class 5 · enquiry received','New',0)}${rw('Diya Patel','Class 2 · form submitted','Review',1)}${rw('Kabir Singh','Class 8 · interview booked','10:30 AM',2)}</div></div>`+pf(-2,3,bd(gB,'🧑‍🎓'),0)+pf(-1,40,bd(gG,'📊'),.3)+pf(87,4,bd(gG,'％'),.6)+pf(90,38,bd(gB,'⬆'),.9)+pf(2,72,fc('✅','Admission confirmed','Meera N. · Class 3'),.4)+pf(54,74,fc('📩','New enquiry','Rohan D. · Class 6'),.8),
           `<div class="tab"><div class="sr"><div class="th"><h4>Class 7B · Attendance</h4><span class="chip">42 / 44 present</span></div><div class="tg"><div>${[['Aarav Sharma',1],['Diya Patel',1],['Kabir Singh',0],['Meera Nair',1],['Rohan Das',1]].map((r,k)=>`<div class="ar" style="--k:${k}">${ai(r[0],k)}<b>${r[0]}</b><span class="ck${r[1]?'':' ab'}">${r[1]?'✓':'✕'}</span></div>`).join('')}</div><div class="qa"><h5>Quick actions</h5>${[['📝','Homework'],['📊','Enter marks'],['📣','Send notice']].map(x=>`<div><i>${x[0]}</i>${x[1]}</div>`).join('')}</div></div></div></div>`+pf(58,0,fc('✓','Attendance marked','42 of 44 present'),0)+pf(-3,60,fc('📝','Homework published','Class 9B'),.4)+pf(60,74,fc('📊','Rubric ready','NEP aligned'),.8)+pf(-2,6,fc('🔔','Parents notified','1 absence alert'),1.1),
           `<div class="sd" style="left:0;top:14cqw;width:30cqw"><h5>Today’s timetable</h5>${[['8:00','English'],['8:45','Maths'],['9:30','Physics'],['10:15','Break']].map(x=>`<div class="pr"><span>${x[1]}</span><b>${x[0]}</b></div>`).join('')}</div><div class="phn"><div class="sr"><h4>E-Learning</h4><div class="tl">${[['⚛️','Physics',72],['➗','Maths',58],['🧪','Chemistry',40],['📖','English',85],['🌍','Geography',66],['🎨','Art',92]].map(x=>`<div><span>${x[0]}</span>${x[1]}<em style="--w:${x[2]}%"></em></div>`).join('')}</div></div></div><div class="sd" style="left:71cqw;top:22cqw;width:29cqw"><h5>Course progress</h5>${[['Physics',72],['Maths',58],['English',85]].map(x=>`<small>${x[0]} · ${x[1]}%</small><div class="pg"><i style="--w:${x[1]}%"></i></div>`).join('')}</div>`+pf(64,3,fc('🏆','Quiz score','18 / 20'),0)+pf(66,66,fc('✅','Assignment due','Tomorrow'),.4)+pf(-2,68,fc('⏰','Period 1 · English','8:00 AM'),.8)+pf(2,3,fc('📚','New lesson','Physics · Ch. 4'),1.1),
-          `<div class="phn" style="left:6cqw"><div class="sr"><h4>Today</h4>${[['✓','Present today','Class 6A · 8:05 AM'],['₹','Fee receipt sent','₹12,500 · 9:10 AM'],['★','Report card ready','Term 2 · 10:30 AM'],['🚌','Bus arriving','Route #04 · 3:40 PM']].map(x=>`<div class="nf"><i>${x[0]}</i><div>${x[1]}<small>${x[2]}</small></div></div>`).join('')}</div></div><div class="qrc" style="left:60cqw;top:12cqw;width:34cqw">Visitor pass<small>Mr. R. Verma · Today 10:30<br>Valid till 12:00 PM</small></div><div class="sd" style="left:60cqw;top:56cqw;width:34cqw"><h5>Fee receipt</h5><div class="pr"><span>Term 2 fees</span><b>₹12,500</b></div><div class="pr"><span>Status</span><b>Paid ✓</b></div></div>`+pf(36,0,fc('✅','Visitor Registered','Gate &amp; Bus App'),0)+pf(-2,72,fc('📄','Report card ready','Term 2'),.5)+pf(62,-3,bd(gB,'🔔'),.9)
+          `<div class="phn" style="left:6cqw"><div class="sr"><h4>Today</h4>${[['✓','Present today','Class 6A · 8:05 AM'],['₹','Fee receipt sent','₹12,500 · 9:10 AM'],['★','Report card ready','Term 2 · 10:30 AM'],['🚌','Bus arriving','Route #04 · 3:40 PM']].map(x=>`<div class="nf"><i>${x[0]}</i><div>${x[1]}<small>${x[2]}</small></div></div>`).join('')}</div></div><div class="qrc" style="left:60cqw;top:12cqw;width:34cqw">Visitor pass<small>Mr. R. Verma · Today 10:30<br>Valid till 12:00 PM</small></div><div class="sd" style="left:60cqw;top:56cqw;width:34cqw"><h5>Fee receipt</h5><div class="pr"><span>Term 2 fees</span><b>₹12,500</b></div><div class="pr"><span>Status</span><b>Paid ✓</b></div></div>`+pf(28,2,fc('✅','Visitor Registered','Gate &amp; Bus App'),0)+pf(-2,72,fc('📄','Report card ready','Term 2'),.5)+pf(88,2,bd(gB,'🔔'),.9)
         ];
         st.innerHTML=sc.map((h,i)=>`<div class="sc2${i?'':' on'}">${h}</div>`).join('');
         const ss=[...hv.querySelectorAll('.hv-s')],ps=[...st.children],rings=ed?[...ed.querySelectorAll('.hx-ring')]:[];
@@ -1397,7 +1397,7 @@
   <style>
     #roi-calculator .est-wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:28px;align-items:stretch;margin-top:24px;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
     #roi-calculator.roi-in .est-wrap{opacity:1;transform:none}
-    #roi-calculator .est-left{background:#FFFFFF;border:1px solid #E4E8F5;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 12px 32px rgba(11,18,48,0.05)}
+    #roi-calculator .est-left{background:rgba(255,255,255,0.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(228,232,245,0.95);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 14px 36px rgba(11,18,48,0.06)}
     #roi-calculator .est-right{background:linear-gradient(135deg,#080D1C 0%,#14234B 55%,#243C83 100%);border:1px solid rgba(79,114,255,0.35);border-radius:24px;padding:28px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 48px rgba(8,13,28,0.28)}
     #roi-calculator .est-seg{display:grid;grid-template-columns:repeat(3,1fr);background:#F3F5FC;border-radius:14px;padding:4px;gap:4px}
     #roi-calculator .est-seg-btn{border:0;background:transparent;padding:10px 8px;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px;color:#55607F;cursor:pointer;transition:all .25s ease}
@@ -1407,7 +1407,7 @@
     #roi-calculator .est-num-box input{width:76px;border:0;background:transparent;font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:#0B1230;outline:none;text-align:right}
     #roi-calculator .est-slider-wrap{position:relative;padding:26px 0 8px}
     #roi-calculator .est-track{position:relative;height:8px;border-radius:999px;background:#E4E8F5;cursor:pointer}
-    #roi-calculator .est-fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#4F72FF,#7C97FF);pointer-events:none}
+    #roi-calculator .est-fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#4F72FF,#7C97FF);box-shadow:0 0 12px rgba(79,114,255,0.45);pointer-events:none}
     #roi-calculator .est-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#FFFFFF;border:2px solid #4F72FF;color:#4F72FF;display:grid;place-items:center;box-shadow:0 4px 12px rgba(79,114,255,0.28);cursor:grab;transition:box-shadow .2s,transform .15s;touch-action:none}
     #roi-calculator .est-thumb.dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 20px rgba(79,114,255,0.65)}
     #roi-calculator .est-bubble{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);background:#0B1230;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
@@ -1428,9 +1428,9 @@
         <div>
           <label style="font-weight:700;font-size:13.5px;color:#0B1230;display:block;margin-bottom:10px">Subscription Plan</label>
           <div class="est-seg" id="estPlanSeg" role="tablist">
-            <button type="button" class="est-seg-btn active" data-plan="lite">EdyFi Lite</button>
-            <button type="button" class="est-seg-btn" data-plan="elite">EdyFi Elite</button>
-            <button type="button" class="est-seg-btn" data-plan="trial">15-Day Trial</button>
+            <button type="button" class="est-seg-btn active" data-plan="lite" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"/><path d="M18 10h4v12H2V10h4"/><path d="M18 5v17"/><path d="M6 5v17"/><path d="M12 2v4"/><path d="M2 10l10-5 10 5"/></svg><span>EdyFi Lite</span></button>
+            <button type="button" class="est-seg-btn" data-plan="elite" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>EdyFi Elite</span></button>
+            <button type="button" class="est-seg-btn" data-plan="trial" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>15-Day Trial</span></button>
           </div>
         </div>
         <div>
@@ -1811,7 +1811,11 @@
       #edyFooter .ft-app-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#FFFFFF;text-decoration:none;font-size:12.5px;font-weight:700;transition:all .2s}
       #edyFooter .ft-app-btn:hover{background:#4F72FF;border-color:#4F72FF;transform:translateY(-2px)}
       #edyFooter .ft-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
-      #edyFooter .ft-loc{flex:1 1 380px;display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:12.5px;line-height:1.45;color:#E2E8F0}
+      #edyFooter .ft-loc{flex:1 1 460px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:12.5px;line-height:1.45;color:#E2E8F0}
+      #edyFooter .ft-loc-col{display:flex;align-items:flex-start;gap:10px}
+      #edyFooter .ft-loc-col:first-child{border-right:1px solid rgba(255,255,255,0.14);padding-right:16px}
+      #edyFooter .ft-loc-col svg{color:#FFC262;flex-shrink:0;margin-top:2px}
+      @media(max-width:640px){#edyFooter .ft-loc{grid-template-columns:1fr;gap:12px}#edyFooter .ft-loc-col:first-child{border-right:0;border-bottom:1px solid rgba(255,255,255,0.14);padding-right:0;padding-bottom:12px}}
       #edyFooter .ft-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:#FFFFFF;text-decoration:none;font-size:13.5px;font-weight:700;white-space:nowrap;transition:all .2s}
       #edyFooter .ft-pill:hover{border-color:#4F72FF;background:rgba(79,114,255,0.16);transform:translateY(-2px)}
       #edyFooter .ft-loc svg,#edyFooter .ft-pill svg{color:#FFBD58;flex-shrink:0}
@@ -1846,8 +1850,14 @@
       </div>
       <div class="ft-contact">
         <div class="ft-loc">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div><strong style="color:#FFBD58">Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha – 751029. <span style="opacity:.6">•</span> <strong style="color:#FFBD58">Operational Office:</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha – 751024.</div>
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Head Office</strong>Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha – 751029.</div>
+          </div>
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Operational Office</strong>O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha – 751024.</div>
+          </div>
         </div>
         <a href="tel:+919090301055" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+91-9090301055</span></a>
         <a href="mailto:care@edyfi.in" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>care@edyfi.in</span></a>
@@ -2481,31 +2491,42 @@
     </div>
   </div>
   <style>
-    .edy-dock{position:fixed;right:24px;bottom:28px;z-index:9990;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px;border-radius:999px;background:rgba(255,255,255,0.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(228,232,245,0.95);box-shadow:0 14px 36px rgba(11,18,48,0.14)}
-    #edyDock a.edy-dock-item{position:relative;width:48px;height:48px;border-radius:50%;display:grid!important;place-items:center;color:#FFFFFF;text-decoration:none;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease}
-    .edy-dock-item:hover{transform:scale(1.18) translateX(-3px);box-shadow:0 8px 18px rgba(11,18,48,0.2)}
-    .edy-dock-tip{position:absolute;right:60px;top:50%;transform:translateY(-50%) translateX(6px);background:#0B1230;color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-    .edy-dock-item:hover .edy-dock-tip{opacity:1;transform:translateY(-50%) translateX(0)}
-    .edy-dock-toggle{display:none;width:46px;height:46px;border-radius:50%;border:0;background:#4F72FF;color:#FFFFFF;font-size:20px;font-weight:700;cursor:pointer;place-items:center;box-shadow:0 10px 24px rgba(79,114,255,0.35)}
-    @media(max-width:640px){
-      .edy-dock{right:16px;bottom:18px;padding:6px}
-      .edy-dock:not(.open) .edy-dock-item{display:none}
-      .edy-dock-toggle{display:grid}
-    }
+    #edyFab{position:fixed;right:24px;bottom:24px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+    #edyFab .fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+    #edyFab.open .fab-menu{pointer-events:auto}
+    #edyFab .fab-item{display:inline-flex;align-items:center;gap:10px;text-decoration:none;opacity:0;transform:translateY(12px) scale(.85);transition:opacity .24s ease,transform .24s cubic-bezier(.22,1,.36,1)}
+    #edyFab.open .fab-item{opacity:1;transform:none}
+    #edyFab.open .fab-item:nth-child(4){transition-delay:0ms}
+    #edyFab.open .fab-item:nth-child(3){transition-delay:45ms}
+    #edyFab.open .fab-item:nth-child(2){transition-delay:90ms}
+    #edyFab.open .fab-item:nth-child(1){transition-delay:135ms}
+    #edyFab .fab-lbl{background:rgba(11,18,48,0.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 16px rgba(11,18,48,0.18)}
+    #edyFab .fab-ico{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;color:#FFFFFF;box-shadow:0 8px 20px rgba(11,18,48,0.2);transition:transform .2s ease}
+    #edyFab .fab-item:hover .fab-ico{transform:scale(1.1)}
+    #edyFab .fab-main{width:52px;height:52px;border-radius:50%;border:0;background:#4F72FF;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(79,114,255,0.42);transition:transform .25s ease,background .2s ease}
+    #edyFab.open .fab-main{transform:rotate(45deg);background:#0B1230}
   </style>
-  <div class="edy-dock" id="edyDock" aria-label="Quick contact dock">
-    <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="edy-dock-item" style="background:#25D366;display:grid!important" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.46 15.16L2 22l4.98-1.53A9.93 9.93 0 1 0 12.03 2zm5.8 14.08c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.34.08.13.08.73-.17 1.43z"/></svg><span class="edy-dock-tip">WhatsApp</span></a>
-    <a href="tel:+919090301055" class="edy-dock-item" style="background:#4F72FF" aria-label="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="edy-dock-tip">Call +91-9090301055</span></a>
-    <a href="mailto:care@edyfi.in" class="edy-dock-item" style="background:#FFBD58;color:#0B1230" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="edy-dock-tip">Email care@edyfi.in</span></a>
-    <a href="contact.html#demo" class="edy-dock-item" style="background:#0B1230" aria-label="Book a Demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="edy-dock-tip">Book a Demo</span></a>
-    <button type="button" class="edy-dock-toggle" id="edyDockToggle" aria-label="Toggle contact dock">💬</button>
+  <div id="edyFab" aria-label="Quick contact">
+    <div class="fab-menu">
+      <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="fab-item" style="display:inline-flex!important" aria-label="WhatsApp"><span class="fab-lbl">WhatsApp</span><span class="fab-ico" style="background:#25D366"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.46 15.16L2 22l4.98-1.53A9.93 9.93 0 1 0 12.03 2zm5.8 14.08c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.34.08.13.08.73-.17 1.43z"/></svg></span></a>
+      <a href="tel:+919090301055" class="fab-item" aria-label="Call"><span class="fab-lbl">Call</span><span class="fab-ico" style="background:#4F72FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
+      <a href="mailto:care@edyfi.in" class="fab-item" aria-label="Email"><span class="fab-lbl">Email</span><span class="fab-ico" style="background:#FFBD58;color:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></a>
+      <a href="contact.html#demo" class="fab-item" aria-label="Book a Demo"><span class="fab-lbl">Book a Demo</span><span class="fab-ico" style="background:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></a>
+    </div>
+    <button type="button" class="fab-main" id="edyFabBtn" aria-label="Open contact options" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
   </div>
   <script>
     (function(){
-      var d = document.getElementById('edyDock'), t = document.getElementById('edyDockToggle');
-      if (d && t) t.onclick = function(){ d.classList.toggle('open'); };
+      var f = document.getElementById('edyFab'), b = document.getElementById('edyFabBtn');
+      if (!f || !b) return;
+      function setOpen(v){ f.classList.toggle('open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+      b.onclick = function(e){ e.stopPropagation(); setOpen(!f.classList.contains('open')); };
+      f.addEventListener('mouseenter', function(){ if (window.innerWidth > 640) setOpen(true); });
+      f.addEventListener('mouseleave', function(){ if (window.innerWidth > 640) setOpen(false); });
+      document.addEventListener('click', function(e){ if (!f.contains(e.target)) setOpen(false); });
     })();
   </script>
+  <script src="js/navbar.js" defer></script>
 </body>
 
 </html>
