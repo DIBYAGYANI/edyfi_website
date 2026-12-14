@@ -26,6 +26,7 @@
     @media(max-width:768px){section>.container{padding-left:18px;padding-right:18px}}
   </style>
   <link rel="stylesheet" href="css/navbar.css">
+  <script>if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);</script>
 </head>
 
 <body style="background-color: var(--bg-sky-ice);">
@@ -694,6 +695,13 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
        5. CUSTOMIZATION & INSTITUTION REQUIREMENTS
        ========================================================================= -->
   <section class="customization-section" id="customization">
+    <style>
+      #customization .custom-feature-item{cursor:pointer;border:1.5px solid transparent;border-radius:12px;transition:all .22s ease}
+      #customization .custom-feature-item:hover,#customization .custom-feature-item.is-active{border-color:#4F72FF;background:rgba(79,114,255,0.08);transform:translateX(4px);color:#0B1230}
+      #customization .custom-feature-item.is-active svg{color:#4F72FF}
+      #customization .mockup-item-row{transition:all .25s ease;border:1.5px solid transparent;border-radius:12px}
+      #customization .mockup-item-row.is-active{border-color:#4F72FF;background:rgba(79,114,255,0.06);box-shadow:0 8px 20px rgba(79,114,255,0.1)}
+    </style>
     <div class="container">
 
       <div class="section-head-center">
@@ -804,136 +812,485 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
   <!-- =========================================================================
        6. DEDICATED TRAINING & EMPOWERMENT SECTION
        ========================================================================= -->
-  <section class="training-section" id="training">
+  <section class="training-section" id="training" style="background:#FBF7EF;padding:64px 0">
+    <style>
+      #training .tr-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px auto 22px;padding:6px;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);border:1px solid #E4E8F5;border-radius:999px;width:fit-content}
+      #training .tr-tab{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-family:'Outfit',sans-serif;font-weight:700;font-size:13.5px;color:#55607F;cursor:pointer;transition:all .2s ease}
+      #training .tr-tab.on{background:#4F72FF;color:#FFFFFF;box-shadow:0 6px 16px rgba(79,114,255,0.28)}
+      #training .tr-stage{display:grid;grid-template-columns:0.9fr 1.1fr;gap:28px;align-items:center;background:#FFFFFF;border:1px solid #E4E8F5;border-radius:24px;padding:24px;box-shadow:0 14px 36px rgba(11,18,48,0.06);position:relative;overflow:hidden}
+      #training .tr-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#E4E8F5}
+      #training .tr-prog i{display:block;height:100%;background:#4F72FF;width:0%}
+      #training .tr-screen{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid #E4E8F5;background:#F8FAFC}
+      #training .tr-screen img{width:100%;height:100%;object-fit:contain;background:#FFFFFF;transition:opacity .3s ease}
+      #training .tr-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+      #training .tr-pill{background:rgba(255,255,255,0.8);border:1px solid #E4E8F5;border-radius:14px;padding:12px 14px;font-size:12.5px}
+      #training .tr-pill strong{display:block;color:#0B1230;font-size:13.5px;margin-bottom:2px}
+      @media(max-width:860px){#training .tr-stage,#training .tr-meta{grid-template-columns:1fr}}
+    </style>
     <div class="container">
-
       <div class="section-head-center">
         <h2 class="section-main-heading">We Don't Just Install. We Empower Your Team.</h2>
-        <p class="section-sub-desc">
-          Technology works best when your team knows how to use it. Our guided training sessions help your administrators, teachers, accountants, and staff understand the tools they need in their daily work.
-        </p>
+        <p class="section-sub-desc">Technology works best when your team knows how to use it. Our guided training sessions help your administrators, teachers, accountants, and staff understand the tools they need in their daily work.</p>
       </div>
-
-      <div class="training-split-grid">
-
-        <!-- Left Column: 6 Guided Training Pillar Cards -->
-        <div class="training-pillars-col">
-          <div class="training-pillars-grid">
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              </div>
-              <h5 class="pillar-title">3–5 Guided Training Sessions</h5>
-              <p class="pillar-desc">Comprehensive structured modules tailored to your staff's schedule.</p>
-            </div>
-
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-              </div>
-              <h5 class="pillar-title">Role-Based Training</h5>
-              <p class="pillar-desc">Distinct curriculums for Principals, Educators, Accountants, and Transport Heads.</p>
-            </div>
-
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-              </div>
-              <h5 class="pillar-title">Live Demonstrations</h5>
-              <p class="pillar-desc">Real-world scenario simulations using your institution's configured data.</p>
-            </div>
-
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </div>
-              <h5 class="pillar-title">Practical Walkthroughs</h5>
-              <p class="pillar-desc">Step-by-step hands-on execution of daily tasks, grade inputs, and receipts.</p>
-            </div>
-
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              </div>
-              <h5 class="pillar-title">Guided Q&amp;A Sessions</h5>
-              <p class="pillar-desc">Open resolution rounds answering specific operational queries with clarity.</p>
-            </div>
-
-            <div class="training-pillar-card">
-              <div class="pillar-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </div>
-              <h5 class="pillar-title">Relevant Module Training</h5>
-              <p class="pillar-desc">Focused specifically on the exact ERP modules your campus utilizes.</p>
-            </div>
-          </div>
+      <div class="tr-tabs" id="trTabs" role="tablist">
+        <button type="button" class="tr-tab on" data-i="0">Administrators</button>
+        <button type="button" class="tr-tab" data-i="1">Teachers</button>
+        <button type="button" class="tr-tab" data-i="2">Accountants</button>
+        <button type="button" class="tr-tab" data-i="3">Operations</button>
+      </div>
+      <div class="tr-stage">
+        <div>
+          <span id="trBadge" style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,189,88,0.22);color:#0B1230;font-size:11.5px;font-weight:800;margin-bottom:10px">ROLE-BASED CURRICULUM</span>
+          <h3 id="trTitle" style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#0B1230;margin:0 0 10px">Administrators &amp; Principals</h3>
+          <p id="trDesc" style="font-size:14.5px;line-height:1.6;color:#55607F;margin:0 0 16px">Master multi-campus oversight, role permissions, academic setup, and live institutional analytics through 3–5 guided sessions using your own configured data.</p>
+          <div style="font-size:13px;font-weight:700;color:#4F72FF" id="trSess">Session 1–2: System Setup, Role Matrix &amp; Executive Dashboard</div>
         </div>
-
-        <!-- Training Visual Stage Card -->
-        <div class="training-visual-col">
-          <div class="training-stage-card">
-            <div class="training-stage-header">
-              <div class="stage-header-title" style="color:#fff!important">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span style="color:#fff!important">Live Interactive Training Session</span>
-              </div>
-              <span class="stage-live-badge" style="color:#fff!important">INTERACTIVE</span>
-            </div>
-
-            <div class="training-stage-body">
-              <div class="training-step-bar active">
-                <div class="step-bar-icon">01</div>
-                <div class="step-bar-text">
-                  <h6>Leadership &amp; Administrator Orientation</h6>
-                  <p>Command center dashboard, role permissions &amp; compliance reports</p>
-                </div>
-              </div>
-
-              <div class="training-step-bar active">
-                <div class="step-bar-icon">02</div>
-                <div class="step-bar-text">
-                  <h6>Teacher Portal &amp; Gradebook Mastery</h6>
-                  <p>Daily attendance, lesson planner &amp; NEP 2020 report card generator</p>
-                </div>
-              </div>
-
-              <div class="training-step-bar active">
-                <div class="step-bar-icon">03</div>
-                <div class="step-bar-text">
-                  <h6>Finance, Tally Sync &amp; Fee Management</h6>
-                  <p>Automated payment links, dues reminders &amp; ledger reconciliation</p>
-                </div>
-              </div>
-
-              <div class="training-step-bar">
-                <div class="step-bar-icon">04</div>
-                <div class="step-bar-text">
-                  <h6>Operations: Transport, Library &amp; Assets</h6>
-                  <p>Live GPS radar, cataloging &amp; inventory audit tracking</p>
-                </div>
-              </div>
-
-              <div class="training-step-bar">
-                <div class="step-bar-icon">05</div>
-                <div class="step-bar-text">
-                  <h6>Open Doubt Clearance &amp; Certification</h6>
-                  <p>Interactive Q&amp;A ensuring 100% staff operational readiness</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <div class="tr-screen"><img id="trImg" src="assets/erp-screens/b1-ss01-dashboard.png" alt="EdyFi Training Preview"></div>
+        <div class="tr-prog"><i id="trProg"></i></div>
+      </div>
+      <div class="tr-meta">
+        <div class="tr-pill"><strong>3–5 Guided Sessions</strong>Structured modules tailored to your staff's schedule.</div>
+        <div class="tr-pill"><strong>Live Demonstrations</strong>Real-world simulations using your institution's data.</div>
+        <div class="tr-pill"><strong>Practical Walkthroughs</strong>Hands-on execution of daily tasks, grades, and receipts.</div>
+        <div class="tr-pill"><strong>Role-Based Training</strong>Distinct tracks for Principals, Teachers, Accountants &amp; Staff.</div>
+        <div class="tr-pill"><strong>Session Recordings</strong>On-demand video library for new staff onboarding.</div>
+        <div class="tr-pill"><strong>Post-Launch Support</strong>Dedicated helpdesk and refresher sessions whenever needed.</div>
       </div>
     </div>
+    <script>
+      (function(){
+        var ROLES=[
+          {t:'Administrators & Principals',d:'Master multi-campus oversight, role permissions, academic setup, and live institutional analytics through 3–5 guided sessions using your own configured data.',s:'Session 1–2: System Setup, Role Matrix & Executive Dashboard',img:'assets/erp-screens/b1-ss01-dashboard.png'},
+          {t:'Teachers & Faculty',d:'Hands-on walkthroughs for daily attendance, homework publishing, exam mark entry, and NEP holistic report cards.',s:'Session 3: Attendance, Assignments & Exam Evaluation',img:'assets/erp-screens/b1-ss06-student-att.png'},
+          {t:'Accountants & Finance',d:'Practical training on fee collection, UPI reconciliation, concessions, vendor expenses, and automated staff payroll.',s:'Session 4: Fee Ledgers, Receipts & Payroll',img:'assets/erp-screens/b3-fee-analytics.png'},
+          {t:'Operations & Transport',d:'Live demonstrations for bus route GPS tracking, hostel registers, inventory audits, and gate visitor passes.',s:'Session 5: Transport GPS, Hostel & Campus Ops',img:'assets/erp-screens/b3-transport.png'}
+        ];
+        var sec=document.getElementById('training'),tabs=sec.querySelectorAll('.tr-tab'),bar=document.getElementById('trProg');
+        var cur=0,DUR=5000,start=performance.now(),paused=false,vis=false;
+        function show(i){
+          cur=i;start=performance.now();
+          tabs.forEach(function(b,k){b.classList.toggle('on',k===i);});
+          document.getElementById('trTitle').textContent=ROLES[i].t;
+          document.getElementById('trDesc').textContent=ROLES[i].d;
+          document.getElementById('trSess').textContent=ROLES[i].s;
+          document.getElementById('trImg').src=ROLES[i].img;
+        }
+        tabs.forEach(function(b,i){b.onclick=function(){paused=true;show(i);if(bar)bar.style.width='100%';};});
+        function tick(now){
+          if(vis&&!paused){var dt=now-start;if(dt>=DUR){show((cur+1)%ROLES.length);dt=0;}if(bar)bar.style.width=Math.min(100,(dt/DUR)*100)+'%';}
+          requestAnimationFrame(tick);
+        }
+        if('IntersectionObserver'in window){
+          new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){paused=false;start=performance.now();}});},{threshold:0.2}).observe(sec);
+        }else{vis=true;}
+        requestAnimationFrame(tick);
+      })();
+    </script>
   </section>
 
   <!-- =========================================================================
        7. ENTERPRISE DATA SECURITY & CLOUD INFRASTRUCTURE (6 Security Pillars)
        ========================================================================= -->
-  <section class="why-choose-section" id="why-choose-us">
-    <div class="container">
+  <section class="why-choose-section sec-edu-section" id="why-choose-us">
+    <style>
+      .sec-edu-section {
+        position: relative;
+        padding: clamp(52px, 5vw, 80px) 0;
+        background-color: #fbf7ef;
+        background-image:
+          radial-gradient(circle at 15% 15%, rgba(79, 114, 255, 0.08), transparent 42%),
+          radial-gradient(circle at 85% 82%, rgba(255, 189, 88, 0.12), transparent 45%);
+        color: #0f172a;
+        overflow-x: clip;
+      }
+      .sec-edu-section .section-head-center { margin-bottom: 28px; }
+      .sec-edu-tabs-wrap {
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 999px;
+        padding: 6px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        margin-bottom: 28px;
+      }
+      .sec-edu-tablist {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .sec-edu-tab {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: #334155;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        overflow: hidden;
+        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        white-space: nowrap;
+      }
+      .sec-edu-tab svg { width: 24px; height: 24px; flex-shrink: 0; stroke-width: 1.6; }
+      .sec-edu-tab:hover { background: rgba(79, 114, 255, 0.08); color: #0f172a; }
+      .sec-edu-tab:focus-visible { outline: 2px solid #4F72FF; outline-offset: 2px; }
+      .sec-edu-tab[aria-selected="true"] {
+        background: #ffffff;
+        color: #4F72FF;
+        box-shadow: 0 6px 18px rgba(79, 114, 255, 0.14);
+      }
+      .sec-edu-tab-prog {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 4px;
+        height: 2.5px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #4F72FF, #FFBD58);
+        transform: scaleX(0);
+        transform-origin: left center;
+        opacity: 0;
+      }
+      .sec-edu-tab[aria-selected="true"] .sec-edu-tab-prog { opacity: 1; }
+      .sec-edu-section.is-playing .sec-edu-tab[aria-selected="true"] .sec-edu-tab-prog {
+        animation: secEduProg 11s linear forwards;
+      }
+      .sec-edu-section.is-paused .sec-edu-tab[aria-selected="true"] .sec-edu-tab-prog,
+      .sec-edu-section.is-paused .sec-edu-scene.run * {
+        animation-play-state: paused !important;
+      }
+      @keyframes secEduProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+      .sec-edu-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+        gap: 28px;
+        align-items: start;
+      }
+      .sec-edu-stage-col {
+        position: sticky;
+        top: 96px;
+      }
+      .sec-edu-stage-card {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 20px 44px rgba(15, 23, 42, 0.07);
+      }
+      .sec-edu-stage-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid rgba(79, 114, 255, 0.12);
+        overflow: hidden;
+      }
+      .sec-edu-scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+      .sec-edu-scene.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .sec-edu-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+        padding: 0 4px;
+      }
+      .sec-edu-meta { display: flex; flex-direction: column; gap: 2px; }
+      .sec-edu-counter { font-size: 13px; font-weight: 700; color: #0f172a; }
+      .sec-edu-note { font-size: 11.5px; color: #64748b; }
+      .sec-edu-btns { display: flex; align-items: center; gap: 8px; }
+      .sec-edu-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        color: #0f172a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      .sec-edu-btn:hover { border-color: #4F72FF; color: #4F72FF; transform: translateY(-1px); }
+      .sec-edu-btn:focus-visible { outline: 2px solid #4F72FF; outline-offset: 2px; }
+
+      .sec-edu-panels {
+        display: grid;
+      }
+      .sec-edu-panel {
+        grid-area: 1 / 1;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.05);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+      .sec-edu-panel.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .sec-edu-kicker {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #4F72FF;
+        margin-bottom: 6px;
+      }
+      .sec-edu-title {
+        margin: 0 0 12px;
+        font-size: clamp(22px, 2.2vw, 28px);
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.2;
+      }
+      .sec-edu-simple {
+        border-left: 3.5px solid #FFBD58;
+        background: rgba(255, 189, 88, 0.1);
+        padding: 12px 14px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 18px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #1e293b;
+      }
+      .sec-edu-simple strong { color: #0f172a; }
+      .sec-edu-subhead {
+        margin: 18px 0 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #475569;
+      }
+      .sec-edu-steps {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .sec-edu-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        font-size: 13.5px;
+        color: #334155;
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .sec-edu-step.lit {
+        background: rgba(79, 114, 255, 0.07);
+        border-color: rgba(79, 114, 255, 0.3);
+        color: #0f172a;
+      }
+      .sec-edu-step-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        color: #0f172a;
+        font-size: 11.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .sec-edu-step.lit .sec-edu-step-num { background: #4F72FF; color: #ffffff; }
+      .sec-edu-desc { font-size: 14.5px; line-height: 1.6; color: #334155; margin: 0 0 16px; }
+      .sec-edu-specs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .sec-edu-spec {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px solid rgba(15, 23, 42, 0.07);
+        font-size: 13px;
+        line-height: 1.45;
+        color: #1e293b;
+      }
+      .sec-edu-spec b { display: block; color: #0f172a; margin-bottom: 2px; }
+      .sec-edu-spec span { color: #475569; font-size: 12px; }
+      .sec-edu-why {
+        font-size: 13.5px;
+        color: #1e293b;
+        background: rgba(79, 114, 255, 0.06);
+        padding: 10px 14px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+      }
+      .sec-edu-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+      }
+      .sec-edu-comp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .sec-edu-comp svg { color: #4F72FF; flex-shrink: 0; }
+
+      /* SVG Scene Animations (9s cycle, hold final state) */
+      .svg-lbl { font-family: inherit; font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+      .svg-sub { font-family: inherit; font-size: 11px; font-weight: 600; fill: #64748b; }
+      .svg-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+      .sec-edu-scene.run .svg-draw { animation: svgDraw 1.2s ease forwards; }
+      @keyframes svgDraw { to { stroke-dashoffset: 0; } }
+
+      /* Scene 1: AWS Encrypted Cloud Storage */
+      .sec-edu-scene.run .s1-doc { animation: s1Fade 9s ease forwards; }
+      .sec-edu-scene.run .s1-lock { animation: s1Pop 9s ease forwards; }
+      .sec-edu-scene.run .s1-pkt1 { animation: s1Pkt 9s linear forwards; }
+      .sec-edu-scene.run .s1-pkt2 { animation: s1Pkt 9s 0.6s linear forwards; }
+      .sec-edu-scene.run .s1-kms { animation: s1Kms 9s ease forwards; }
+      .sec-edu-scene.run .s1-done { animation: s1Done 9s ease forwards; }
+      @keyframes s1Fade { 0% { opacity: 0; transform: translateY(6px); } 12%, 100% { opacity: 1; transform: translateY(0); } }
+      @keyframes s1Pop { 0%, 22% { opacity: 0; transform: scale(0.8); } 34%, 100% { opacity: 1; transform: scale(1); } }
+      @keyframes s1Pkt { 0%, 35% { opacity: 0; transform: translateX(0); } 45% { opacity: 1; } 72% { opacity: 1; transform: translateX(150px); } 78%, 100% { opacity: 0; transform: translateX(150px); } }
+      @keyframes s1Kms { 0%, 42% { opacity: 0; } 55%, 100% { opacity: 1; } }
+      @keyframes s1Done { 0%, 72% { opacity: 0; transform: scale(0.9); } 84%, 100% { opacity: 1; transform: scale(1); } }
+
+      /* Scene 2: Secure Platform Access */
+      .sec-edu-scene.run .s2-tok-ok { animation: s2TokOk 9s ease forwards; }
+      .sec-edu-scene.run .s2-g1 { animation: s2Gate1 9s ease forwards; }
+      .sec-edu-scene.run .s2-g2 { animation: s2Gate2 9s ease forwards; }
+      .sec-edu-scene.run .s2-g3 { animation: s2Gate3 9s ease forwards; }
+      .sec-edu-scene.run .s2-ok { animation: s2Ok 9s ease forwards; }
+      .sec-edu-scene.run .s2-tok-no { animation: s2TokNo 9s ease forwards; }
+      .sec-edu-scene.run .s2-no { animation: s2No 9s ease forwards; }
+      @keyframes s2TokOk { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 25% { transform: translateX(85px); } 45% { transform: translateX(170px); } 65% { transform: translateX(255px); } 80%, 100% { transform: translateX(305px); opacity: 1; } }
+      @keyframes s2Gate1 { 0%, 20% { fill: #ffffff; stroke: #94a3b8; } 26%, 100% { fill: #4F72FF; stroke: #4F72FF; } }
+      @keyframes s2Gate2 { 0%, 40% { fill: #ffffff; stroke: #94a3b8; } 46%, 100% { fill: #4F72FF; stroke: #4F72FF; } }
+      @keyframes s2Gate3 { 0%, 60% { fill: #ffffff; stroke: #94a3b8; } 66%, 100% { fill: #4F72FF; stroke: #4F72FF; } }
+      @keyframes s2Ok { 0%, 74% { opacity: 0; } 82%, 100% { opacity: 1; } }
+      @keyframes s2TokNo { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 35%, 100% { transform: translateX(72px); opacity: 1; } }
+      @keyframes s2No { 0%, 34% { opacity: 0; transform: scale(0.8); } 44%, 100% { opacity: 1; transform: scale(1); } }
+
+      /* Scene 3: Automated Continuous Backups */
+      .sec-edu-scene.run .s3-hand { transform-origin: 240px 68px; animation: s3Spin 3s linear 3; }
+      .sec-edu-scene.run .s3-pkt { animation: s3Pkt 9s linear forwards; }
+      .sec-edu-scene.run .s3-db { animation: s3Db 9s ease forwards; }
+      .sec-edu-scene.run .s3-ret { animation: s3Ret 9s linear forwards; }
+      .sec-edu-scene.run .s3-restored { animation: s3Restored 9s ease forwards; }
+      @keyframes s3Spin { to { transform: rotate(360deg); } }
+      @keyframes s3Pkt { 0%, 8% { opacity: 0; transform: translateX(0); } 15% { opacity: 1; } 40% { opacity: 1; transform: translateX(175px); } 45%, 100% { opacity: 0; transform: translateX(175px); } }
+      @keyframes s3Db { 0%, 44% { opacity: 1; } 52%, 68% { opacity: 0.3; } 78%, 100% { opacity: 1; } }
+      @keyframes s3Ret { 0%, 58% { opacity: 0; transform: translateX(0); } 64% { opacity: 1; } 80% { opacity: 1; transform: translateX(-175px); } 84%, 100% { opacity: 0; transform: translateX(-175px); } }
+      @keyframes s3Restored { 0%, 80% { opacity: 0; } 88%, 100% { opacity: 1; } }
+
+      /* Scene 4: Isolated Per-School Data */
+      .sec-edu-scene.run .s4-lane { animation: svgDraw 2s ease forwards; }
+      .sec-edu-scene.run .s4-block { animation: s4Block 9s ease forwards; }
+      @keyframes s4Block { 0%, 45% { opacity: 0; transform: scale(0.85); } 58%, 100% { opacity: 1; transform: scale(1); } }
+
+      /* Scene 5: Separate Analytics Database */
+      .sec-edu-scene.run .s5-pkt-top { animation: s5Top 3s linear 2; }
+      .sec-edu-scene.run .s5-pkt-down { animation: s5Down 9s linear forwards; }
+      .sec-edu-scene.run .s5-bar1 { animation: s5Bar 9s ease forwards; }
+      .sec-edu-scene.run .s5-bar2 { animation: s5Bar 9s 0.25s ease forwards; }
+      .sec-edu-scene.run .s5-bar3 { animation: s5Bar 9s 0.5s ease forwards; }
+      @keyframes s5Top { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 85% { opacity: 1; transform: translateX(120px); } 100% { opacity: 0; transform: translateX(120px); } }
+      @keyframes s5Down { 0%, 30% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 65% { opacity: 1; transform: translateY(82px); } 72%, 100% { opacity: 0; transform: translateY(82px); } }
+      @keyframes s5Bar { 0%, 62% { transform: scaleY(0); } 78%, 100% { transform: scaleY(1); } }
+
+      @media (max-width: 991px) {
+        .sec-edu-tabs-wrap { border-radius: 20px; padding: 6px; overflow-x: auto; scroll-snap-type: x mandatory; }
+        .sec-edu-tablist { display: flex; width: max-content; }
+        .sec-edu-tab { scroll-snap-align: center; }
+        .sec-edu-grid { grid-template-columns: 1fr; }
+        .sec-edu-stage-col { position: static; }
+      }
+      @media (max-width: 600px) {
+        .sec-edu-specs { grid-template-columns: 1fr; }
+        .sec-edu-panel { padding: 20px 16px; }
+      }
+      .s1-doc, .s1-lock, .s1-pkt1, .s1-pkt2, .s1-kms, .s1-done,
+      .s2-tok-ok, .s2-ok, .s2-tok-no, .s2-no,
+      .s3-pkt, .s3-ret, .s3-restored,
+      .s4-block,
+      .s5-pkt-top, .s5-pkt-down { opacity: 0; transform-box: fill-box; transform-origin: center; }
+      .s5-bar1, .s5-bar2, .s5-bar3 { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; }
+      @media (prefers-reduced-motion: reduce) {
+        .sec-edu-scene, .sec-edu-panel, .sec-edu-tab, .sec-edu-btn { transition: none !important; }
+      }
+    </style>
+
+    <!-- Shared SVG Symbols -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+      <defs>
+        <symbol id="sym-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+        </symbol>
+        <symbol id="sym-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </symbol>
+        <symbol id="sym-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </symbol>
+        <symbol id="sym-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        </symbol>
+        <symbol id="sym-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </symbol>
+        <symbol id="sym-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </symbol>
+        <symbol id="sym-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </symbol>
+        <symbol id="sym-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 5v17"/><path d="M6 5v17"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="container">
       <div class="section-head-center">
         <h2 class="section-main-heading">Enterprise Data Security &amp; Cloud Protection</h2>
         <p class="section-sub-desc">
@@ -941,505 +1298,520 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
         </p>
       </div>
 
-      <!-- 2-Sider Interactive Data Security Hub (Non-Card Format) -->
-      <div class="security-twosider-layout" id="securityTwoSider">
+      <!-- 5-Tab Glass Pill Bar -->
+      <div class="sec-edu-tabs-wrap">
+        <div class="sec-edu-tablist" role="tablist" aria-label="Enterprise Data Security Modules">
+          <button type="button" class="sec-edu-tab" role="tab" aria-selected="true" aria-controls="secEduPanel-0" id="secEduTab-0" data-idx="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span>AWS Cloud Storage</span>
+            <span class="sec-edu-tab-prog" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sec-edu-tab" role="tab" aria-selected="false" aria-controls="secEduPanel-1" id="secEduTab-1" data-idx="1" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Platform Access</span>
+            <span class="sec-edu-tab-prog" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sec-edu-tab" role="tab" aria-selected="false" aria-controls="secEduPanel-2" id="secEduTab-2" data-idx="2" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>Continuous Backups</span>
+            <span class="sec-edu-tab-prog" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sec-edu-tab" role="tab" aria-selected="false" aria-controls="secEduPanel-3" id="secEduTab-3" data-idx="3" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Isolated School Data</span>
+            <span class="sec-edu-tab-prog" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sec-edu-tab" role="tab" aria-selected="false" aria-controls="secEduPanel-4" id="secEduTab-4" data-idx="4" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Analytics Database</span>
+            <span class="sec-edu-tab-prog" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
 
-        <!-- Left Column: Interactive Security Navigation -->
-        <div class="security-twosider-nav" role="tablist" aria-label="Enterprise Data Security Menu">
+      <div class="sec-edu-grid">
+        <!-- LEFT: Sticky Animated SVG Stage -->
+        <div class="sec-edu-stage-col">
+          <div class="sec-edu-stage-card">
+            <div class="sec-edu-stage-box">
+              <!-- Scene 1: AWS Encrypted Cloud Storage -->
+              <svg class="sec-edu-scene active run" id="secEduScene-0" viewBox="0 0 480 300" aria-label="AWS Encrypted Cloud Storage demonstration">
+                <g class="s1-doc" color="#1e293b">
+                  <use href="#sym-doc" x="52" y="96" width="52" height="52"/>
+                  <text x="78" y="168" text-anchor="middle" class="svg-lbl">School File</text>
+                </g>
+                <g class="s1-lock" color="#4F72FF">
+                  <rect x="120" y="98" width="58" height="24" rx="12" fill="rgba(79,114,255,0.12)" stroke="#4F72FF" stroke-width="1.5"/>
+                  <text x="149" y="114" text-anchor="middle" class="svg-lbl" fill="#4F72FF">AES-256</text>
+                </g>
+                <line x1="115" y1="138" x2="295" y2="138" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <circle class="s1-pkt1" cx="125" cy="138" r="5" fill="#FFBD58"/>
+                <circle class="s1-pkt2" cx="125" cy="138" r="5" fill="#FFBD58"/>
+                <g class="s1-kms" color="#FFBD58">
+                  <line x1="205" y1="138" x2="205" y2="205" stroke="#FFBD58" stroke-width="2" stroke-dasharray="4 4"/>
+                  <use href="#sym-key" x="187" y="210" width="36" height="36"/>
+                  <text x="205" y="264" text-anchor="middle" class="svg-lbl">AWS KMS</text>
+                </g>
+                <path d="M350 165h-44a28 28 0 1 1 26-38h18a20 20 0 1 1 0 38Z" fill="rgba(79,114,255,0.06)" stroke="#4F72FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="355" y="186" text-anchor="middle" class="svg-lbl">AWS cloud storage</text>
+                <g class="s1-done" color="#4F72FF">
+                  <use href="#sym-lock" x="342" y="122" width="26" height="26"/>
+                  <text x="355" y="206" text-anchor="middle" class="svg-sub" fill="#4F72FF">Stored encrypted</text>
+                </g>
+              </svg>
 
-          <!-- Pillar 1: AWS Encrypted Cloud Storage -->
-          <button type="button" class="security-nav-row active" role="tab" aria-selected="true" aria-controls="secPanel-aws" id="tab-sec-aws" data-target="secPanel-aws">
-            <div class="sec-nav-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-                <rect x="8" y="13" width="8" height="5" rx="1"/>
-                <path d="M10 13V11a2 2 0 1 1 4 0v2"/>
+              <!-- Scene 2: Secure Platform Access -->
+              <svg class="sec-edu-scene" id="secEduScene-1" viewBox="0 0 480 300" aria-label="Secure Platform Access demonstration">
+                <!-- Authorized Lane -->
+                <text x="28" y="34" class="svg-lbl" fill="#4F72FF">Authorized user</text>
+                <line x1="56" y1="84" x2="386" y2="84" stroke="#cbd5e1" stroke-width="2"/>
+                <g class="s2-tok-ok" color="#4F72FF"><use href="#sym-user" x="36" y="66" width="32" height="32"/></g>
+                <circle class="s2-g1" cx="135" cy="84" r="16" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+                <text x="135" y="116" text-anchor="middle" class="svg-sub">MFA</text>
+                <circle class="s2-g2" cx="220" cy="84" r="16" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+                <text x="220" y="116" text-anchor="middle" class="svg-sub">Identity</text>
+                <circle class="s2-g3" cx="305" cy="84" r="16" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+                <text x="305" y="116" text-anchor="middle" class="svg-sub">Role</text>
+                <g color="#1e293b"><use href="#sym-db" x="392" y="64" width="38" height="38"/></g>
+                <g class="s2-ok" color="#4F72FF">
+                  <use href="#sym-check" x="400" y="42" width="22" height="22"/>
+                  <text x="410" y="120" text-anchor="middle" class="svg-lbl" fill="#4F72FF">Access granted</text>
+                </g>
+
+                <!-- Unauthorized Lane -->
+                <text x="28" y="176" class="svg-lbl" fill="#E5534B">Unauthorized attempt</text>
+                <line x1="56" y1="224" x2="386" y2="224" stroke="#e2e8f0" stroke-width="2"/>
+                <g class="s2-tok-no" color="#E5534B"><use href="#sym-user" x="36" y="206" width="32" height="32"/></g>
+                <circle cx="135" cy="224" r="16" fill="#fff" stroke="#E5534B" stroke-width="2"/>
+                <g class="s2-no" color="#E5534B">
+                  <use href="#sym-cross" x="123" y="212" width="24" height="24"/>
+                  <text x="135" y="256" text-anchor="middle" class="svg-lbl" fill="#E5534B">Access rejected</text>
+                </g>
+                <circle cx="220" cy="224" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" opacity="0.5"/>
+                <circle cx="305" cy="224" r="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" opacity="0.5"/>
+                <g color="#94a3b8" opacity="0.65"><use href="#sym-lock" x="395" y="206" width="32" height="32"/></g>
+              </svg>
+
+              <!-- Scene 3: Automated Continuous Backups -->
+              <svg class="sec-edu-scene" id="secEduScene-2" viewBox="0 0 480 300" aria-label="Automated Continuous Backups demonstration">
+                <circle cx="240" cy="68" r="22" fill="#fff" stroke="#4F72FF" stroke-width="2"/>
+                <line x1="240" y1="68" x2="240" y2="54" stroke="#4F72FF" stroke-width="2" stroke-linecap="round"/>
+                <line class="s3-hand" x1="240" y1="68" x2="252" y2="68" stroke="#FFBD58" stroke-width="2" stroke-linecap="round"/>
+                <text x="240" y="106" text-anchor="middle" class="svg-sub">Continuous schedule</text>
+
+                <g class="s3-db" color="#1e293b">
+                  <use href="#sym-db" x="62" y="140" width="54" height="54"/>
+                  <text x="89" y="214" text-anchor="middle" class="svg-lbl">Live Database</text>
+                </g>
+                <line x1="128" y1="158" x2="328" y2="158" stroke="#cbd5e1" stroke-width="2"/>
+                <circle class="s3-pkt" cx="136" cy="158" r="5" fill="#FFBD58"/>
+                <line x1="328" y1="184" x2="128" y2="184" stroke="#4F72FF" stroke-width="2" stroke-dasharray="5 5"/>
+                <circle class="s3-ret" cx="320" cy="184" r="5" fill="#4F72FF"/>
+
+                <g color="#4F72FF">
+                  <use href="#sym-db" x="342" y="132" width="44" height="44"/>
+                  <use href="#sym-db" x="358" y="148" width="44" height="44"/>
+                  <text x="372" y="214" text-anchor="middle" class="svg-lbl">Multi-AZ Backups</text>
+                </g>
+                <g class="s3-restored" color="#4F72FF">
+                  <use href="#sym-check" x="76" y="228" width="24" height="24"/>
+                  <text x="89" y="268" text-anchor="middle" class="svg-lbl" fill="#4F72FF">Data restored</text>
+                </g>
+              </svg>
+
+              <!-- Scene 4: Isolated Per-School Data -->
+              <svg class="sec-edu-scene" id="secEduScene-3" viewBox="0 0 480 300" aria-label="Isolated Per-School Data demonstration">
+                <rect x="165" y="28" width="150" height="244" rx="14" fill="rgba(79,114,255,0.04)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <text x="240" y="48" text-anchor="middle" class="svg-sub">EdyFi cloud platform</text>
+
+                <!-- School A -->
+                <g color="#4F72FF"><use href="#sym-school" x="42" y="64" width="32" height="32"/></g>
+                <text x="58" y="110" text-anchor="middle" class="svg-sub">School A</text>
+                <path class="s4-lane svg-draw" pathLength="1" d="M84 82 L370 82" stroke="#4F72FF" stroke-width="2.5" fill="none"/>
+                <g color="#4F72FF"><use href="#sym-db" x="380" y="64" width="34" height="34"/></g>
+
+                <!-- School B -->
+                <g color="#FFBD58"><use href="#sym-school" x="42" y="136" width="32" height="32"/></g>
+                <text x="58" y="182" text-anchor="middle" class="svg-sub">School B</text>
+                <path class="s4-lane svg-draw" pathLength="1" d="M84 154 L370 154" stroke="#FFBD58" stroke-width="2.5" fill="none"/>
+                <g color="#FFBD58"><use href="#sym-db" x="380" y="136" width="34" height="34"/></g>
+
+                <!-- School C -->
+                <g color="#0f172a"><use href="#sym-school" x="42" y="208" width="32" height="32"/></g>
+                <text x="58" y="254" text-anchor="middle" class="svg-sub">School C</text>
+                <path class="s4-lane svg-draw" pathLength="1" d="M84 226 L370 226" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+                <g color="#0f172a"><use href="#sym-db" x="380" y="208" width="34" height="34"/></g>
+
+                <!-- No Cross-Access -->
+                <g class="s4-block" color="#E5534B">
+                  <use href="#sym-cross" x="228" y="106" width="24" height="24"/>
+                  <text x="240" y="144" text-anchor="middle" class="svg-lbl" fill="#E5534B">No cross-access</text>
+                </g>
+              </svg>
+
+              <!-- Scene 5: Separate Analytics Database -->
+              <svg class="sec-edu-scene" id="secEduScene-4" viewBox="0 0 480 300" aria-label="Separate Analytics Database demonstration">
+                <text x="44" y="42" class="svg-lbl">Daily operations</text>
+                <line x1="48" y1="74" x2="210" y2="74" stroke="#cbd5e1" stroke-width="2"/>
+                <circle class="s5-pkt-top" cx="56" cy="74" r="5" fill="#4F72FF"/>
+                <g color="#4F72FF"><use href="#sym-db" x="218" y="52" width="44" height="44"/></g>
+                <text x="240" y="114" text-anchor="middle" class="svg-sub">Operational DB</text>
+
+                <line x1="240" y1="124" x2="240" y2="212" stroke="#FFBD58" stroke-width="2" stroke-dasharray="5 5"/>
+                <circle class="s5-pkt-down" cx="240" cy="128" r="5" fill="#FFBD58"/>
+                <text x="252" y="170" class="svg-sub">Copied for reporting</text>
+
+                <g color="#1e293b"><use href="#sym-db" x="218" y="216" width="44" height="44"/></g>
+                <text x="240" y="278" text-anchor="middle" class="svg-sub">Analytics DB</text>
+
+                <line x1="274" y1="238" x2="346" y2="238" stroke="#cbd5e1" stroke-width="2"/>
+                <g transform="translate(358, 200)">
+                  <rect class="s5-bar1" x="0" y="28" width="12" height="28" rx="3" fill="#4F72FF" style="transform-origin:0 56px"/>
+                  <rect class="s5-bar2" x="18" y="14" width="12" height="42" rx="3" fill="#FFBD58" style="transform-origin:0 56px"/>
+                  <rect class="s5-bar3" x="36" y="4" width="12" height="52" rx="3" fill="#4F72FF" style="transform-origin:0 56px"/>
+                  <text x="24" y="76" text-anchor="middle" class="svg-lbl">Reports &amp; dashboards</text>
+                </g>
               </svg>
             </div>
-            <div class="sec-nav-text">
-              <span class="sec-nav-badge">AWS Infrastructure</span>
-              <h4 class="sec-nav-title">AWS Encrypted Cloud Storage</h4>
-              <p class="sec-nav-subtitle">AES-256 S3 KMS At-Rest &amp; In-Transit Protection</p>
-            </div>
-            <div class="sec-nav-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-          </button>
 
-          <!-- Pillar 2: Secure Platform Access -->
-          <button type="button" class="security-nav-row" role="tab" aria-selected="false" aria-controls="secPanel-access" id="tab-sec-access" data-target="secPanel-access">
-            <div class="sec-nav-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <circle cx="12" cy="10" r="2.5"/>
-                <path d="M12 12.5v3"/>
-              </svg>
+            <div class="sec-edu-controls">
+              <div class="sec-edu-meta">
+                <span class="sec-edu-counter" id="secEduCounter">1 / 5</span>
+                <span class="sec-edu-note">Illustrative animation, not live data</span>
+              </div>
+              <div class="sec-edu-btns">
+                <button type="button" class="sec-edu-btn" id="secEduPrev" aria-label="Previous security module">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="sec-edu-btn" id="secEduPlay" aria-label="Pause auto-progression">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+                <button type="button" class="sec-edu-btn" id="secEduNext" aria-label="Next security module">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
             </div>
-            <div class="sec-nav-text">
-              <span class="sec-nav-badge">Zero-Trust Access</span>
-              <h4 class="sec-nav-title">Secure Platform Access</h4>
-              <p class="sec-nav-subtitle">MFA, Strict TLS 1.3 &amp; Role-Based Access Matrix</p>
-            </div>
-            <div class="sec-nav-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-          </button>
-
-          <!-- Pillar 3: Automated Backups -->
-          <button type="button" class="security-nav-row" role="tab" aria-selected="false" aria-controls="secPanel-backups" id="tab-sec-backups" data-target="secPanel-backups">
-            <div class="sec-nav-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-                <polyline points="16 12 12 8 8 12"/>
-              </svg>
-            </div>
-            <div class="sec-nav-text">
-              <span class="sec-nav-badge">Disaster Recovery</span>
-              <h4 class="sec-nav-title">Automated Continuous Backups</h4>
-              <p class="sec-nav-subtitle">Multi-AZ Real-Time Snapshots &amp; Point-in-Time Recovery</p>
-            </div>
-            <div class="sec-nav-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-          </button>
-
-          <!-- Pillar 4: Isolated Per-School Data -->
-          <button type="button" class="security-nav-row" role="tab" aria-selected="false" aria-controls="secPanel-isolation" id="tab-sec-isolation" data-target="secPanel-isolation">
-            <div class="sec-nav-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="3" y="3" width="8" height="8" rx="2"/>
-                <rect x="13" y="3" width="8" height="8" rx="2"/>
-                <rect x="3" y="13" width="8" height="8" rx="2"/>
-                <rect x="13" y="13" width="8" height="8" rx="2"/>
-              </svg>
-            </div>
-            <div class="sec-nav-text">
-              <span class="sec-nav-badge">Tenant Privacy</span>
-              <h4 class="sec-nav-title">Isolated Per-School Data</h4>
-              <p class="sec-nav-subtitle">Logical Schema Segregation &amp; Zero Data Co-Mingling</p>
-            </div>
-            <div class="sec-nav-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-          </button>
-
-          <!-- Pillar 5: Separate Analytics Database -->
-          <button type="button" class="security-nav-row" role="tab" aria-selected="false" aria-controls="secPanel-analytics" id="tab-sec-analytics" data-target="secPanel-analytics">
-            <div class="sec-nav-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                <path d="M12 2v4"/>
-                <path d="M12 18v4"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-            <div class="sec-nav-text">
-              <span class="sec-nav-badge">High Performance</span>
-              <h4 class="sec-nav-title">Separate Analytics Database</h4>
-              <p class="sec-nav-subtitle">Decoupled Read-Replica Warehouse for Zero ERP Lag</p>
-            </div>
-            <div class="sec-nav-arrow" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
-          </button>
-
+          </div>
         </div>
 
-        <!-- Right Column: Interactive Detail Display Panels -->
-        <div class="security-twosider-display">
+        <!-- RIGHT: Stacked Technical Panels (grid-area: 1/1) -->
+        <div class="sec-edu-panels">
 
           <!-- Panel 1: AWS Encrypted Cloud Storage -->
-          <div class="security-detail-panel active" id="secPanel-aws" role="tabpanel" aria-labelledby="tab-sec-aws">
-            <div class="sec-panel-top">
-              <span class="sec-status-indicator">
-                <span class="sec-status-dot"></span>
-                <span>AWS KMS 256-BIT ENCRYPTED</span>
-              </span>
-              <span class="sec-tech-tag">Storage Tier: AWS S3 Encrypted Bucket</span>
+          <div class="sec-edu-panel active" id="secEduPanel-0" role="tabpanel" aria-labelledby="secEduTab-0">
+            <span class="sec-edu-kicker">01 / 05 &bull; Storage Tier: AWS S3 Encrypted Bucket</span>
+            <h3 class="sec-edu-title">AWS Encrypted Cloud Storage</h3>
+            <div class="sec-edu-simple">
+              <strong>In simple words:</strong> Every student file, fee receipt, and staff record is scrambled into unreadable code before it is saved in AWS cloud storage, and only your institution's authorized keys can unlock it.
             </div>
-
-            <div class="detail-panel-header">
-              <h3 class="detail-panel-title">AWS Encrypted Cloud Storage</h3>
-              <p class="detail-panel-desc">
-                All institutional assets—including student academic records, admission folders, fee vouchers, and confidential staff dossiers—are secured with military-grade AES-256 server-side envelope encryption at rest in dedicated AWS cloud buckets.
-              </p>
+            <p class="sec-edu-desc">
+              All institutional assets—including student academic records, admission folders, fee vouchers, and confidential staff dossiers—are secured with military-grade AES-256 server-side envelope encryption at rest in dedicated AWS cloud buckets.
+            </p>
+            <h4 class="sec-edu-subhead">How it works</h4>
+            <ol class="sec-edu-steps">
+              <li class="sec-edu-step lit" data-step="0"><span class="sec-edu-step-num">1</span><span>A school document is uploaded and wrapped in AES-256-GCM encryption.</span></li>
+              <li class="sec-edu-step" data-step="1"><span class="sec-edu-step-num">2</span><span>AWS KMS Hardware Security supplies a unique cryptographic key to lock the file.</span></li>
+              <li class="sec-edu-step" data-step="2"><span class="sec-edu-step-num">3</span><span>The file is stored encrypted in AWS S3 with 0.00% Zero Public Access.</span></li>
+            </ol>
+            <h4 class="sec-edu-subhead">Technology, explained</h4>
+            <div class="sec-edu-specs">
+              <div class="sec-edu-spec"><b>AES-256-GCM Military</b><span>256-bit encryption standard that makes stored files unreadable without the key.</span></div>
+              <div class="sec-edu-spec"><b>AWS KMS Hardware Security</b><span>AWS KMS managed envelope encryption keys with automated annual cryptographic key rotation.</span></div>
+              <div class="sec-edu-spec"><b>Zero public bucket access</b><span>Zero unauthenticated bucket or public access (0.00% Zero Public Access).</span></div>
+              <div class="sec-edu-spec"><b>SHA-256 document hashing</b><span>Creates a unique digital fingerprint for tamper prevention.</span></div>
+              <div class="sec-edu-spec"><b>Strict IAM identity policies</b><span>Temporal credentials ensure only verified services can request keys.</span></div>
+              <div class="sec-edu-spec"><b>TLS 1.3 transport cipher suites</b><span>Protects files while they travel between your browser and AWS.</span></div>
             </div>
-
-            <!-- Architecture Telemetry Bar -->
-            <div class="sec-telemetry-bar">
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Encryption Standard</span>
-                <span class="sec-telemetry-val">AES-256-GCM Military</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Key Management</span>
-                <span class="sec-telemetry-val">AWS KMS Hardware Security</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Bucket Exposure</span>
-                <span class="sec-telemetry-val">0.00% Zero Public Access</span>
-              </div>
-            </div>
-
-            <div class="detail-features-section">
-              <h5 class="detail-features-heading">Security Capabilities &amp; Specifications:</h5>
-              <div class="detail-features-grid">
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>AWS KMS managed envelope encryption keys</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Zero unauthenticated bucket or public access</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Automated annual cryptographic key rotation</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>SHA-256 document hashing for tamper prevention</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Strict IAM identity policies &amp; temporal credentials</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>TLS 1.3 cryptographic transport cipher suites</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-panel-footer">
-              <div class="detail-footer-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>AWS SOC 2 Type II, ISO 27001 &amp; GDPR Compliant</span>
-              </div>
-              <a href="contact.html#demo" class="btn-detail-cta">
-                <span>Request Security Overview</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+            <div class="sec-edu-why"><strong>Why it matters:</strong> Even if someone intercepted a storage drive, your institution's records remain completely unreadable.</div>
+            <div class="sec-edu-footer">
+              <div class="sec-edu-comp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>AWS SOC 2 Type II, ISO 27001 &amp; GDPR Compliant</span></div>
+              <a href="contact.html#demo" class="btn-detail-cta"><span>Request Security Overview</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
             </div>
           </div>
 
           <!-- Panel 2: Secure Platform Access -->
-          <div class="security-detail-panel" id="secPanel-access" role="tabpanel" aria-labelledby="tab-sec-access">
-            <div class="sec-panel-top">
-              <span class="sec-status-indicator">
-                <span class="sec-status-dot"></span>
-                <span>ZERO-TRUST GATEWAY VERIFIED</span>
-              </span>
-              <span class="sec-tech-tag">Access Protocol: TLS 1.3 + MFA / TOTP</span>
+          <div class="sec-edu-panel" id="secEduPanel-1" role="tabpanel" aria-labelledby="secEduTab-1" inert>
+            <span class="sec-edu-kicker">02 / 05 &bull; Access Protocol: TLS 1.3 + MFA / TOTP</span>
+            <h3 class="sec-edu-title">Secure Platform Access</h3>
+            <div class="sec-edu-simple">
+              <strong>In simple words:</strong> Every login passes through three security checkpoints—a second verification code, device identity check, and role permissions—blocking unauthorized users at the door.
             </div>
-
-            <div class="detail-panel-header">
-              <h3 class="detail-panel-title">Secure Platform Access</h3>
-              <p class="detail-panel-desc">
-                Every login across web portals, mobile apps, and administrative consoles is protected by multi-factor authentication (MFA/TOTP), device fingerprinting, strict TLS 1.3 encryption, and granular role-based permissions matrix.
-              </p>
+            <p class="sec-edu-desc">
+              Every login across web portals, mobile apps, and administrative consoles is protected by multi-factor authentication (MFA/TOTP), device fingerprinting, strict TLS 1.3 encryption, and granular role-based permissions matrix.
+            </p>
+            <h4 class="sec-edu-subhead">How it works</h4>
+            <ol class="sec-edu-steps">
+              <li class="sec-edu-step lit" data-step="0"><span class="sec-edu-step-num">1</span><span>User enters credentials and verifies Mandatory MFA / TOTP.</span></li>
+              <li class="sec-edu-step" data-step="1"><span class="sec-edu-step-num">2</span><span>Device fingerprinting &amp; suspicious IP geofencing verify identity.</span></li>
+              <li class="sec-edu-step" data-step="2"><span class="sec-edu-step-num">3</span><span>Least-Privilege RBAC Matrix grants access only to approved modules.</span></li>
+            </ol>
+            <h4 class="sec-edu-subhead">Technology, explained</h4>
+            <div class="sec-edu-specs">
+              <div class="sec-edu-spec"><b>MFA / TOTP support</b><span>Two-Factor Authentication (MFA / TOTP) requires a time-sensitive code beyond a password.</span></div>
+              <div class="sec-edu-spec"><b>TLS 1.3 High-Cipher Only</b><span>Encrypts every login and session in transit against eavesdropping.</span></div>
+              <div class="sec-edu-spec"><b>Granular RBAC matrix</b><span>Granular Role-Based Access Control (RBAC) matrix limits each staff member to their exact role.</span></div>
+              <div class="sec-edu-spec"><b>Device fingerprinting &amp; IP geofencing</b><span>Detects unfamiliar devices or locations before granting access.</span></div>
+              <div class="sec-edu-spec"><b>Automated inactivity logout</b><span>Session revocation automatically signs out unattended screens.</span></div>
+              <div class="sec-edu-spec"><b>Immutable login audit trail &amp; rate limiting</b><span>Logs every login and blocks automated brute-force protection attempts.</span></div>
             </div>
-
-            <!-- Architecture Telemetry Bar -->
-            <div class="sec-telemetry-bar">
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Auth Protocol</span>
-                <span class="sec-telemetry-val">Mandatory MFA / TOTP</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Transport Protocol</span>
-                <span class="sec-telemetry-val">TLS 1.3 High-Cipher Only</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Access Enforcement</span>
-                <span class="sec-telemetry-val">Least-Privilege RBAC Matrix</span>
-              </div>
-            </div>
-
-            <div class="detail-features-section">
-              <h5 class="detail-features-heading">Security Capabilities &amp; Specifications:</h5>
-              <div class="detail-features-grid">
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Two-Factor Authentication (MFA / TOTP) support</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Granular Role-Based Access Control (RBAC) matrix</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Device fingerprinting &amp; suspicious IP geofencing</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Automated inactivity logout &amp; session revocation</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Immutable cryptographic login access audit trail</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Rate limiting &amp; automated brute-force protection</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-panel-footer">
-              <div class="detail-footer-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Zero-Trust Identity &amp; Session Guard</span>
-              </div>
-              <a href="contact.html#demo" class="btn-detail-cta">
-                <span>Request Security Overview</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+            <div class="sec-edu-why"><strong>Why it matters:</strong> Stolen passwords alone cannot open your school's portal, and staff only see what their role requires.</div>
+            <div class="sec-edu-footer">
+              <div class="sec-edu-comp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Zero-Trust Identity &amp; Session Guard</span></div>
+              <a href="contact.html#demo" class="btn-detail-cta"><span>Request Security Overview</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
             </div>
           </div>
 
-          <!-- Panel 3: Automated Backups -->
-          <div class="security-detail-panel" id="secPanel-backups" role="tabpanel" aria-labelledby="tab-sec-backups">
-            <div class="sec-panel-top">
-              <span class="sec-status-indicator">
-                <span class="sec-status-dot"></span>
-                <span>REAL-TIME SNAPSHOT REPLICATION ACTIVE</span>
-              </span>
-              <span class="sec-tech-tag">Recovery Standard: Multi-AZ Point-in-Time</span>
+          <!-- Panel 3: Automated Continuous Backups -->
+          <div class="sec-edu-panel" id="secEduPanel-2" role="tabpanel" aria-labelledby="secEduTab-2" inert>
+            <span class="sec-edu-kicker">03 / 05 &bull; Recovery Standard: Multi-AZ Point-in-Time</span>
+            <h3 class="sec-edu-title">Automated Continuous Backups</h3>
+            <div class="sec-edu-simple">
+              <strong>In simple words:</strong> Your database is continuously copied to multiple separate data centers, so if anything ever goes wrong, your records can be restored in minutes.
             </div>
-
-            <div class="detail-panel-header">
-              <h3 class="detail-panel-title">Automated Continuous Backups</h3>
-              <p class="detail-panel-desc">
-                Eliminate operational risk with continuous database replication across multiple AWS availability zones. Hourly transaction snapshots provide guaranteed point-in-time recovery with near-zero data loss.
-              </p>
+            <p class="sec-edu-desc">
+              Eliminate operational risk with continuous database replication across multiple AWS availability zones. Hourly transaction snapshots provide guaranteed point-in-time recovery with near-zero data loss.
+            </p>
+            <h4 class="sec-edu-subhead">How it works</h4>
+            <ol class="sec-edu-steps">
+              <li class="sec-edu-step lit" data-step="0"><span class="sec-edu-step-num">1</span><span>Continuous transaction write-ahead log replication copies changes in real time.</span></li>
+              <li class="sec-edu-step" data-step="1"><span class="sec-edu-step-num">2</span><span>Encrypted snapshot vaults store copies across 3x Multi-AZ Cross-Zone datacenters.</span></li>
+              <li class="sec-edu-step" data-step="2"><span class="sec-edu-step-num">3</span><span>1-click historical point-in-time state recovery restores data if needed.</span></li>
+            </ol>
+            <h4 class="sec-edu-subhead">Technology, explained</h4>
+            <div class="sec-edu-specs">
+              <div class="sec-edu-spec"><b>RPO &lt; 5 Minutes Near-Instant</b><span>Recovery Point Objective: at most a few minutes of recent changes could ever be affected.</span></div>
+              <div class="sec-edu-spec"><b>RTO &lt; 15 Minutes Guaranteed</b><span>Recovery Time Objective: systems are restored rapidly to keep campus operations running.</span></div>
+              <div class="sec-edu-spec"><b>3x Multi-AZ Cross-Zone</b><span>Multi-AZ cross-datacenter failover redundancy across separate physical locations.</span></div>
+              <div class="sec-edu-spec"><b>Write-ahead log replication</b><span>Continuous transaction write-ahead log replication captures every update.</span></div>
+              <div class="sec-edu-spec"><b>Encrypted snapshot vaults</b><span>Backups are encrypted with isolated retention policies.</span></div>
+              <div class="sec-edu-spec"><b>Automated disaster recovery drills</b><span>Routine automated disaster recovery test drills verify backups actually work.</span></div>
             </div>
-
-            <!-- Architecture Telemetry Bar -->
-            <div class="sec-telemetry-bar">
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Recovery Point (RPO)</span>
-                <span class="sec-telemetry-val">&lt; 5 Minutes Near-Instant</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Recovery Time (RTO)</span>
-                <span class="sec-telemetry-val">&lt; 15 Minutes Guaranteed</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Datacenter Redundancy</span>
-                <span class="sec-telemetry-val">3x Multi-AZ Cross-Zone</span>
-              </div>
-            </div>
-
-            <div class="detail-features-section">
-              <h5 class="detail-features-heading">Security Capabilities &amp; Specifications:</h5>
-              <div class="detail-features-grid">
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Continuous transaction write-ahead log replication</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Multi-AZ cross-datacenter failover redundancy</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>RPO &lt; 5 mins &amp; RTO &lt; 15 mins recovery metrics</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>1-click historical point-in-time state recovery</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Encrypted snapshot vaults with isolated retention</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Routine automated disaster recovery test drills</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-panel-footer">
-              <div class="detail-footer-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Automated Multi-Zone Disaster Resilience</span>
-              </div>
-              <a href="contact.html#demo" class="btn-detail-cta">
-                <span>Request Security Overview</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+            <div class="sec-edu-why"><strong>Why it matters:</strong> Hardware failures or accidental deletions never mean permanent loss of student or financial records.</div>
+            <div class="sec-edu-footer">
+              <div class="sec-edu-comp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Automated Multi-Zone Disaster Resilience</span></div>
+              <a href="contact.html#demo" class="btn-detail-cta"><span>Request Security Overview</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
             </div>
           </div>
 
           <!-- Panel 4: Isolated Per-School Data -->
-          <div class="security-detail-panel" id="secPanel-isolation" role="tabpanel" aria-labelledby="tab-sec-isolation">
-            <div class="sec-panel-top">
-              <span class="sec-status-indicator">
-                <span class="sec-status-dot"></span>
-                <span>LOGICAL TENANT PARTITION VERIFIED</span>
-              </span>
-              <span class="sec-tech-tag">Tenancy: Strict Schema-Level Segregation</span>
+          <div class="sec-edu-panel" id="secEduPanel-3" role="tabpanel" aria-labelledby="secEduTab-3" inert>
+            <span class="sec-edu-kicker">04 / 05 &bull; Tenancy: Strict Schema-Level Segregation</span>
+            <h3 class="sec-edu-title">Isolated Per-School Data</h3>
+            <div class="sec-edu-simple">
+              <strong>In simple words:</strong> Each school's data sits in its own locked compartment inside the database, so one institution can never see or mix with another's records.
             </div>
-
-            <div class="detail-panel-header">
-              <h3 class="detail-panel-title">Isolated Per-School Data</h3>
-              <p class="detail-panel-desc">
-                Your campus data lives in a strictly segregated multi-tenant logical schema architecture. Every school, college, or group branch is physically partitioned at the query level, guaranteeing zero cross-institution data exposure.
-              </p>
+            <p class="sec-edu-desc">
+              Your campus data lives in a strictly segregated multi-tenant logical schema architecture. Every school, college, or group branch is physically partitioned at the query level, guaranteeing zero cross-institution data exposure.
+            </p>
+            <h4 class="sec-edu-subhead">How it works</h4>
+            <ol class="sec-edu-steps">
+              <li class="sec-edu-step lit" data-step="0"><span class="sec-edu-step-num">1</span><span>Every institution is assigned a dedicated schema-level tenancy.</span></li>
+              <li class="sec-edu-step" data-step="1"><span class="sec-edu-step-num">2</span><span>Tenant-scoped cryptographic database queries enforce strict boundaries.</span></li>
+              <li class="sec-edu-step" data-step="2"><span class="sec-edu-step-num">3</span><span>0.00% Zero Cross-Tenant Leak ensures complete campus-level data sovereignty.</span></li>
+            </ol>
+            <h4 class="sec-edu-subhead">Technology, explained</h4>
+            <div class="sec-edu-specs">
+              <div class="sec-edu-spec"><b>Logical Schema Separation</b><span>Dedicated schema-level tenancy for every institution keeps tables cleanly separated.</span></div>
+              <div class="sec-edu-spec"><b>0.00% Zero Cross-Tenant Leak</b><span>Zero database co-mingling across academic campuses.</span></div>
+              <div class="sec-edu-spec"><b>Scoped Cryptographic Tokens</b><span>Tenant-scoped cryptographic database queries verify which school is asking.</span></div>
+              <div class="sec-edu-spec"><b>Independent export &amp; deletion</b><span>Independent data export &amp; compliance deletion lifecycle per school.</span></div>
+              <div class="sec-edu-spec"><b>Campus-level data sovereignty</b><span>Guarantees institutional confidentiality across all records.</span></div>
+              <div class="sec-edu-spec"><b>Multi-campus branch partitioning</b><span>Granular multi-campus branch access partitioning for school groups.</span></div>
             </div>
-
-            <!-- Architecture Telemetry Bar -->
-            <div class="sec-telemetry-bar">
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Isolation Level</span>
-                <span class="sec-telemetry-val">Logical Schema Separation</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Data Co-Mingling</span>
-                <span class="sec-telemetry-val">0.00% Zero Cross-Tenant Leak</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Access Boundary</span>
-                <span class="sec-telemetry-val">Scoped Cryptographic Tokens</span>
-              </div>
-            </div>
-
-            <div class="detail-features-section">
-              <h5 class="detail-features-heading">Security Capabilities &amp; Specifications:</h5>
-              <div class="detail-features-grid">
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Dedicated schema-level tenancy for every institution</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Zero database co-mingling across academic campuses</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Tenant-scoped cryptographic database queries</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Independent data export &amp; compliance deletion lifecycle</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Campus-level data sovereignty and confidentiality</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Granular multi-campus branch access partitioning</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-panel-footer">
-              <div class="detail-footer-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Institutional Data Privacy Guarantee</span>
-              </div>
-              <a href="contact.html#demo" class="btn-detail-cta">
-                <span>Request Security Overview</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+            <div class="sec-edu-why"><strong>Why it matters:</strong> Your institution's private data stays strictly yours—never mixed with or visible to any other school.</div>
+            <div class="sec-edu-footer">
+              <div class="sec-edu-comp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Institutional Data Privacy Guarantee</span></div>
+              <a href="contact.html#demo" class="btn-detail-cta"><span>Request Security Overview</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
             </div>
           </div>
 
           <!-- Panel 5: Separate Analytics Database -->
-          <div class="security-detail-panel" id="secPanel-analytics" role="tabpanel" aria-labelledby="tab-sec-analytics">
-            <div class="sec-panel-top">
-              <span class="sec-status-indicator">
-                <span class="sec-status-dot"></span>
-                <span>DECOUPLED WAREHOUSE SYNCHRONIZED</span>
-              </span>
-              <span class="sec-tech-tag">Engine: Asynchronous Read-Replica CDC Pipeline</span>
+          <div class="sec-edu-panel" id="secEduPanel-4" role="tabpanel" aria-labelledby="secEduTab-4" inert>
+            <span class="sec-edu-kicker">05 / 05 &bull; Engine: Asynchronous Read-Replica CDC Pipeline</span>
+            <h3 class="sec-edu-title">Separate Analytics Database</h3>
+            <div class="sec-edu-simple">
+              <strong>In simple words:</strong> Heavy reports and dashboards run on a separate copy of your database, so daily fee collection and attendance never slow down.
             </div>
-
-            <div class="detail-panel-header">
-              <h3 class="detail-panel-title">Separate Analytics Database</h3>
-              <p class="detail-panel-desc">
-                Heavy reporting, board analytical dashboards, and accreditation summaries run on isolated read-replica databases, ensuring that day-to-day campus operations and fee collection never suffer a single millisecond of latency.
-              </p>
+            <p class="sec-edu-desc">
+              Heavy reporting, board analytical dashboards, and accreditation summaries run on isolated read-replica databases, ensuring that day-to-day campus operations and fee collection never suffer a single millisecond of latency.
+            </p>
+            <h4 class="sec-edu-subhead">How it works</h4>
+            <ol class="sec-edu-steps">
+              <li class="sec-edu-step lit" data-step="0"><span class="sec-edu-step-num">1</span><span>Daily campus operations run on the live transactional ERP database.</span></li>
+              <li class="sec-edu-step" data-step="1"><span class="sec-edu-step-num">2</span><span>CDC Real-Time Replication copies updates asynchronously to the analytics warehouse.</span></li>
+              <li class="sec-edu-step" data-step="2"><span class="sec-edu-step-num">3</span><span>Board dashboards and accreditation exports query the replica with 0.00% Zero Operational Lag.</span></li>
+            </ol>
+            <h4 class="sec-edu-subhead">Technology, explained</h4>
+            <div class="sec-edu-specs">
+              <div class="sec-edu-spec"><b>0.00% Zero Operational Lag</b><span>Zero computational load on live transactional ERP during heavy reporting.</span></div>
+              <div class="sec-edu-spec"><b>CDC Real-Time Replication</b><span>Automated asynchronous CDC (Change Data Capture) sync keeps reports fresh.</span></div>
+              <div class="sec-edu-spec"><b>Decoupled Analytics Warehouse</b><span>Decoupled read-replica reporting warehouse built for complex queries.</span></div>
+              <div class="sec-edu-spec"><b>Sub-second accreditation queries</b><span>Sub-second execution for multi-year accreditation queries.</span></div>
+              <div class="sec-edu-spec"><b>Instant board &amp; compliance export</b><span>Instant export for CBSE, ICSE, NAAC &amp; NEP 2020 reports.</span></div>
+              <div class="sec-edu-spec"><b>Isolated query caching cluster</b><span>Isolated high-throughput query caching cluster speeds up repeated dashboards.</span></div>
             </div>
-
-            <!-- Architecture Telemetry Bar -->
-            <div class="sec-telemetry-bar">
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Primary DB Load</span>
-                <span class="sec-telemetry-val">0.00% Zero Operational Lag</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Sync Pipeline</span>
-                <span class="sec-telemetry-val">CDC Real-Time Replication</span>
-              </div>
-              <div class="sec-telemetry-divider"></div>
-              <div class="sec-telemetry-item">
-                <span class="sec-telemetry-label">Query Engine</span>
-                <span class="sec-telemetry-val">Decoupled Analytics Warehouse</span>
-              </div>
-            </div>
-
-            <div class="detail-features-section">
-              <h5 class="detail-features-heading">Security Capabilities &amp; Specifications:</h5>
-              <div class="detail-features-grid">
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Decoupled read-replica reporting warehouse</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Zero computational load on live transactional ERP</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Sub-second execution for multi-year accreditation queries</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Automated asynchronous CDC (Change Data Capture) sync</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Instant export for CBSE, ICSE, NAAC &amp; NEP 2020 reports</span>
-                </div>
-                <div class="detail-feature-card">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Isolated high-throughput query caching cluster</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="detail-panel-footer">
-              <div class="detail-footer-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Zero-Latency High-Capacity Analytics</span>
-              </div>
-              <a href="contact.html#demo" class="btn-detail-cta">
-                <span>Request Security Overview</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+            <div class="sec-edu-why"><strong>Why it matters:</strong> Principals and boards can pull multi-year reports anytime without slowing down teachers or fee counters.</div>
+            <div class="sec-edu-footer">
+              <div class="sec-edu-comp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Zero-Latency High-Capacity Analytics</span></div>
+              <a href="contact.html#demo" class="btn-detail-cta"><span>Request Security Overview</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></a>
             </div>
           </div>
 
         </div>
-
       </div>
-
     </div>
+
+    <script>
+      (function () {
+        var sec = document.getElementById('why-choose-us');
+        if (!sec) return;
+        var stageCard = sec.querySelector('.sec-edu-stage-card');
+        var tabs = Array.prototype.slice.call(sec.querySelectorAll('.sec-edu-tab'));
+        var scenes = Array.prototype.slice.call(sec.querySelectorAll('.sec-edu-scene'));
+        var panels = Array.prototype.slice.call(sec.querySelectorAll('.sec-edu-panel'));
+        var counter = document.getElementById('secEduCounter');
+        var prevBtn = document.getElementById('secEduPrev');
+        var nextBtn = document.getElementById('secEduNext');
+        var playBtn = document.getElementById('secEduPlay');
+
+        var cur = 0;
+        var playing = true;
+        var timer = null;
+        var stepTimers = [];
+        var touchPauseTimer = null;
+        var ioFired = false;
+
+        function clearStepTimers() {
+          stepTimers.forEach(clearTimeout);
+          stepTimers = [];
+        }
+
+        function syncSteps(panel) {
+          clearStepTimers();
+          var steps = Array.prototype.slice.call(panel.querySelectorAll('.sec-edu-step'));
+          steps.forEach(function (st, i) { st.classList.toggle('lit', i === 0); });
+          stepTimers.push(setTimeout(function () {
+            steps.forEach(function (st, i) { st.classList.toggle('lit', i === 1); });
+          }, 3000));
+          stepTimers.push(setTimeout(function () {
+            steps.forEach(function (st, i) { st.classList.toggle('lit', i === 2); });
+          }, 6000));
+        }
+
+        function setPlayUI() {
+          sec.classList.toggle('is-playing', playing);
+          sec.classList.toggle('is-paused', !playing);
+          if (!playBtn) return;
+          playBtn.setAttribute('aria-label', playing ? 'Pause auto-progression' : 'Play auto-progression');
+          playBtn.innerHTML = playing
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+        }
+
+        function scheduleNext() {
+          clearTimeout(timer);
+          if (!playing) return;
+          timer = setTimeout(function () { goTo((cur + 1) % tabs.length, false); }, 11000);
+        }
+
+        function goTo(idx, focusTab) {
+          cur = (idx + tabs.length) % tabs.length;
+          tabs.forEach(function (t, i) {
+            var active = i === cur;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            var prog = t.querySelector('.sec-edu-tab-prog');
+            if (prog) { prog.style.animation = 'none'; void prog.getBoundingClientRect(); prog.style.animation = ''; }
+            if (active && focusTab) t.focus();
+          });
+          scenes.forEach(function (sc, i) {
+            sc.classList.remove('active', 'run');
+            if (i === cur) {
+              sc.classList.add('active');
+              void sc.getBoundingClientRect();
+              sc.classList.add('run');
+            }
+          });
+          panels.forEach(function (p, i) {
+            var active = i === cur;
+            p.classList.toggle('active', active);
+            if (active) {
+              p.removeAttribute('inert');
+              syncSteps(p);
+            } else {
+              p.setAttribute('inert', '');
+            }
+          });
+          if (counter) counter.textContent = (cur + 1) + ' / ' + tabs.length;
+          if (playing && !document.hidden) sec.classList.remove('is-paused');
+          scheduleNext();
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { goTo(i, false); });
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1, true); }
+          });
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goTo(cur - 1, false); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goTo(cur + 1, false); });
+        if (playBtn) playBtn.addEventListener('click', function () {
+          playing = !playing;
+          setPlayUI();
+          if (playing) scheduleNext(); else clearTimeout(timer);
+        });
+
+        sec.addEventListener('mouseenter', function () { if (playing) { sec.classList.add('is-paused'); clearTimeout(timer); } });
+        sec.addEventListener('mouseleave', function () { if (playing) { sec.classList.remove('is-paused'); scheduleNext(); } });
+        sec.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible') && playing) { sec.classList.add('is-paused'); clearTimeout(timer); } });
+        sec.addEventListener('focusout', function () { if (playing) { sec.classList.remove('is-paused'); scheduleNext(); } });
+        sec.addEventListener('touchstart', function () {
+          if (!playing) return;
+          sec.classList.add('is-paused');
+          clearTimeout(timer);
+          clearTimeout(touchPauseTimer);
+          touchPauseTimer = setTimeout(function () {
+            if (playing) { sec.classList.remove('is-paused'); scheduleNext(); }
+          }, 15000);
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { sec.classList.add('is-paused'); clearTimeout(timer); }
+          else if (playing) { sec.classList.remove('is-paused'); scheduleNext(); }
+        });
+
+        function isInViewport(el) {
+          if (!el) return false;
+          var r = el.getBoundingClientRect();
+          return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+        }
+
+        if ('IntersectionObserver' in window && stageCard) {
+          new IntersectionObserver(function (entries) {
+            ioFired = true;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                if (playing) { sec.classList.remove('is-paused'); goTo(cur, false); }
+              } else {
+                sec.classList.add('is-paused');
+                clearTimeout(timer);
+              }
+            });
+          }, { threshold: 0.1 }).observe(stageCard);
+
+          setTimeout(function () {
+            if (!ioFired && isInViewport(stageCard)) {
+              if (playing) { sec.classList.remove('is-paused'); goTo(cur, false); }
+            }
+          }, 1500);
+        }
+
+        setPlayUI();
+        goTo(0, false);
+      })();
+    </script>
   </section>
 
   <!-- =========================================================================
@@ -1467,18 +1839,355 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
   <!-- =========================================================================
        SITE FOOTER (Unified Across All Pages)
        ========================================================================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top-grid">
-        <div>
-          <h4 class="footer-brand-title">EdyFi Education Systems</h4>
-          <p style="color:#A0A0AC; font-size:0.9rem; line-height:1.6; max-width:380px;">
-            The unified smart education management system connecting Pre-Schools, K-12 Schools, Colleges, Universities,
-            and Coaching Institutes across India and globally.
-          </p>
-        </div>
+  <footer class="site-footer" id="edyFooter"
+    style="background:linear-gradient(135deg,#080D1C 0%,#14234B 55%,#243C83 100%);color:#FFFFFF;position:relative;overflow:hidden;padding:52px 0 26px;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+    <style>
+      #edyFooter::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 36px 36px;
+        pointer-events: none
+      }
 
-        <div class="footer-col">
+      #edyFooter .ft-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1
+      }
+
+      #edyFooter .ft-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+      }
+
+      #edyFooter .ft-brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-logo {
+        width: 185px;
+        height: auto;
+        display: block;
+        object-fit: contain
+      }
+
+      #edyFooter .ft-div {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.22)
+      }
+
+      #edyFooter .ft-tag {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #B8BDC7;
+        max-width: 420px;
+        margin: 0
+      }
+
+      #edyFooter .ft-apps {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-app-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-app-btn:hover {
+        background: #4F72FF;
+        border-color: #4F72FF;
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-contact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 22px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+      }
+
+      #edyFooter .ft-loc {
+        flex: 1 1 460px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #E2E8F0
+      }
+
+      #edyFooter .ft-loc-col {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px
+      }
+
+      #edyFooter .ft-loc-col:first-child {
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        padding-right: 16px
+      }
+
+      #edyFooter .ft-loc-col svg {
+        color: #FFC262;
+        flex-shrink: 0;
+        margin-top: 2px
+      }
+
+      @media(max-width:640px) {
+        #edyFooter .ft-loc {
+          grid-template-columns: 1fr;
+          gap: 12px
+        }
+
+        #edyFooter .ft-loc-col:first-child {
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+          padding-right: 0;
+          padding-bottom: 12px
+        }
+      }
+
+      #edyFooter .ft-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-pill:hover {
+        border-color: #4F72FF;
+        background: rgba(79, 114, 255, 0.16);
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-loc svg,
+      #edyFooter .ft-pill svg {
+        color: #FFBD58;
+        flex-shrink: 0
+      }
+
+      #edyFooter .ft-cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 30px 0
+      }
+
+      #edyFooter .ft-col h5 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #FFBD58;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        margin: 0 0 14px
+      }
+
+      #edyFooter .ft-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px
+      }
+
+      #edyFooter .ft-col a {
+        position: relative;
+        display: inline-block;
+        color: #D0D6E2;
+        text-decoration: none;
+        font-size: 13.5px;
+        padding-bottom: 2px;
+        transition: color .2s
+      }
+
+      #edyFooter .ft-col a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1.5px;
+        background: #4F72FF;
+        transition: width .25s ease
+      }
+
+      #edyFooter .ft-col a:hover {
+        color: #FFFFFF
+      }
+
+      #edyFooter .ft-col a:hover::after {
+        width: 100%
+      }
+
+      #edyFooter .ft-soc {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-soc a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: grid;
+        place-items: center;
+        color: #FFFFFF;
+        text-decoration: none;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-soc a:hover {
+        background: #4F72FF;
+        border-color: #4F72FF;
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-bot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12.5px;
+        color: #9CA3AF
+      }
+
+      #edyFooter .ft-legal {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-legal a {
+        color: #9CA3AF;
+        text-decoration: none
+      }
+
+      #edyFooter .ft-legal a:hover {
+        color: #FFFFFF
+      }
+
+      @media(max-width:960px) {
+        #edyFooter .ft-cols {
+          grid-template-columns: repeat(2, 1fr)
+        }
+      }
+
+      @media(max-width:560px) {
+        #edyFooter .ft-cols {
+          grid-template-columns: 1fr
+        }
+
+        #edyFooter .ft-div {
+          display: none
+        }
+      }
+    </style>
+    <div class="ft-wrap">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="assets/edyfi-logo-footer.png" alt="EdyFi" class="ft-logo">
+          <span class="ft-div" aria-hidden="true"></span>
+          <p class="ft-tag">The unified smart education management system connecting Pre-Schools, K-12 Schools,
+            Colleges, Universities, and Coaching Institutes across India and globally.</p>
+        </div>
+        <div class="ft-apps">
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+            </svg><span>iOS App</span></a>
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z" />
+            </svg><span>Android App</span></a>
+        </div>
+      </div>
+      <div class="ft-contact">
+        <div class="ft-loc">
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Head Office</strong>Third Floor, Incb
+              Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha – 751029.</div>
+          </div>
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Operational Office</strong>O-HUB,
+              Chandaka Industrial Estate, Bhubaneswar, Odisha – 751024.</div>
+          </div>
+        </div>
+        <a href="tel:+919090301055" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg><span>+91-9090301055</span></a>
+        <a href="mailto:care@edyfi.in" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg><span>care@edyfi.in</span></a>
+        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="ft-pill"><svg width="16" height="16"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg><span>WhatsApp Us</span></a>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
           <h5>Institutions</h5>
           <ul>
             <li><a href="features.html#preschool">Pre &amp; Play Schools</a></li>
@@ -1487,45 +2196,64 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
             <li><a href="features.html#coaching">Coaching Centers</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h5>Services &amp; Modules</h5>
+        <div class="ft-col">
+          <h5>35+ Modules</h5>
           <ul>
-            <li><a href="services.html#services-overview">Free Institutional Website</a></li>
-            <li><a href="services.html#onboarding-journey">Onboarding Journey</a></li>
-            <li><a href="services.html#training">Staff Training Sessions</a></li>
-            <li><a href="features.html">35+ Integrated Modules</a></li>
-            <li><a href="features.html">View All 35 Modules &rarr;</a></li>
+            <li><a href="features.html">Student Management</a></li>
+            <li><a href="#modules-overview">AI Timetable Generator</a></li>
+            <li><a href="#modules-overview">Live GPS Bus Tracker</a></li>
+            <li><a href="#modules-overview">360° NEP Holistic Reports</a></li>
+            <li><a href="#modules-overview">View All 35 Modules →</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
+        <div class="ft-col">
           <h5>Connect</h5>
           <ul>
             <li><a href="contact.html">Contact Support</a></li>
             <li><a href="contact.html#demo">Book a Live Demo</a></li>
-            <li><a href="#register">Register Institution</a></li>
+            <li><a href="register.html">Register Institution</a></li>
             <li><a href="privacy.html">Privacy &amp; Security</a></li>
           </ul>
         </div>
+        <div class="ft-col">
+          <h5>Follow Us</h5>
+          <div class="ft-soc">
+            <a href="#edyFooter" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#14234B" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg></a>
+          </div>
+        </div>
       </div>
-
-        <div class="footer-direct-contact" style="max-width:1200px;margin:20px auto 0;padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;line-height:1.55">
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">DIRECT INSTITUTIONAL HELPLINE</div><a href="tel:+919090301055" style="color:inherit;font-weight:700;text-decoration:none">+91-9090301055</a></div>
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">EMAIL INQUIRIES</div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=care@edyfi.in" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;font-variant-ligatures:none;font-feature-settings:'liga' 0">care@edyfi.in</a></div>
-    <div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px">CAMPUS HEADQUARTERS</div><div><strong>Head Office:</strong> Third Floor, Incb Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha 751029<span style="display:block;height:8px"></span><strong>Operational Office (Odisha):</strong> O-HUB, Chandaka Industrial Estate, Bhubaneswar, Odisha, 751024</div></div>
-  </div>
-  <div class="footer-bottom-row">
-        <div>&copy; 2026&copy; <a href="https://www.edyfi.in/" target="_blank" rel="noopener noreferrer">EdyFi</a>. All Rights Reserved <a href="https://infophy.com/" target="_blank" rel="noopener noreferrer">Infophy Technologies Private Limited</a></div>
-        <div style="display:flex; gap:1.5rem;">
-          <a href="privacy.html" style="color:inherit; text-decoration:none;">Privacy Policy</a>
-          <a href="terms.html" style="color:inherit; text-decoration:none;">Terms &amp; Conditions</a>
-          <a href="#" style="color:inherit; text-decoration:none;">ISO 27001 Certified</a>
+      <div class="ft-bot">
+        <span>© 2026 EdyFi. All Rights Reserved. Infophy Technologies Private Limited.</span>
+        <div class="ft-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a>
         </div>
       </div>
     </div>
-  
-</footer>
+  </footer>
 
   <!-- =========================================================================
        REGISTRATION FORM MODAL (Create School)
@@ -1753,6 +2481,26 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
 })();
 </script>
   <script src="js/navbar.js" defer></script>
+  <script>
+    (function(){
+      var sec = document.getElementById('customization');
+      if (!sec) return;
+      var items = sec.querySelectorAll('.custom-feature-item');
+      var rows = sec.querySelectorAll('.mockup-item-row');
+      function setActive(idx) {
+        items.forEach(function(el, i){ el.classList.toggle('is-active', i === idx); });
+        if (rows.length) {
+          var rIdx = idx % rows.length;
+          rows.forEach(function(r, i){ r.classList.toggle('is-active', i === rIdx); });
+        }
+      }
+      items.forEach(function(el, i){
+        el.addEventListener('click', function(){ setActive(i); });
+        el.addEventListener('mouseenter', function(){ setActive(i); });
+      });
+      setActive(0);
+    })();
+  </script>
 </body>
 
 </html>

@@ -65,7 +65,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
         <ul class="nav-menu">
           <!-- Services Dropdown with Portals Option -->
                     <li class="nav-item-dropdown">
-            <a href="services.html" class="nav-link active">
+            <a href="services.html" class="nav-link">
               Services
               <svg class="nav-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </a>
@@ -137,7 +137,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
             </div>
           </li>
           <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-          <li><a href="faqs.html" class="nav-link">FAQs</a></li>
+          <li><a href="faqs.html" class="nav-link active">FAQs</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -191,19 +191,415 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
       </div></div>
   </header>
 <main class="wrap">
-  <header class="head">
-    <h1>Frequently asked questions</h1>
-    <p class="lead">Quick answers about registering, pricing, modules and support for your school or college.</p>
-  </header>
+  <section class="faq-hero-marquee" id="faqHeroMarquee" aria-label="EdyFi Help Centre">
+    <style>
+      main.wrap { padding-top: 0 !important; }
+      .faq-hero-marquee {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-top: 88px;
+        height: calc(100dvh - 88px);
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0 18px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .faq-hero-marquee::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 22% 35%, rgba(79, 114, 255, 0.07), transparent 42%),
+          radial-gradient(circle at 78% 55%, rgba(255, 189, 88, 0.1), transparent 45%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .faq-mq-row {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        margin: 8px 0;
+      }
+      .faq-mq-track {
+        display: flex;
+        gap: 12px;
+        width: max-content;
+        will-change: transform;
+      }
+      .faq-mq-track.rtl { animation: faqMqRtl 42s linear infinite; }
+      .faq-mq-track.ltr { animation: faqMqLtr 46s linear infinite; }
+      .faq-mq-row:hover .faq-mq-track,
+      .faq-hero-marquee.is-paused .faq-mq-track { animation-play-state: paused; }
+      @keyframes faqMqRtl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @keyframes faqMqLtr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-  <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search questions" aria-label="Search questions">
-  </div>
+      .faq-mq-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(79, 114, 255, 0.16);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        color: #1e293b;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+      .faq-mq-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #FFBD58;
+        flex-shrink: 0;
+      }
+      .faq-mq-pill:hover {
+        border-color: #4F72FF;
+        color: #4F72FF;
+        transform: translateY(-1px);
+      }
 
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-  <div id="list"></div>
-  <p class="empty" id="empty" hidden>No matching questions. Try another word.</p>
+      .faq-hero-center {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 820px;
+        margin: auto 0;
+        padding: 12px 20px;
+      }
+      .faq-hero-eyebrow {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #4F72FF;
+        background: rgba(79, 114, 255, 0.1);
+        padding: 5px 14px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .faq-hero-title {
+        margin: 0 0 12px;
+        font-size: clamp(34px, 4.5vw, 58px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: #0f172a;
+      }
+      .faq-hero-title .hl { display: block; color: #4F72FF; }
+      .faq-hero-desc {
+        margin: 0 auto 22px;
+        font-size: clamp(15px, 1.3vw, 17px);
+        line-height: 1.55;
+        color: #475569;
+        max-width: 58ch;
+      }
+      .faq-search-wrap { position: relative; max-width: 720px; width: 100%; margin: 0 auto; }
+      .faq-hero-marquee .search {
+        margin: 0;
+        padding: 4px 8px;
+        background: #ffffff;
+        border: 1.5px solid rgba(79, 114, 255, 0.22);
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(79, 114, 255, 0.08);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .faq-hero-marquee .search:focus-within {
+        border-color: #4F72FF;
+        box-shadow: 0 12px 32px rgba(79, 114, 255, 0.16);
+      }
+      .faq-suggestions {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        text-align: left;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 14px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+        z-index: 30;
+        max-height: 230px;
+        overflow-y: auto;
+        display: none;
+      }
+      .faq-suggestions.open { display: block; }
+      .faq-sugg-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px 14px;
+        border: 0;
+        background: transparent;
+        font-size: 13.5px;
+        color: #1e293b;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+      }
+      .faq-sugg-item:last-child { border-bottom: 0; }
+      .faq-sugg-item:hover { background: rgba(79, 114, 255, 0.07); color: #4F72FF; }
+
+      @media (max-width: 768px) {
+        .faq-hero-marquee { height: auto; min-height: auto; padding: 24px 0 18px; }
+      }
+      .faq-content-section {
+        max-width: 840px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 36px 20px 56px;
+        text-align: left;
+      }
+      .faq-content-section .chips {
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .faq-content-section #list {
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      @keyframes faqRevealUp {
+        from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      }
+      .faq-content-section.in-view .chips {
+        animation: faqRevealUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      body.js-faq-anim .faq-content-section #list > * {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(4px);
+        transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--faq-i, 0) * 120ms);
+      }
+      body.js-faq-anim .faq-content-section #list > *.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .faq-mq-track.rtl, .faq-mq-track.ltr { animation: none; }
+        .faq-content-section.in-view .chips { animation: none; }
+        body.js-faq-anim .faq-content-section #list > * { opacity: 1; transform: none; filter: none; transition: none; }
+      }
+    </style>
+
+    <!-- Top Marquee (Right to Left) -->
+    <div class="faq-mq-row" aria-label="Popular FAQ questions">
+      <div class="faq-mq-track rtl" id="faqMqTop"></div>
+    </div>
+
+    <!-- Central Hero Content -->
+    <div class="faq-hero-center">
+      <span class="faq-hero-eyebrow">EDYFI HELP CENTRE</span>
+      <h1 class="faq-hero-title">
+        Every Question. <span class="hl">One Place for Answers.</span>
+      </h1>
+      <p class="faq-hero-desc">
+        Discover everything you need to know about EdyFi, from getting started to managing your institution.
+      </p>
+
+      <div class="faq-search-wrap">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search questions about admissions, fees, modules..." aria-label="Search questions" autocomplete="off">
+        </div>
+        <div class="faq-suggestions" id="faqSuggestions" role="listbox" aria-label="Suggested questions"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Marquee (Left to Right) -->
+    <div class="faq-mq-row" aria-label="More FAQ questions">
+      <div class="faq-mq-track ltr" id="faqMqBottom"></div>
+    </div>
+
+    <script>
+      (function () {
+        var hero = document.getElementById('faqHeroMarquee');
+        var input = document.getElementById('q');
+        var suggBox = document.getElementById('faqSuggestions');
+        var topTrack = document.getElementById('faqMqTop');
+        var botTrack = document.getElementById('faqMqBottom');
+        if (!input) return;
+
+        var placeholders = [
+          'Search questions about admissions, fees, modules...',
+          'Try "How do I register my school?"',
+          'Try "Automated fee reminders"',
+          'Try "35+ campus modules"'
+        ];
+        var pIdx = 0;
+        setInterval(function () {
+          if (document.activeElement === input || input.value) return;
+          pIdx = (pIdx + 1) % placeholders.length;
+          input.setAttribute('placeholder', placeholders[pIdx]);
+        }, 3200);
+
+        function buildMarquee() {
+          if (!topTrack || !botTrack || topTrack.children.length > 0) return;
+          var listEl = document.getElementById('list');
+          if (!listEl) return;
+          var items = Array.prototype.slice.call(listEl.querySelectorAll('summary, .faq-q, h3, button'));
+          var texts = items.map(function (el) { return el.textContent.trim(); }).filter(function (t) { return t.length > 10; });
+          if (!texts.length) return;
+          var half = Math.ceil(texts.length / 2);
+          var row1 = texts.slice(0, half);
+          var row2 = texts.slice(half);
+          if (!row2.length) row2 = row1;
+
+          function makePills(arr) {
+            return arr.concat(arr).map(function (t) {
+              return '<button type="button" class="faq-mq-pill">' + t.replace(/</g, '&lt;') + '</button>';
+            }).join('');
+          }
+          topTrack.innerHTML = makePills(row1);
+          botTrack.innerHTML = makePills(row2);
+        }
+
+        var listObserverTarget = document.getElementById('list');
+        if (listObserverTarget && 'MutationObserver' in window) {
+          new MutationObserver(buildMarquee).observe(listObserverTarget, { childList: true, subtree: true });
+        }
+
+        function openFaqByText(txt) {
+          var items = Array.prototype.slice.call(document.querySelectorAll('#list details, #list .faq-item'));
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].textContent.indexOf(txt) !== -1) {
+              if (items[i].tagName === 'DETAILS') items[i].open = true;
+              else items[i].classList.add('open');
+              items[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+          }
+        }
+
+        if (hero) {
+          hero.addEventListener('click', function (e) {
+            var pill = e.target.closest('.faq-mq-pill');
+            if (pill) openFaqByText(pill.textContent);
+          });
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                hero.classList.toggle('is-paused', !entry.isIntersecting);
+              });
+            }, { threshold: 0.1 }).observe(hero);
+          }
+        }
+
+        function updateSuggestions() {
+          if (!suggBox) return;
+          var val = input.value.trim().toLowerCase();
+          if (!val) { suggBox.classList.remove('open'); suggBox.innerHTML = ''; return; }
+          var items = Array.prototype.slice.call(document.querySelectorAll('#list summary, #list .faq-q, #list h3'));
+          var matches = [];
+          items.forEach(function (el) {
+            var txt = el.textContent.trim();
+            if (txt.toLowerCase().indexOf(val) !== -1 && matches.length < 5) matches.push(txt);
+          });
+          if (!matches.length) { suggBox.classList.remove('open'); suggBox.innerHTML = ''; return; }
+          suggBox.innerHTML = matches.map(function (m) {
+            return '<button type="button" class="faq-sugg-item">' + m.replace(/</g, '&lt;') + '</button>';
+          }).join('');
+          suggBox.classList.add('open');
+        }
+
+        input.addEventListener('input', updateSuggestions);
+        if (suggBox) {
+          suggBox.addEventListener('click', function (e) {
+            var btn = e.target.closest('.faq-sugg-item');
+            if (!btn) return;
+            input.value = btn.textContent;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            suggBox.classList.remove('open');
+            openFaqByText(btn.textContent);
+          });
+          document.addEventListener('click', function (e) {
+            if (!e.target.closest('.faq-search-wrap')) suggBox.classList.remove('open');
+          });
+        }
+
+        function applyStagger() {
+          var listEl = document.getElementById('list');
+          if (!listEl) return;
+          Array.prototype.forEach.call(listEl.children, function (child, idx) {
+            child.style.setProperty('--faq-i', Math.min(idx, 12));
+          });
+        }
+
+        function initScrollAnim() {
+          var contentSec = document.getElementById('faqContentSection');
+          var listEl = document.getElementById('list');
+          var cardObserver = null;
+
+          if ('IntersectionObserver' in window && listEl) {
+            document.body.classList.add('js-faq-anim');
+            cardObserver = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                entry.target.classList.toggle('is-visible', entry.isIntersecting);
+              });
+            }, { threshold: 0.08 });
+          }
+
+          function observeFaqCards() {
+            if (!listEl || !cardObserver) return;
+            cardObserver.disconnect();
+            Array.prototype.forEach.call(listEl.children, function (card, idx) {
+              card.style.setProperty('--faq-i', Math.min(idx, 10));
+              card.classList.remove('is-visible');
+              cardObserver.observe(card);
+            });
+          }
+
+          if (listEl && 'MutationObserver' in window) {
+            new MutationObserver(observeFaqCards).observe(listEl, { childList: true });
+          }
+
+          function checkContentReveal() {
+            if (!contentSec) return;
+            var r = contentSec.getBoundingClientRect();
+            var visible = r.top < (window.innerHeight || document.documentElement.clientHeight) * 0.95 && r.bottom > 0;
+            contentSec.classList.toggle('in-view', visible);
+          }
+          if (contentSec) {
+            window.addEventListener('scroll', checkContentReveal, { passive: true });
+            setTimeout(function () { checkContentReveal(); observeFaqCards(); }, 100);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () { setTimeout(buildMarquee, 50); initScrollAnim(); });
+        } else {
+          setTimeout(buildMarquee, 50); initScrollAnim();
+        }
+      })();
+    </script>
+  </section>
+
+  <section class="faq-content-section" id="faqContentSection" aria-label="FAQ Categories and Questions">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>No matching questions. Try another word.</p>
+  </section>
 
 </main>
 
@@ -315,5 +711,420 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-inde
 </script>
 <script src="js/main.js"></script>
   <script src="js/navbar.js" defer></script>
+<footer class="site-footer" id="edyFooter"
+    style="background:linear-gradient(135deg,#080D1C 0%,#14234B 55%,#243C83 100%);color:#FFFFFF;position:relative;overflow:hidden;padding:52px 0 26px;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+    <style>
+      #edyFooter::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 36px 36px;
+        pointer-events: none
+      }
+
+      #edyFooter .ft-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1
+      }
+
+      #edyFooter .ft-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+      }
+
+      #edyFooter .ft-brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-logo {
+        width: 185px;
+        height: auto;
+        display: block;
+        object-fit: contain
+      }
+
+      #edyFooter .ft-div {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.22)
+      }
+
+      #edyFooter .ft-tag {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #B8BDC7;
+        max-width: 420px;
+        margin: 0
+      }
+
+      #edyFooter .ft-apps {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-app-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-app-btn:hover {
+        background: #4F72FF;
+        border-color: #4F72FF;
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-contact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 22px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+      }
+
+      #edyFooter .ft-loc {
+        flex: 1 1 460px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #E2E8F0
+      }
+
+      #edyFooter .ft-loc-col {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px
+      }
+
+      #edyFooter .ft-loc-col:first-child {
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        padding-right: 16px
+      }
+
+      #edyFooter .ft-loc-col svg {
+        color: #FFC262;
+        flex-shrink: 0;
+        margin-top: 2px
+      }
+
+      @media(max-width:640px) {
+        #edyFooter .ft-loc {
+          grid-template-columns: 1fr;
+          gap: 12px
+        }
+
+        #edyFooter .ft-loc-col:first-child {
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+          padding-right: 0;
+          padding-bottom: 12px
+        }
+      }
+
+      #edyFooter .ft-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-pill:hover {
+        border-color: #4F72FF;
+        background: rgba(79, 114, 255, 0.16);
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-loc svg,
+      #edyFooter .ft-pill svg {
+        color: #FFBD58;
+        flex-shrink: 0
+      }
+
+      #edyFooter .ft-cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 30px 0
+      }
+
+      #edyFooter .ft-col h5 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #FFBD58;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        margin: 0 0 14px
+      }
+
+      #edyFooter .ft-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px
+      }
+
+      #edyFooter .ft-col a {
+        position: relative;
+        display: inline-block;
+        color: #D0D6E2;
+        text-decoration: none;
+        font-size: 13.5px;
+        padding-bottom: 2px;
+        transition: color .2s
+      }
+
+      #edyFooter .ft-col a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1.5px;
+        background: #4F72FF;
+        transition: width .25s ease
+      }
+
+      #edyFooter .ft-col a:hover {
+        color: #FFFFFF
+      }
+
+      #edyFooter .ft-col a:hover::after {
+        width: 100%
+      }
+
+      #edyFooter .ft-soc {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-soc a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: grid;
+        place-items: center;
+        color: #FFFFFF;
+        text-decoration: none;
+        transition: all .2s
+      }
+
+      #edyFooter .ft-soc a:hover {
+        background: #4F72FF;
+        border-color: #4F72FF;
+        transform: translateY(-2px)
+      }
+
+      #edyFooter .ft-bot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12.5px;
+        color: #9CA3AF
+      }
+
+      #edyFooter .ft-legal {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap
+      }
+
+      #edyFooter .ft-legal a {
+        color: #9CA3AF;
+        text-decoration: none
+      }
+
+      #edyFooter .ft-legal a:hover {
+        color: #FFFFFF
+      }
+
+      @media(max-width:960px) {
+        #edyFooter .ft-cols {
+          grid-template-columns: repeat(2, 1fr)
+        }
+      }
+
+      @media(max-width:560px) {
+        #edyFooter .ft-cols {
+          grid-template-columns: 1fr
+        }
+
+        #edyFooter .ft-div {
+          display: none
+        }
+      }
+    </style>
+    <div class="ft-wrap">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="assets/edyfi-logo-footer.png" alt="EdyFi" class="ft-logo">
+          <span class="ft-div" aria-hidden="true"></span>
+          <p class="ft-tag">The unified smart education management system connecting Pre-Schools, K-12 Schools,
+            Colleges, Universities, and Coaching Institutes across India and globally.</p>
+        </div>
+        <div class="ft-apps">
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+            </svg><span>iOS App</span></a>
+          <a href="#portals-ecosystem" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z" />
+            </svg><span>Android App</span></a>
+        </div>
+      </div>
+      <div class="ft-contact">
+        <div class="ft-loc">
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Head Office</strong>Third Floor, Incb
+              Arena 3, STPI ELITE BUILDING, Gothapatna, Odisha – 751029.</div>
+          </div>
+          <div class="ft-loc-col">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div><strong style="color:#FFC262;display:block;margin-bottom:2px">Operational Office</strong>O-HUB,
+              Chandaka Industrial Estate, Bhubaneswar, Odisha – 751024.</div>
+          </div>
+        </div>
+        <a href="tel:+919090301055" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg><span>+91-9090301055</span></a>
+        <a href="mailto:care@edyfi.in" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg><span>care@edyfi.in</span></a>
+        <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="ft-pill"><svg width="16" height="16"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg><span>WhatsApp Us</span></a>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h5>Institutions</h5>
+          <ul>
+            <li><a href="features.html#preschool">Pre &amp; Play Schools</a></li>
+            <li><a href="features.html#school">K-12 Schools</a></li>
+            <li><a href="features.html#college">Colleges &amp; Universities</a></li>
+            <li><a href="features.html#coaching">Coaching Centers</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h5>35+ Modules</h5>
+          <ul>
+            <li><a href="features.html">Student Management</a></li>
+            <li><a href="#modules-overview">AI Timetable Generator</a></li>
+            <li><a href="#modules-overview">Live GPS Bus Tracker</a></li>
+            <li><a href="#modules-overview">360° NEP Holistic Reports</a></li>
+            <li><a href="#modules-overview">View All 35 Modules →</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="contact.html#demo">Book a Live Demo</a></li>
+            <li><a href="register.html">Register Institution</a></li>
+            <li><a href="privacy.html">Privacy &amp; Security</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h5>Follow Us</h5>
+          <div class="ft-soc">
+            <a href="#edyFooter" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#14234B" />
+              </svg></a>
+            <a href="#edyFooter" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-bot">
+        <span>© 2026 EdyFi. All Rights Reserved. Infophy Technologies Private Limited.</span>
+        <div class="ft-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

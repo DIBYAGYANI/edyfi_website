@@ -1,27 +1,21 @@
-/* Shared Liquid Glass + Magnetic Navigation (All Pages) */
+/* Minimal Apple-Inspired Solid Sticky Navbar (Zero-Lag, All Pages) */
 #navbarWrap {
   position: fixed;
-  top: 14px;
-  left: 0;
+  top: 0;
+  left: 0 !important;
   right: 0;
-  margin-inline: auto;
-  width: 90%;
-  max-width: 1440px;
+  transform: translateY(0);
+  transition: transform 0.25s ease;
+  width: 100%;
+  max-width: 100%;
   height: 68px;
   padding: 0;
-  transform: translateY(0);
-  border-radius: 50px;
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 14px 36px rgba(11, 18, 48, 0.10);
+  margin: 0;
+  border-radius: 0;
+  background: #FCFBF9;
+  border-bottom: 1px solid #E5E7EB;
+  box-shadow: 0 4px 16px rgba(11, 18, 48, 0.05);
   z-index: 9999;
-  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
-}
-
-#navbarWrap.scrolled {
-  background: rgba(255, 255, 255, 0.78);
 }
 
 #navbarWrap .navbar-container {
@@ -30,66 +24,110 @@
   align-items: center;
   gap: clamp(8px, 1.2vw, 16px);
   width: 100%;
-  max-width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
   height: 68px;
-  padding: 0 clamp(14px, 1.8vw, 24px);
+  padding: 0 clamp(16px, 2vw, 24px);
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 
 #navbarWrap .nav-menu {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(2px, 0.5vw, 6px);
+  gap: clamp(4px, 0.8vw, 12px);
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-#navbarWrap .nav-pill-indicator {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 0;
-  height: 36px;
-  transform: translateY(-50%);
-  border-radius: 50px;
-  background: rgba(79, 114, 255, 0.14);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 0;
-  transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
 #navbarWrap .nav-link {
-  position: relative;
-  z-index: 1;
-  padding: 7px clamp(8px, 1vw, 14px);
+  padding: 7px 14px;
   border-radius: 50px;
   white-space: nowrap;
-  transition: color 0.2s ease;
+  color: #0B1230;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 #navbarWrap .nav-link::after {
   display: none;
 }
 
-#navbarWrap .nav-link:hover,
-#navbarWrap .nav-link.active {
+#navbarWrap .nav-link:hover {
+  background: rgba(79, 114, 255, 0.1);
   color: #4F72FF;
 }
 
-#navbarWrap .nav-dropdown-menu,
+#navbarWrap .nav-link.active {
+  background: rgba(255, 189, 88, 0.18);
+  color: #0B1230;
+  border: 1px solid rgba(255, 189, 88, 0.45);
+}
+
+#navbarWrap .nav-item-dropdown {
+  position: relative;
+}
+
+#navbarWrap .nav-dropdown-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(210px, 1fr));
+  gap: 6px;
+  padding: 12px;
+  width: max-content;
+  max-width: 520px;
+  max-height: calc(100svh - 90px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(11, 18, 48, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+#navbarWrap .nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+#navbarWrap .nav-item-dropdown.dd-open > .nav-dropdown-menu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+#navbarWrap .nav-caret {
+  transition: transform 0.18s ease;
+}
+
+#navbarWrap .nav-item-dropdown.dd-open > .nav-link .nav-caret {
+  transform: rotate(180deg);
+}
+
+#navbarWrap .nav-dropdown-item {
+  border-radius: 10px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+#navbarWrap .nav-dropdown-item:hover {
+  background: rgba(79, 114, 255, 0.08);
+  color: #4F72FF;
+}
+
 #navbarWrap .lang-dropdown {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 18px;
-  box-shadow: 0 18px 42px rgba(11, 18, 48, 0.14);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(11, 18, 48, 0.1);
 }
 
 #navbarWrap a[href*="login"] {
@@ -97,49 +135,36 @@
   border: 1.5px solid #4F72FF;
   border-radius: 50px;
   color: #4F72FF;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 #navbarWrap a[href*="register"] {
-  position: relative;
-  overflow: hidden;
   border-radius: 50px;
-  background: linear-gradient(135deg, #4F72FF, #3B5BF5);
-  box-shadow: 0 8px 22px rgba(79, 114, 255, 0.32);
+  background: #4F72FF;
+  color: #FFFFFF;
+  transition: background 0.18s ease;
 }
 
-#navbarWrap a[href*="register"]::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
-  transform: skewX(-18deg);
-  animation: navShine 3.6s ease-in-out infinite;
-  pointer-events: none;
+#navbarWrap a[href*="register"]:hover {
+  background: #3B5BF5;
 }
 
-@keyframes navShine {
-  0% { left: -120%; }
-  55%, 100% { left: 140%; }
+/* Shared Floating Contact Widget (#edyFab) */
+#edyFab{position:fixed;right:24px;bottom:24px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#edyFab .fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1),visibility .25s ease}
+#edyFab.open .fab-menu{pointer-events:auto;visibility:visible;opacity:1;transform:none}
+#edyFab .fab-item{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+#edyFab .fab-lbl{background:rgba(11,18,48,0.88);backdrop-filter:blur(10px);color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 16px rgba(11,18,48,0.18)}
+#edyFab .fab-ico{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;color:#FFFFFF;box-shadow:0 8px 20px rgba(11,18,48,0.2);transition:transform .2s ease}
+#edyFab .fab-item:hover .fab-ico{transform:scale(1.1)}
+#edyFab .fab-main{width:52px;height:52px;border-radius:50%;border:0;background:#4F72FF;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(79,114,255,0.42);transition:transform .25s ease,background .2s ease}
+#edyFab.open .fab-main{transform:rotate(45deg);background:#0B1230}
+
+/* Fit #hero within 100dvh minus 68px sticky navbar on desktop */
+@media (min-width: 901px) {
+  #hero { min-height: calc(100dvh - 68px) !important; }
+  #hero .hv { padding-top: clamp(16px, 3dvh, 32px) !important; padding-bottom: clamp(12px, 2dvh, 24px) !important; }
 }
 
-/* Smooth Apple-Inspired Page Transitions (Navbar Stays Stable) */
-@keyframes edyPageIn {
-  from { opacity: 0; filter: blur(4px); }
-  to { opacity: 1; filter: none; }
-}
-body > main,
-body > section {
-  animation: edyPageIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-body.edy-leaving > *:not(#navbarWrap):not(#edyFab) {
-  opacity: 0;
-  filter: blur(4px);
-  transition: opacity 0.28s ease, filter 0.28s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  body > main, body > section { animation: none; }
-  body.edy-leaving > *:not(#navbarWrap):not(#edyFab) { transition: none; }
-}
+/* Scroll-Down Hide / Scroll-Up Reveal */
+#navbarWrap.nav-hide { transform: translateY(-100%); }
