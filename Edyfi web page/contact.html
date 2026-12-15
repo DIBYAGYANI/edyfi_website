@@ -180,6 +180,81 @@
        2. DEDICATED CONTACT & CAMPUS DEMO SECTION
        ========================================================================= -->
   <main class="contact-section contact-page-main" id="contact">
+    <style id="contact-gradient-mesh">
+      #contact.contact-page-main {
+        position: relative;
+        background-color: #FAF8F2 !important;
+        background-image:
+          radial-gradient(56% 52% at 14% 18%, rgba(185, 198, 238, 0.72), transparent 65%),
+          radial-gradient(52% 48% at 86% 16%, rgba(234, 205, 165, 0.58), transparent 64%),
+          radial-gradient(54% 50% at 82% 84%, rgba(217, 222, 238, 0.75), transparent 66%),
+          radial-gradient(50% 46% at 16% 86%, rgba(228, 232, 245, 0.8), transparent 66%),
+          linear-gradient(135deg, #E4E8F5 0%, #FAF8F2 50%, #D9DEEE 100%) !important;
+        background-size: 140% 140% !important;
+        animation: contactMesh 22s ease-in-out infinite alternate;
+        color: #19234D;
+      }
+      @keyframes contactMesh {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 100% 100%; }
+      }
+      #contact .contact-form-box,
+      #contact .contact-form-card {
+        background: #FFFFFF !important;
+        border: 1px solid rgba(79, 114, 255, 0.16) !important;
+        border-radius: 22px !important;
+        box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08) !important;
+        animation: contactFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #contact .contact-info-col,
+      #contact .contact-left {
+        animation: contactFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes contactFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      #contact svg {
+        color: #4F72FF;
+        transition: transform 0.25s ease, color 0.25s ease;
+      }
+      #contact a:hover svg,
+      #contact .contact-item:hover svg {
+        color: #FFBD58;
+        transform: scale(1.1);
+      }
+      #contact input,
+      #contact select,
+      #contact textarea {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      }
+      #contact input:focus,
+      #contact select:focus,
+      #contact textarea:focus {
+        border-color: #4F72FF !important;
+        box-shadow: 0 0 0 4px rgba(79, 114, 255, 0.14) !important;
+        outline: none !important;
+      }
+      #contact .btn-submit-demo {
+        position: relative;
+        overflow: hidden;
+        background: #4F72FF !important;
+        color: #FFFFFF !important;
+        border-color: #4F72FF !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+      }
+      #contact .btn-submit-demo:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(79, 114, 255, 0.28) !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #contact.contact-page-main,
+        #contact .contact-form-box,
+        #contact .contact-form-card,
+        #contact .contact-info-col,
+        #contact .contact-left { animation: none; }
+      }
+    </style>
     <div class="container">
       <div class="contact-split-grid">
 

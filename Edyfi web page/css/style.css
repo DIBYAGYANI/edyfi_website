@@ -327,8 +327,8 @@ body {
 .hero-split-section {
   position: relative;
   width: 100%;
-  min-height: calc(100vh - 80px);
-  padding: 6.5rem 0 3.5rem;
+  min-height: 100dvh;
+  padding: 96px 0 28px;
   box-sizing: border-box;
   background-color: #FFFFFF;
   background-image:
@@ -400,7 +400,7 @@ body {
   font-size: clamp(0.925rem, 1.05vw, 1rem);
   color: var(--text-onyx-muted);
   line-height: 1.68;
-  margin-bottom: 2.25rem;
+  margin-bottom: 28px;
   font-weight: 500;
   max-width: 620px;
   animation: heroLeftToRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;

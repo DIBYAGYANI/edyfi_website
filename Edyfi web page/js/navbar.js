@@ -44,13 +44,6 @@
           }
         });
       }
-      dd.addEventListener('mouseenter', function () {
-        clearTimeout(ddTimer);
-        setOpen(dd);
-      });
-      dd.addEventListener('mouseleave', function () {
-        ddTimer = setTimeout(function () { setOpen(null); }, 180);
-      });
       dd.addEventListener('focusout', function () {
         setTimeout(function () {
           if (!dd.contains(document.activeElement) && openMenu === dd) setOpen(null);
@@ -59,11 +52,6 @@
       dd.querySelectorAll('.nav-dropdown-item').forEach(function (item) {
         item.addEventListener('click', function () { setOpen(null); });
       });
-    });
-
-    // Hovering a plain link closes any open dropdown
-    menu.querySelectorAll('li:not(.nav-item-dropdown) .nav-link').forEach(function (plain) {
-      plain.addEventListener('mouseenter', function () { clearTimeout(ddTimer); setOpen(null); });
     });
 
     document.addEventListener('click', function (e) {
@@ -77,6 +65,32 @@
         if (trig) trig.focus();
       }
     });
+
+    // Language dropdown hover + 250ms delay + click/Escape
+    var langWrap = document.querySelector('#navbarWrap .language-selector');
+    if (langWrap) {
+      var langTimer = null;
+      var langBtn = langWrap.querySelector('.lang-btn, button, a');
+      langWrap.addEventListener('mouseenter', function () {
+        clearTimeout(langTimer);
+        langWrap.classList.add('dd-open');
+      });
+      langWrap.addEventListener('mouseleave', function () {
+        langTimer = setTimeout(function () { langWrap.classList.remove('dd-open'); }, 250);
+      });
+      if (langBtn) {
+        langBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          langWrap.classList.toggle('dd-open');
+        });
+      }
+      document.addEventListener('click', function (e) {
+        if (!langWrap.contains(e.target)) langWrap.classList.remove('dd-open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') langWrap.classList.remove('dd-open');
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
