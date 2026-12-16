@@ -144,6 +144,43 @@
   border-radius: 10px;
   transition: background 0.18s ease, color 0.18s ease;
 }
+#navbarWrap .nav-dropdown-item svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0;
+  display: inline-block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  stroke: #4F72FF !important;
+  color: #4F72FF !important;
+}
+#navbarWrap .nav-dropdown-item .edyfi-feature-icon,
+#navbarWrap .nav-dropdown-item .nav-drop-icon,
+#navbarWrap .nav-dropdown-item .nav-dd-icon,
+#navbarWrap .nav-dropdown-item .dropdown-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(79, 114, 255, 0.1);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#navbarWrap .edyfi-feature-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: #4F72FF !important;
+  fill: none !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#navbarWrap .nav-dropdown-item.active {
+  background: rgba(79, 114, 255, 0.12) !important;
+  color: #4F72FF !important;
+  font-weight: 700;
+}
 
 #navbarWrap .nav-dropdown-item:hover {
   background: rgba(79, 114, 255, 0.08);

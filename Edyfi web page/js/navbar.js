@@ -8,12 +8,54 @@
     if (!menu) return;
 
     var links = Array.prototype.slice.call(menu.querySelectorAll('.nav-link'));
+    var ddItems = Array.prototype.slice.call(menu.querySelectorAll('.nav-dropdown-item'));
     var page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    links.forEach(function (l) {
-      l.classList.remove('active');
-      var href = (l.getAttribute('href') || '').split('#')[0].toLowerCase();
-      if (href && href === page) l.classList.add('active');
-    });
+
+    function syncActiveNav() {
+      var fullHref = (page + window.location.search + window.location.hash).toLowerCase();
+      links.forEach(function (l) {
+        l.classList.remove('active');
+        var href = (l.getAttribute('href') || '').split('#')[0].toLowerCase();
+        if (href && href === page) l.classList.add('active');
+      });
+      ddItems.forEach(function (item) {
+        item.classList.remove('active');
+        var ih = (item.getAttribute('href') || '').toLowerCase();
+        if (ih && (ih === fullHref || (window.location.hash && ih.endsWith(window.location.hash.toLowerCase()) && ih.indexOf(page) === 0))) {
+          item.classList.add('active');
+          var parentDd = item.closest('.nav-item-dropdown');
+          var parentLink = parentDd && parentDd.querySelector('.nav-link');
+          if (parentLink) parentLink.classList.add('active');
+        }
+      });
+    }
+    syncActiveNav();
+    window.addEventListener('hashchange', syncActiveNav);
+
+    // Dynamic scroll-spy for hash-linked dropdown items on current page
+    var hashTargets = ddItems.map(function (item) {
+      var h = (item.getAttribute('href') || '').split('#')[1];
+      var p = (item.getAttribute('href') || '').split('#')[0].toLowerCase();
+      var el = (h && (!p || p === page)) ? document.getElementById(h) : null;
+      return el ? { item: item, el: el } : null;
+    }).filter(Boolean);
+
+    if (hashTargets.length) {
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY + 140;
+        var current = null;
+        hashTargets.forEach(function (t) {
+          if (t.el.offsetTop <= y) current = t;
+        });
+        if (current) {
+          ddItems.forEach(function (it) { it.classList.remove('active'); });
+          current.item.classList.add('active');
+          var parentDd = current.item.closest('.nav-item-dropdown');
+          var parentLink = parentDd && parentDd.querySelector('.nav-link');
+          if (parentLink) parentLink.classList.add('active');
+        }
+      }, { passive: true });
+    }
 
     var dds = Array.prototype.slice.call(menu.querySelectorAll('.nav-item-dropdown'));
     var openMenu = null;

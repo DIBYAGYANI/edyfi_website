@@ -2589,5 +2589,63 @@
   <!-- Ambient Moving Background: graduation caps, books, pencils, backpack, globe, bell, ruler, atom & faded campus skyline -->
 
   <script src="js/navbar.js" defer></script>
+  <style id="edy-feature-card-anim">
+    body.js-feat-anim .feature-card-item {
+      opacity: 0;
+      filter: blur(4px);
+      transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 800ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--fc-i, 0) * 150ms);
+    }
+    body.js-feat-anim .feature-card-item:nth-child(odd) {
+      transform: translateX(-60px);
+    }
+    body.js-feat-anim .feature-card-item:nth-child(even) {
+      transform: translateX(60px);
+    }
+    body.js-feat-anim .feature-card-item.fc-in {
+      opacity: 1;
+      transform: translateX(0);
+      filter: blur(0);
+    }
+    body.js-feat-anim .feature-card-item.fc-in:hover {
+      transform: translateY(-4px);
+      transition-delay: 0ms;
+      transition-duration: 240ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.js-feat-anim .feature-card-item {
+        opacity: 1; transform: none; filter: none; transition: none;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      document.body.classList.add('js-feat-anim');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          e.target.classList.toggle('fc-in', e.isIntersecting);
+        });
+      }, { threshold: 0.08 });
+
+      function bindCards() {
+        var cards = document.querySelectorAll('.feature-card-item');
+        cards.forEach(function (c, i) {
+          c.style.setProperty('--fc-i', i % 2);
+          io.observe(c);
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindCards);
+      } else {
+        bindCards();
+      }
+      if ('MutationObserver' in window) {
+        new MutationObserver(bindCards).observe(document.body, { childList: true, subtree: true });
+      }
+    })();
+  </script>
 </body>
 </html>
