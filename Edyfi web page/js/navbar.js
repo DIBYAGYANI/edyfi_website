@@ -4,6 +4,12 @@
   if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
   function initNavbar() {
+    var logoLink = document.querySelector('#navbarWrap a.brand-logo, #navbarWrap .brand-logo-img');
+    if (logoLink) {
+      var a = logoLink.closest('a');
+      if (a) a.setAttribute('href', 'index.html');
+      else logoLink.addEventListener('click', function () { window.location.href = 'index.html'; });
+    }
     var menu = document.querySelector('#navbarWrap .nav-menu');
     if (!menu) return;
 
