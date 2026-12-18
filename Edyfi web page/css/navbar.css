@@ -143,6 +143,41 @@
   transform: rotate(180deg);
 }
 
+@media (max-width: 1023px) {
+  #navbarWrap {
+    width: 92% !important;
+    margin-inline: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 60px !important;
+  }
+  #navbarWrap .navbar-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0 14px !important;
+    height: 60px !important;
+  }
+  #navbarWrap .nav-menu,
+  #navbarWrap .nav-btn-login,
+  #navbarWrap .nav-btn-demo,
+  #navbarWrap .language-selector {
+    display: none !important;
+  }
+  #navbarWrap .mobile-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(25, 35, 77, 0.12);
+    background: rgba(255, 255, 255, 0.65);
+    color: #19234D;
+    cursor: pointer;
+  }
+}
 #navbarWrap .nav-btn-demo {
   border-radius: 999px !important;
 }
@@ -238,3 +273,59 @@
 
 /* Scroll-Down Hide / Scroll-Up Reveal */
 #navbarWrap.nav-hide { transform: translateY(-100%); }
+
+#edyMobileSheet * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+#edyMobileSheet a { text-decoration: none !important; }
+#edyMobileSheet .nav-item-dropdown {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+#edyMobileSheet .nav-dropdown-menu {
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#edyMobileSheet .nav-item-dropdown:hover > .nav-dropdown-menu {
+  display: none !important;
+}
+#edyMobileSheet .nav-item-dropdown.is-open > .nav-dropdown-menu,
+#edyMobileSheet .nav-item-dropdown.is-open:hover > .nav-dropdown-menu {
+  display: flex !important;
+}
+#edyMobileSheet .nav-item-dropdown.is-open > .nav-link .nav-caret {
+  transform: rotate(180deg);
+}
+#edyMobileSheet .nav-dropdown-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  gap: 12px;
+  padding: 8px 10px;
+  white-space: normal !important;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#edyMobileSheet .nav-drop-text {
+  white-space: normal !important;
+  word-break: break-word;
+  min-width: 0;
+}
+#edyMobileSheet .nav-drop-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px;
+  background: rgba(79, 114, 255, 0.1);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #4F72FF;
+}

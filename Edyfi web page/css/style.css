@@ -9169,6 +9169,47 @@ body {
   border-color: #4C6FF0;
 }
 
+@media (max-width: 767px) {
+  .detail-nav-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .detail-breadcrumbs {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .detail-nav-top-row .detail-breadcrumbs > * {
+    margin: 0 !important;
+    flex: 0 0 auto;
+  }
+
+  .crumb-current {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-nav-top-row .back-to-features-link {
+    margin: 0 !important;
+    align-self: flex-start !important;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 13px;
+    padding: 8px 14px;
+    white-space: normal;
+  }
+}
+
 /* Category Pill Tabs */
 .detail-category-tabs-wrap {
   margin-bottom: 3.5rem;

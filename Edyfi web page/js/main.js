@@ -154,35 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-  // 5. Mobile Navigation Menu Toggle
-  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-  const navMenu = document.querySelector('.nav-menu');
-  if (mobileMenuBtn && navMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isVisible = navMenu.style.display === 'flex';
-      navMenu.style.display = isVisible ? 'none' : 'flex';
-      if (!isVisible) {
-        navMenu.style.flexDirection = 'column';
-        navMenu.style.position = 'absolute';
-        navMenu.style.top = '100%';
-        navMenu.style.left = '0';
-        navMenu.style.width = '100%';
-        navMenu.style.background = '#F0F6FC';
-        navMenu.style.padding = '1.5rem';
-        navMenu.style.borderBottom = '1px solid rgba(88, 170, 243, 0.25)';
-        navMenu.style.boxShadow = '0 10px 25px rgba(45, 141, 228, 0.12)';
-      }
-});
-
-    // Close mobile menu on clicking any nav link
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 860) {
-          navMenu.style.display = 'none';
-        }
-});
-});
-  }
+  // 5. Mobile Navigation Menu Toggle handled by js/navbar.js
 
   // 6. Smooth Scroll Entrance & Exit Animation (Come & Go in Every Scroll)
   const portalRows = document.querySelectorAll('.portal-row');

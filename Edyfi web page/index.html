@@ -267,12 +267,7 @@
         </a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button class="mobile-menu-btn" aria-label="Toggle menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="4" y1="8" x2="20" y2="8" />
-            <line x1="4" y1="16" x2="20" y2="16" />
-          </svg>
-        </button>
+        <button class="mobile-menu-btn" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#19234D" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button>
       </div>
     </div>
   </header>
@@ -7736,12 +7731,89 @@
     }
     @media (min-width: 901px) {
       #hero .hv > :nth-child(2) {
-        transform: translateY(28px) scale(1.16);
+        transform: translateY(18px) scale(1.04);
         transform-origin: center center;
       }
     }
+    #edyFab { bottom: 68px !important; }
+    @media (max-width: 900px) {
+      #hero { height: auto !important; min-height: auto !important; padding-bottom: 0 !important; justify-content: flex-start !important; }
+      #hero .wrap { padding-top: 0 !important; margin-top: 0 !important; }
+      #hero .hv-copy { margin-top: 0 !important; padding-top: 0 !important; }
+      #hero .hv-h { margin-top: 0 !important; }
+      #hero .hv { grid-template-columns: 1fr !important; padding-top: 48px !important; padding-right: 8px !important; padding-bottom: 14px !important; gap: 14px !important; }
+      #hero .hv-feats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px 10px !important; max-width: 100% !important; }
+      #hero .hv-feat { text-align: left !important; justify-content: flex-start !important; font-size: 12.5px !important; }
+      #hero .hx-btns { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; width: 100% !important; }
+      #hero .hx-btns a { width: 100% !important; height: 48px !important; min-height: 48px !important; font-size: 13.5px !important; padding: 0 10px !important; white-space: nowrap !important; justify-content: center !important; text-align: center !important; }
+      #hero .hv-tour-link { display: flex !important; justify-content: center !important; width: 100% !important; }
+      #hero .hv > :nth-child(2) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 32px !important;
+        gap: 12px !important;
+        align-items: center !important;
+        padding-right: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        overflow: visible !important;
+      }
+      #hero .hv-stage::before { display: none !important; }
+      #hero .hv-dash-wrap {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        position: relative !important;
+        container-type: inline-size;
+        width: 100% !important;
+        aspect-ratio: 1 / 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 20px;
+        overflow: visible !important;
+      }
+      #hero .hv-dash-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        background: radial-gradient(circle at 30% 25%, rgba(79, 114, 255, 0.14), transparent 60%),
+                    radial-gradient(circle at 75% 75%, rgba(255, 189, 88, 0.16), transparent 60%),
+                    rgba(255, 255, 255, 0.55);
+        z-index: 0;
+        pointer-events: none;
+      }
+      #hero .hv-dash-wrap > .on {
+        transform-origin: center center !important;
+      }
+      #hero .ch2 h5 { font-size: 3.1cqw !important; line-height: 1.2 !important; margin: 0 0 2px !important; }
+      #hero .ch2 h5 small { font-size: 2.3cqw !important; line-height: 1.2 !important; }
+      #hero .rn2 h5 { font-size: 2.9cqw !important; line-height: 1.2 !important; margin: 0 0 2px !important; }
+      #hero .rn2 p { font-size: 2.3cqw !important; line-height: 1.25 !important; margin: 0 !important; }
+      #hero .hv > :nth-child(2) > .hx-edyfi {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        justify-self: center !important;
+        align-self: center !important;
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin: 0 !important;
+      }
+      #hero .hx-edyfi button,
+      #hero .hx-edyfi .hx-ring,
+      #hero .hx-edyfi .hx-ring svg {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 11.5px !important;
+      }
+      #hero .hx-marq { position: relative !important; margin-top: 16px !important; margin-bottom: 0 !important; }
+      #edyFab { bottom: 18px !important; right: 16px !important; }
+    }
     @media (max-width: 600px) {
-      #hero .hv-feats { grid-template-columns: 1fr; gap: 8px; }
+      #hero .hv-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     }
   </style>
   <script>
@@ -7793,6 +7865,53 @@
 
       new MutationObserver(renderFeats).observe(tx, { subtree: true, attributes: true, attributeFilter: ['class'] });
       renderFeats();
+
+      var dots = hero.querySelector('.hx-edyfi');
+      var vis = hero.querySelector('.hv > :nth-child(2)');
+      if (vis && !vis.querySelector('.hv-dash-wrap')) {
+        var dashWrap = document.createElement('div');
+        dashWrap.className = 'hv-dash-wrap';
+        Array.prototype.slice.call(vis.children).forEach(function (ch) {
+          if (ch !== dots) dashWrap.appendChild(ch);
+        });
+        vis.insertBefore(dashWrap, vis.firstChild);
+      }
+      function scaleActiveSlide() {
+        if (!vis) return;
+        var dw = vis.querySelector('.hv-dash-wrap');
+        if (!dw) return;
+        var active = dw.querySelector('.on');
+        if (window.innerWidth <= 900 && active) {
+          active.style.transform = 'none';
+          var w = dw.clientWidth || 280;
+          var ar = active.getBoundingClientRect();
+          var minL = ar.left, maxR = ar.right, minT = ar.top, maxB = ar.bottom;
+          active.querySelectorAll('.dash, .pf').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              if (r.left < minL) minL = r.left;
+              if (r.right > maxR) maxR = r.right;
+              if (r.top < minT) minT = r.top;
+              if (r.bottom > maxB) maxB = r.bottom;
+            }
+          });
+          var vw = Math.max(1, maxR - minL);
+          var vh = Math.max(1, maxB - minT);
+          var sc = Math.min(1, (w - 16) / vw, (w - 16) / vh);
+          active.style.transform = 'scale(' + sc.toFixed(3) + ')';
+        } else {
+          Array.prototype.forEach.call(dw.children, function (c) { c.style.transform = ''; });
+        }
+      }
+      function placeDots() {
+        if (!dots || !vis) return;
+        if (window.innerWidth <= 900) { if (dots.parentElement !== vis) vis.appendChild(dots); }
+        else { if (dots.parentElement !== hero) hero.appendChild(dots); }
+        scaleActiveSlide();
+      }
+      placeDots();
+      window.addEventListener('resize', placeDots);
+      if (vis) new MutationObserver(scaleActiveSlide).observe(vis, { subtree: true, attributes: true, attributeFilter: ['class'] });
     })();
   </script>
 </body>

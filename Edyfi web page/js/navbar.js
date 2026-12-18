@@ -86,8 +86,9 @@
         trig.setAttribute('aria-haspopup', 'true');
         trig.setAttribute('aria-expanded', 'false');
         trig.addEventListener('click', function (e) {
-          if (dd.querySelector('.nav-dropdown-menu')) {
+          if (dd.querySelector('.nav-dropdown-menu') && e.target.closest('.nav-caret')) {
             e.preventDefault();
+            e.stopPropagation();
             setOpen(openMenu === dd ? null : dd);
           }
         });
@@ -113,6 +114,62 @@
         if (trig) trig.focus();
       }
     });
+
+    // Mobile expandable hamburger sheet (all pages)
+    var mobBtn = document.querySelector('#navbarWrap .mobile-menu-btn');
+    if (mobBtn && !document.getElementById('edyMobileSheet')) {
+      var sheet = document.createElement('div');
+      sheet.id = 'edyMobileSheet';
+      sheet.setAttribute('aria-hidden', 'true');
+      sheet.style.cssText = 'position:fixed;inset:82px 4% auto 4%;max-height:calc(100dvh - 100px);overflow-y:auto;background:rgba(255,255,255,0.96);backdrop-filter:blur(24px);border:1px solid rgba(25,35,77,0.1);border-radius:20px;padding:16px;box-shadow:0 20px 48px rgba(11,18,48,0.16);z-index:9998;display:none;flex-direction:column;gap:8px;';
+      var navClone = menu.cloneNode(true);
+      navClone.style.cssText = 'display:flex;flex-direction:column;gap:4px;list-style:none;margin:0;padding:0;';
+      navClone.querySelectorAll('.nav-item-dropdown').forEach(function (dd) {
+        var trig = dd.querySelector('.nav-link');
+        var sub = dd.querySelector('.nav-dropdown-menu');
+        var caret = dd.querySelector('.nav-caret');
+        if (!trig || !sub) return;
+        trig.style.cssText = 'display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 10px;font-weight:700;color:#19234D;text-decoration:none;border-radius:12px;';
+        sub.style.cssText = 'display:none;flex-direction:column;gap:6px;padding:4px 0 8px 8px;position:static;box-shadow:none;border:0;background:transparent;';
+        sub.querySelectorAll('.nav-dropdown-item').forEach(function (it) {
+          it.style.cssText = 'display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:#19234D;min-height:44px;';
+        });
+        trig.addEventListener('click', function (e) {
+          if (e.target.closest('.nav-caret')) {
+            e.preventDefault();
+            e.stopPropagation();
+            var wasOpen = dd.classList.contains('is-open');
+            navClone.querySelectorAll('.nav-item-dropdown').forEach(function (d) { d.classList.remove('is-open'); });
+            if (!wasOpen) dd.classList.add('is-open');
+          }
+        });
+      });
+      sheet.appendChild(navClone);
+      var langEl = document.querySelector('#navbarWrap .language-selector');
+      if (langEl) {
+        var langClone = langEl.cloneNode(true);
+        langClone.style.cssText = 'display:flex !important;align-items:center;justify-content:space-between;padding:8px 10px;border-top:1px solid rgba(25,35,77,0.08);margin-top:4px;';
+        sheet.appendChild(langClone);
+      }
+      var actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:10px;padding-top:10px;border-top:1px solid rgba(25,35,77,0.08);margin-top:6px;';
+      var loginEl = document.querySelector('#navbarWrap .nav-btn-login');
+      var demoEl = document.querySelector('#navbarWrap .nav-btn-demo');
+      if (loginEl) { var lc = loginEl.cloneNode(true); lc.style.cssText = 'flex:1;text-align:center;padding:10px;border-radius:999px;border:1px solid #4F72FF;color:#4F72FF;text-decoration:none;font-weight:700;'; actions.appendChild(lc); }
+      if (demoEl) { var dc = demoEl.cloneNode(true); dc.style.cssText = 'flex:1;text-align:center;padding:10px;border-radius:999px;background:#4F72FF;color:#fff;text-decoration:none;font-weight:700;'; actions.appendChild(dc); }
+      sheet.appendChild(actions);
+      document.body.appendChild(sheet);
+
+      function toggleSheet(open) {
+        var isOpen = typeof open === 'boolean' ? open : sheet.style.display === 'none';
+        sheet.style.display = isOpen ? 'flex' : 'none';
+        sheet.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        mobBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+      mobBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleSheet(); });
+      document.addEventListener('click', function (e) { if (!sheet.contains(e.target) && !mobBtn.contains(e.target)) toggleSheet(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleSheet(false); });
+    }
 
     // Language dropdown hover + 250ms delay + click/Escape
     var langWrap = document.querySelector('#navbarWrap .language-selector');
