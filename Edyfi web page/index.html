@@ -3182,26 +3182,80 @@
         transform: translateY(0)
       }
 
+      #education-stages .stage-controls {
+        display: none
+      }
+
       @media(max-width:900px) {
+        #education-stages .edy-wrap {
+          overflow: hidden
+        }
+
         #education-stages .stage-accordion {
           height: auto;
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          padding-bottom: 12px;
-          scrollbar-width: none
+          display: flex;
+          overflow: visible;
+          gap: 0;
+          padding: 0 0 12px 0;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform
         }
 
         #education-stages .stage-card,
         #education-stages .stage-card.is-active {
-          flex: 0 0 82%;
-          min-height: 340px;
-          scroll-snap-align: start
+          flex: 0 0 100%;
+          width: 100%;
+          min-width: 100%;
+          min-height: 360px
+        }
+
+        #education-stages .stage-bg,
+        #education-stages .stage-overlay {
+          pointer-events: none
+        }
+
+        #education-stages .stage-card .stage-bg {
+          transition: transform 4s ease-out
+        }
+
+        #education-stages .stage-card.is-active .stage-bg {
+          transform: scale(1.06)
         }
 
         #education-stages .stage-desc {
-          max-height: 120px;
+          max-height: none;
           opacity: 1;
           transform: none
+        }
+
+        #education-stages .stage-controls {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-top: 12px
+        }
+
+        #education-stages .stage-dots {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px
+        }
+
+        #education-stages .stage-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 999px;
+          border: 0;
+          padding: 0;
+          background: rgba(25, 35, 77, 0.22);
+          cursor: pointer;
+          transition: width 0.25s ease, background 0.25s ease
+        }
+
+        #education-stages .stage-dot.active {
+          width: 22px;
+          background: #4A6CF7
         }
       }
     </style>
@@ -3250,20 +3304,81 @@
           </div>
         </div>
       </div>
+      <div class="stage-controls" id="stageControls">
+        <div class="stage-dots" id="stageDots" aria-label="Educational stages pagination">
+          <button type="button" class="stage-dot active" aria-label="Stage 1"></button>
+          <button type="button" class="stage-dot" aria-label="Stage 2"></button>
+          <button type="button" class="stage-dot" aria-label="Stage 3"></button>
+          <button type="button" class="stage-dot" aria-label="Stage 4"></button>
+        </div>
+      </div>
     </div>
     <script>
       (function () {
         var acc = document.getElementById('stageAccordion');
+        var dotsWrap = document.getElementById('stageDots');
         if (!acc) return;
         var cards = acc.querySelectorAll('.stage-card');
+        var dots = dotsWrap ? dotsWrap.querySelectorAll('.stage-dot') : [];
+        var curIdx = 0, autoTimer = null, inView = false, touchStartX = 0;
+
         function setActive(i) {
           cards.forEach(function (c, idx) { c.classList.toggle('is-active', idx === i); });
+          dots.forEach(function (d, idx) { d.classList.toggle('active', idx === i); });
         }
-        cards.forEach(function (c, idx) {
-          c.addEventListener('mouseenter', function () { setActive(idx); });
-          c.addEventListener('click', function () { setActive(idx); });
+
+        function goToStage(idx) {
+          curIdx = (idx + cards.length) % cards.length;
+          if (window.innerWidth <= 900) {
+            acc.style.transform = 'translateX(-' + (curIdx * 100) + '%)';
+          } else {
+            acc.style.transform = '';
+          }
+          setActive(curIdx);
+        }
+
+        function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+        function startAuto() {
+          if (window.innerWidth > 900 || !inView || autoTimer) return;
+          autoTimer = setInterval(function () { goToStage(curIdx + 1); }, 4000);
+        }
+
+        dots.forEach(function (dot, idx) {
+          dot.addEventListener('click', function () { stopAuto(); goToStage(idx); startAuto(); });
         });
-        acc.addEventListener('mouseleave', function () { setActive(0); });
+
+        acc.addEventListener('touchstart', function (e) {
+          stopAuto();
+          if (e.touches && e.touches.length) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        acc.addEventListener('touchend', function (e) {
+          if (window.innerWidth <= 900 && e.changedTouches && e.changedTouches.length) {
+            var dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) goToStage(dx < 0 ? curIdx + 1 : curIdx - 1);
+          }
+          setTimeout(startAuto, 1500);
+        }, { passive: true });
+
+        cards.forEach(function (c, idx) {
+          c.addEventListener('mouseenter', function () { if (window.innerWidth > 900) setActive(idx); });
+          c.addEventListener('click', function () {
+            if (window.innerWidth <= 900) { stopAuto(); goToStage(curIdx + 1); startAuto(); }
+            else setActive(idx);
+          });
+        });
+        acc.addEventListener('mouseleave', function () { if (window.innerWidth > 900) setActive(0); });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 900) { stopAuto(); acc.style.transform = ''; }
+          else { acc.style.transform = 'translateX(-' + (curIdx * 100) + '%)'; }
+        });
+
+        var secEl = document.getElementById('education-stages');
+        if (secEl && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            if (inView) startAuto(); else stopAuto();
+          }, { threshold: 0.25 }).observe(secEl);
+        }
         setActive(0);
       })();
     </script>
@@ -4120,6 +4235,136 @@
           grid-template-columns: 1fr
         }
       }
+      #modules-overview .m35-mob-cat,
+      #modules-overview .m35-mob-card,
+      #modules-overview .m35-mob-controls {
+        display: none;
+      }
+
+      @media (max-width: 767px) {
+        #modules-overview {
+          padding: 48px 0 !important;
+        }
+        #modules-overview .m35-wrap {
+          padding: 0 16px !important;
+        }
+        #modules-overview .m35-tabs,
+        #modules-overview .m35-list,
+        #modules-overview .m35-bbar,
+        #modules-overview .m35-nav {
+          display: none !important;
+        }
+        #modules-overview .m35-grid {
+          grid-template-columns: 1fr !important;
+          gap: 12px !important;
+        }
+        #modules-overview .m35-mob-cat {
+          display: block;
+          width: 100%;
+          padding: 12px 14px;
+          margin-bottom: 12px;
+          border-radius: 14px;
+          border: 1.5px solid rgba(79, 114, 255, 0.25);
+          background: #ffffff;
+          color: #19234D;
+          font-size: 14px;
+          font-weight: 700;
+          box-shadow: 0 4px 14px rgba(11, 18, 48, 0.05);
+          outline: none;
+        }
+        #modules-overview .m35-mob-card {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 14px 16px;
+          border-radius: 16px;
+          background: #ffffff;
+          border: 1px solid rgba(25, 35, 77, 0.08);
+          box-shadow: 0 8px 22px rgba(11, 18, 48, 0.06);
+        }
+        #modules-overview .m35-mob-ico {
+          width: 40px;
+          height: 40px;
+          border-radius: 12px;
+          background: rgba(79, 114, 255, 0.1);
+          color: #4F72FF;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          flex-shrink: 0;
+        }
+        #modules-overview .m35-mob-title {
+          font-family: 'Outfit', sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          color: #19234D;
+          margin: 0 0 4px 0;
+        }
+        #modules-overview .m35-mob-desc {
+          font-size: 13px;
+          line-height: 1.45;
+          color: #475569;
+          margin: 0;
+        }
+        #modules-overview .m35-screen-img {
+          left: 0 !important;
+          top: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          padding: 8px !important;
+          box-sizing: border-box !important;
+          object-fit: contain !important;
+        }
+        #modules-overview .m35-mob-controls {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-top: 12px;
+          padding: 10px 12px;
+          border-radius: 14px;
+          background: #ffffff;
+          border: 1px solid rgba(25, 35, 77, 0.08);
+          box-shadow: 0 6px 18px rgba(11, 18, 48, 0.05);
+        }
+        #modules-overview .m35-mob-btn {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          border: 1px solid rgba(79, 114, 255, 0.22);
+          background: rgba(79, 114, 255, 0.08);
+          color: #4F72FF;
+          font-size: 14px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+        #modules-overview .m35-mob-cnt {
+          font-size: 12px;
+          font-weight: 700;
+          color: #19234D;
+          white-space: nowrap;
+        }
+        #modules-overview .m35-mob-bar {
+          flex: 1;
+          height: 5px;
+          border-radius: 999px;
+          background: rgba(79, 114, 255, 0.14);
+          overflow: hidden;
+          min-width: 40px;
+        }
+        #modules-overview .m35-mob-bar > i {
+          display: block;
+          height: 100%;
+          width: 3%;
+          background: #4F72FF;
+          border-radius: 999px;
+          transition: width 0.3s ease;
+        }
+      }
     </style>
     <div class="m35-wrap">
       <div class="m35-head">
@@ -4137,7 +4382,15 @@
         <button type="button" class="m35-tab">OBE &amp; Accreditation</button>
         <button type="button" class="m35-tab">Placement &amp; Community</button>
       </div>
+      <select id="m35MobCat" class="m35-mob-cat" aria-label="Select module category"></select>
       <div class="m35-grid">
+        <div id="m35MobCard" class="m35-mob-card">
+          <div id="m35MobIcon" class="m35-mob-ico">📊</div>
+          <div style="min-width:0">
+            <h3 id="m35MobTitle" class="m35-mob-title">Executive Dashboard</h3>
+            <p id="m35MobDesc" class="m35-mob-desc">Real-time command center tracking admissions, attendance, fee collections, and daily campus alerts in one view.</p>
+          </div>
+        </div>
         <div class="m35-list" id="m35List">
           <button type="button" class="m35-card active">
             <div class="m35-card-top"><span class="m35-ico">📊</span><span class="m35-name">Executive Dashboard</span>
@@ -4329,6 +4582,13 @@
                 </svg></button>
               <div class="m35-prog-edge"><i id="m35Prog"></i></div>
             </div>
+            <div id="m35MobControls" class="m35-mob-controls">
+              <button type="button" id="m35MobPrev" class="m35-mob-btn" aria-label="Previous module">‹</button>
+              <button type="button" id="m35MobNext" class="m35-mob-btn" aria-label="Next module">›</button>
+              <span id="m35MobCounter" class="m35-mob-cnt">01 / 35</span>
+              <div class="m35-mob-bar"><i id="m35MobProg"></i></div>
+              <button type="button" id="m35MobPlay" class="m35-mob-btn" aria-label="Pause">❚❚</button>
+            </div>
           </div>
         </div>
       </div>
@@ -4407,32 +4667,134 @@
         transform: translateX(0)
       }
 
-      #portals-ecosystem .p6-stage {
-        background: #FFFFFF;
-        border: 1.5px solid #E5DEC9;
-        border-radius: 24px;
-        padding: 18px;
-        box-shadow: 0 20px 45px -15px rgba(10, 10, 10, 0.08);
-        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        position: relative;
-        overflow: hidden
+      @keyframes p6Float {
+        0%, 100% { transform: translateY(0) }
+        50% { transform: translateY(-6px) }
       }
+
+      @keyframes p6Orbit {
+        0%, 100% { transform: translate(0, 0) }
+        50% { transform: translate(4px, -6px) }
+      }
+
+      #portals-ecosystem .p6-stage {
+        background: transparent;
+        border: 0;
+        border-radius: 28px;
+        padding: 18px 12px;
+        box-shadow: none;
+        perspective: 1000px;
+        transform-style: preserve-3d;
+        cursor: pointer;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        overflow: visible
+      }
+
+      #portals-ecosystem .p6-stage.is-3d img {
+        transform: translateZ(32px) scale(1.03);
+        box-shadow: 0 32px 64px -16px rgba(25, 35, 77, 0.28)
+      }
+
+      #portals-ecosystem .p6-stage.is-3d .p6-chip.tl {
+        animation: none;
+        transform: translate3d(-10px, -10px, 48px) scale(1.05)
+      }
+
+      #portals-ecosystem .p6-stage.is-3d .p6-chip.br {
+        animation: none;
+        transform: translate3d(10px, 10px, 48px) scale(1.05)
+      }
+
+      @keyframes p6GlowFlow {
+        0%, 100% { background-position: 0% 50% }
+        50% { background-position: 100% 50% }
+      }
+
+      #portals-ecosystem .p6-stage::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 32px;
+        background: linear-gradient(120deg, #4F72FF, #FFBD58, #4F72FF);
+        background-size: 200% 200%;
+        filter: blur(26px);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        animation: p6GlowFlow 6s ease infinite;
+        pointer-events: none;
+        z-index: -1
+      }
+
+      #portals-ecosystem .p6-stage:hover::before {
+        opacity: 0.75
+      }
+
+      #portals-ecosystem .p6-chip {
+        position: absolute;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(79, 114, 255, 0.18);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #19234D;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: p6Orbit 6s ease-in-out infinite
+      }
+
+      #portals-ecosystem .p6-chip svg {
+        width: 14px;
+        height: 14px;
+        color: #4F72FF;
+        flex-shrink: 0
+      }
+
+      #portals-ecosystem .p6-chip.tl { top: 4px; left: 4px; animation-delay: 0s }
+      #portals-ecosystem .p6-chip.br { bottom: 6px; right: 4px; animation-delay: -3s }
 
       #portals-ecosystem .p6-stage img {
         image-rendering: -webkit-optimize-contrast;
         object-fit: contain;
-        width: 100%;
+        width: 94%;
         height: auto;
-        border-radius: 16px;
+        margin: 0 auto;
+        border-radius: 18px;
+        box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.2);
         display: block;
+        position: relative;
+        z-index: 1;
+        animation: p6Float 5s ease-in-out infinite;
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)
       }
 
       #portals-ecosystem .p6-row:hover .p6-stage,
       #portals-ecosystem .p6-row.is-focused .p6-stage {
-        border: 2px solid #4A6CF7;
-        box-shadow: 0 20px 40px -14px rgba(74, 108, 247, 0.25);
+        border: 0;
+        box-shadow: 0 28px 64px -16px rgba(79, 114, 255, 0.24);
         transform: translateY(-6px) scale(1.015)
+      }
+
+      @media (max-width: 767px) {
+        #portals-ecosystem .p6-stage {
+          padding: 10px;
+          border-radius: 20px
+        }
+        #portals-ecosystem .p6-stage img {
+          width: 96%;
+          border-radius: 14px
+        }
+        #portals-ecosystem .p6-chip {
+          font-size: 10px;
+          padding: 4px 8px
+        }
       }
 
       #portals-ecosystem .p6-row:hover .p6-ul li i {
@@ -4670,6 +5032,8 @@
         <!-- Row 1: Visual Left | Content Right -->
         <div class="p6-row" id="p6-row-1">
           <div class="p6-stage">
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>35+ ERP Modules</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Role Access</span>
             <img src="assets/web-application-dashboards-2x.png" alt="EdyFi Web Application" loading="lazy">
           </div>
           <div class="p6-info">
@@ -4706,6 +5070,8 @@
             <a href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank" rel="noopener noreferrer" class="p6-btn">Download ProPanel App</a>
           </div>
           <div class="p6-stage">
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>30s Attendance</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>NEP Rubrics</span>
             <img src="assets/teaching-staff-app.png" alt="EdyFi Teaching Staff Mobile App" loading="lazy">
           </div>
         </div>
@@ -4713,6 +5079,8 @@
         <!-- Row 3: Visual Left | Content Right -->
         <div class="p6-row" id="p6-row-3">
           <div class="p6-stage">
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Live Bus GPS</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7z"/></svg>RFID Gate Pass</span>
             <img src="assets/non-teaching-staff-app.png" alt="EdyFi Non-Teaching Staff Mobile App" loading="lazy">
           </div>
           <div class="p6-info">
@@ -4748,6 +5116,8 @@
             <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="p6-btn">Download EdyFi App</a>
           </div>
           <div class="p6-stage">
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>1-Click Fee UPI</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>360° Report Cards</span>
             <img src="assets/student-parent-phones-hd.png" alt="EdyFi Student and Parent Mobile App" loading="lazy">
           </div>
         </div>
@@ -4755,6 +5125,28 @@
     </div>
     <script>
       (function () {
+        document.querySelectorAll('#portals-ecosystem .p6-stage').forEach(function (stage) {
+          var rafId = null;
+          stage.addEventListener('mousemove', function (e) {
+            if (window.innerWidth <= 767) return;
+            var r = stage.getBoundingClientRect();
+            var x = ((e.clientX - r.left) / r.width) * 2 - 1;
+            var y = ((e.clientY - r.top) / r.height) * 2 - 1;
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(function () {
+              stage.classList.add('is-3d');
+              stage.style.transform = 'perspective(1000px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg)';
+            });
+          });
+          stage.addEventListener('mouseleave', function () {
+            if (rafId) cancelAnimationFrame(rafId);
+            stage.classList.remove('is-3d');
+            stage.style.transform = '';
+          });
+          stage.addEventListener('click', function () {
+            if (window.innerWidth <= 767) stage.classList.toggle('is-3d');
+          });
+        });
         document.querySelectorAll('#p6Jump .p6-jbtn').forEach(function (btn) {
           btn.onclick = function () {
             document.querySelectorAll('#p6Jump .p6-jbtn').forEach(function (b) { b.classList.remove('active'); });
@@ -5025,6 +5417,114 @@
         border-radius: 16px;
         padding: 12px 14px;
         font-size: 12.5px
+      }
+
+      @media (max-width: 767px) {
+        #meet-edyai {
+          padding: 40px 0 !important;
+        }
+        #meet-edyai .edyai-wrap {
+          padding: 0 16px !important;
+        }
+        #meet-edyai .edy-badge {
+          display: none !important;
+        }
+        #meet-edyai .edyai-head {
+          margin-bottom: 16px !important;
+        }
+        #meet-edyai .edyai-grid {
+          grid-template-columns: 1fr !important;
+          gap: 16px !important;
+        }
+        #meet-edyai .edyai-card {
+          display: flex;
+          flex-direction: column;
+          padding: 16px !important;
+          border-radius: 20px !important;
+          background: #ffffff !important;
+        }
+        #meet-edyai .edyai-topbar {
+          order: 1;
+          margin-bottom: 12px;
+        }
+        #meet-edyai .edyai-saved {
+          order: 6;
+          margin-top: 12px;
+          padding-top: 10px;
+          border-top: 1px solid rgba(25, 35, 77, 0.08);
+          width: 100%;
+          justify-content: space-between;
+          display: flex;
+        }
+        #meet-edyai .edyai-roles {
+          order: 2;
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 8px !important;
+        }
+        #meet-edyai .edyai-rbtn {
+          width: 100%;
+          justify-content: center;
+          padding: 10px 8px !important;
+          font-size: 13px !important;
+          border-radius: 12px !important;
+        }
+        #meet-edyai .edyai-chips {
+          order: 3;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 8px !important;
+        }
+        #meet-edyai .edyai-chips > * {
+          width: 100% !important;
+          text-align: left !important;
+          padding: 10px 14px !important;
+          border-radius: 12px !important;
+          white-space: normal !important;
+        }
+        #meet-edyai .edyai-form {
+          order: 4;
+          position: relative;
+          display: flex !important;
+          align-items: center;
+        }
+        #meet-edyai #edyaiInput {
+          width: 100% !important;
+          padding: 12px 48px 12px 16px !important;
+          border-radius: 999px !important;
+          border: 1.5px solid rgba(79, 114, 255, 0.28) !important;
+        }
+        #meet-edyai .edyai-form button {
+          position: absolute;
+          right: 6px;
+          width: 34px !important;
+          height: 34px !important;
+          border-radius: 50% !important;
+          padding: 0 !important;
+          font-size: 0 !important;
+          background: #4F72FF !important;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #meet-edyai .edyai-form button::after {
+          content: "↑";
+          font-size: 16px;
+          color: #ffffff;
+          font-weight: 700;
+        }
+        #meet-edyai .edyai-stage {
+          order: 5;
+        }
+        #meet-edyai .edyai-portals {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 6px !important;
+        }
+        #meet-edyai .edyai-race {
+          flex-direction: column !important;
+          gap: 4px !important;
+        }
       }
     </style>
     <div class="edyai-wrap">
@@ -5739,6 +6239,30 @@
       @media(max-width:860px) {
         #roi-calculator .est-wrap {
           grid-template-columns: 1fr
+        }
+      }
+
+      @media(max-width:767px) {
+        #roi-calculator .edy-wrap {
+          padding: 0 16px !important
+        }
+        #roi-calculator .est-left,
+        #roi-calculator .est-right {
+          padding: 18px 16px !important;
+          border-radius: 20px !important
+        }
+        #roi-calculator .est-seg {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 8px !important;
+          padding: 6px !important
+        }
+        #roi-calculator .est-seg-btn {
+          white-space: nowrap !important;
+          font-size: 13px !important;
+          padding: 10px 8px !important
+        }
+        #roi-calculator .est-seg-btn:nth-child(3) {
+          grid-column: 1 / -1
         }
       }
     </style>
@@ -7505,32 +8029,69 @@
           var pEl = document.getElementById('m35Prog'); if (pEl) pEl.style.width = (((mCur + 1) / M35_FLAT.length) * 100) + '%';
           var numStr = (mCur + 1) < 10 ? '0' + (mCur + 1) : '' + (mCur + 1);
           var cntEl = document.getElementById('m35Counter'); if (cntEl) cntEl.textContent = 'Module ' + numStr + ' of ' + M35_FLAT.length + ' — ' + cur.item.name;
+          var mc = document.getElementById('m35MobCat'); if (mc) mc.value = String(cur.ci);
+          var mi = document.getElementById('m35MobIcon'); if (mi) mi.textContent = cur.item.ico || '📊';
+          var mt = document.getElementById('m35MobTitle'); if (mt) mt.textContent = cur.item.name;
+          var md = document.getElementById('m35MobDesc'); if (md) md.textContent = cur.item.desc;
+          var mcnt = document.getElementById('m35MobCounter'); if (mcnt) mcnt.textContent = numStr + ' / ' + M35_FLAT.length;
+          var mp = document.getElementById('m35MobProg'); if (mp) mp.style.width = (((mCur + 1) / M35_FLAT.length) * 100) + '%';
         }
         function startM35() {
           clearInterval(mTimer); clearTimeout(mResumeTimer);
           if (!mSecVisible) return;
           mPlaying = true;
           document.getElementById('m35Play').textContent = '❚❚';
+          var mpBtn = document.getElementById('m35MobPlay'); if (mpBtn) mpBtn.textContent = '❚❚';
           mTimer = setInterval(function () { renderM35(mCur + 1); }, 4000);
         }
         function pauseM35(autoResume) {
           clearInterval(mTimer); clearTimeout(mResumeTimer);
           mPlaying = false;
           document.getElementById('m35Play').textContent = '▶';
+          var mpBtn = document.getElementById('m35MobPlay'); if (mpBtn) mpBtn.textContent = '▶';
           if (autoResume) {
             mResumeTimer = setTimeout(function () { if (mSecVisible) startM35(); }, 6000);
           }
         }
         mTabs.innerHTML = '';
+        var mMobCat = document.getElementById('m35MobCat');
+        if (mMobCat) mMobCat.innerHTML = '';
         M35.forEach(function (g, ci) {
           var b = document.createElement('button');
           b.type = 'button'; b.className = 'm35-tab' + (ci === 0 ? ' active' : ''); b.textContent = g.cat;
           b.onclick = function () { pauseM35(true); renderM35(M35_FLAT.findIndex(function (x) { return x.ci === ci; })); };
           mTabs.appendChild(b);
+          if (mMobCat) {
+            var opt = document.createElement('option');
+            opt.value = String(ci); opt.textContent = g.cat;
+            mMobCat.appendChild(opt);
+          }
         });
+        if (mMobCat) mMobCat.onchange = function () {
+          var ci = parseInt(this.value, 10);
+          pauseM35(true);
+          renderM35(M35_FLAT.findIndex(function (x) { return x.ci === ci; }));
+        };
         document.getElementById('m35Prev').onclick = function (e) { if (e) e.stopPropagation(); pauseM35(true); renderM35(mCur - 1); };
         document.getElementById('m35Next').onclick = function (e) { if (e) e.stopPropagation(); pauseM35(true); renderM35(mCur + 1); };
         document.getElementById('m35Play').onclick = function (e) { if (e) e.stopPropagation(); mPlaying ? pauseM35(false) : startM35(); };
+        var mMobPrev = document.getElementById('m35MobPrev'), mMobNext = document.getElementById('m35MobNext'), mMobPlay = document.getElementById('m35MobPlay');
+        if (mMobPrev) mMobPrev.onclick = function (e) { if (e) e.stopPropagation(); pauseM35(true); renderM35(mCur - 1); };
+        if (mMobNext) mMobNext.onclick = function (e) { if (e) e.stopPropagation(); pauseM35(true); renderM35(mCur + 1); };
+        if (mMobPlay) mMobPlay.onclick = function (e) { if (e) e.stopPropagation(); mPlaying ? pauseM35(false) : startM35(); };
+        var mStageEl = document.getElementById('m35ScreenStage');
+        if (mStageEl) {
+          var mTouchX = 0;
+          mStageEl.addEventListener('touchstart', function (e) { if (e.touches && e.touches.length) mTouchX = e.touches[0].clientX; }, { passive: true });
+          mStageEl.addEventListener('touchend', function (e) {
+            if (window.innerWidth > 767 || !e.changedTouches || !e.changedTouches.length) return;
+            var dx = e.changedTouches[0].clientX - mTouchX;
+            if (Math.abs(dx) > 40) { pauseM35(true); renderM35(dx < 0 ? mCur + 1 : mCur - 1); }
+          }, { passive: true });
+          mStageEl.addEventListener('click', function () {
+            if (window.innerWidth <= 767 && zBtn) zBtn.click();
+          });
+        }
         document.querySelectorAll('#modules-overview .m35-float-badge[data-m35-jump]').forEach(function (b) {
           b.onclick = function (e) { if (e) e.stopPropagation(); pauseM35(true); renderM35(parseInt(b.getAttribute('data-m35-jump'), 10)); };
         });
