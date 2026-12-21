@@ -329,3 +329,42 @@
   flex-shrink: 0;
   color: #4F72FF;
 }
+
+/* Apple-style mobile navigation sheet polish */
+#edyMobileSheet .nav-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 48px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  text-decoration: none !important;
+  color: #19234D !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+}
+#edyMobileSheet .nav-link.active {
+  background: rgba(79, 114, 255, 0.1) !important;
+  color: #4F72FF !important;
+  border-bottom: 0 !important;
+}
+#edyMobileSheet .mob-nav-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(79, 114, 255, 0.1);
+  color: #4F72FF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+#edyMobileSheet .nav-caret {
+  margin-left: auto !important;
+  padding: 8px;
+  transition: transform 0.25s ease;
+}
+#edyMobileSheet .nav-item-dropdown.is-open .nav-caret {
+  transform: rotate(180deg);
+}

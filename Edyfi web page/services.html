@@ -26,6 +26,551 @@
     @media(max-width:768px){section>.container{padding-left:18px;padding-right:18px}}
   </style>
   <link rel="stylesheet" href="css/navbar.css">
+  <style>
+    .svc-mob-hero,
+    .svc-mob-acc,
+    .sec-mob-cat {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .services-hero-section {
+        padding: 96px 16px 28px !important;
+        min-height: auto !important;
+        height: auto !important;
+        background: linear-gradient(180deg, rgba(243,238,230,.82) 0%, rgba(243,238,230,.9) 100%), url('assets/edyfi-institution-handshake.png') center 92%/cover no-repeat !important;
+      }
+      #wrap {
+        display: none !important;
+      }
+      .svc-mob-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        gap: 14px;
+      }
+      .svc-mob-hero h1 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 30px !important;
+        line-height: 1.18 !important;
+        font-weight: 800;
+        color: #19234D;
+        margin: 0 !important;
+      }
+      .svc-mob-hero h1 span {
+        color: #4F72FF;
+      }
+      .svc-mob-hero > p {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        color: #475569;
+        margin: 0 !important;
+      }
+      #svcMobGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100%;
+        margin: 2px 0;
+      }
+      .svc-mob-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+        padding: 14px 6px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid rgba(25, 35, 77, 0.08);
+        cursor: pointer;
+        box-sizing: border-box;
+      }
+      .svc-mob-item.active {
+        background: rgba(79, 114, 255, 0.14);
+        border-color: #4F72FF;
+      }
+      .svc-mob-item svg {
+        width: 24px;
+        height: 24px;
+        color: #4F72FF;
+      }
+      .svc-mob-item strong {
+        font-family: 'Outfit', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #19234D;
+      }
+      .svc-mob-detail {
+        width: 100%;
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 16px;
+        text-align: left;
+        box-sizing: border-box;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        border: 1px solid rgba(25, 35, 77, 0.06);
+      }
+      .svc-mob-det-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .svc-mob-det-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: rgba(79, 114, 255, 0.1);
+        color: #4F72FF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .svc-mob-det-ico svg {
+        width: 20px;
+        height: 20px;
+      }
+      .svc-mob-det-cnt {
+        font-size: 12px;
+        font-weight: 700;
+        color: #4F72FF;
+      }
+      .svc-mob-detail h3 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: #19234D;
+        margin: 0 0 6px;
+      }
+      .svc-mob-detail p {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #475569;
+        margin: 0;
+      }
+      .svc-mob-cta {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        margin-top: 4px;
+      }
+      .svc-mob-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 999px;
+        font-family: 'Outfit', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        box-sizing: border-box;
+      }
+      .svc-mob-btn.primary {
+        background: #4F72FF;
+        color: #ffffff;
+        border: 1.5px solid #4F72FF;
+      }
+      .svc-mob-btn.secondary {
+        background: #ffffff;
+        color: #4F72FF;
+        border: 1.5px solid #4F72FF;
+      }
+      #st {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        align-items: stretch !important;
+      }
+      #st h1, #st p, #st .cta {
+        grid-column: 1 / -1 !important;
+        position: static !important;
+        width: 100% !important;
+        left: auto !important;
+        top: auto !important;
+        text-align: center !important;
+        overflow-wrap: break-word !important;
+      }
+      #st h1 {
+        order: 1;
+        font-size: 30px !important;
+        line-height: 1.2 !important;
+      }
+      #st p {
+        order: 2;
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+      }
+      #st .cta {
+        order: 5;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-top: 4px !important;
+      }
+      #st .cta a,
+      #st a.b {
+        order: 5;
+        grid-column: 1 / -1 !important;
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        border-radius: 999px !important;
+        padding: 13px 18px !important;
+        font-size: 14px !important;
+      }
+      #st svg.ln {
+        display: none !important;
+      }
+      #st .pl {
+        order: 3;
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 6px 4px !important;
+        gap: 4px !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+      }
+      #st .pl.on {
+        transform: none !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+      #st .pl.on .ib {
+        background: rgba(79, 114, 255, 0.1) !important;
+        color: #4F72FF !important;
+      }
+      #stDots {
+        display: none !important;
+      }
+      #stDots i {
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(25, 35, 77, 0.2);
+        transition: width 0.25s ease, background 0.25s ease;
+      }
+      #stDots i.on {
+        width: 20px;
+        background: #4F72FF;
+      }
+      #st .pl .ib,
+      #st .pl svg {
+        width: 32px !important;
+        height: 32px !important;
+      }
+      #st .pl em {
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        margin-top: 2px !important;
+        padding: 0 !important;
+        background: transparent !important;
+        color: #19234D !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        white-space: normal !important;
+        max-width: 100% !important;
+        font-size: 14px !important;
+        line-height: 1.3 !important;
+      }
+      #st .pl em span,
+      #st .pl em small {
+        display: block !important;
+        font-size: 12px !important;
+        color: #475569 !important;
+        white-space: normal !important;
+        margin-top: 2px !important;
+      }
+      #services-overview {
+        padding: 36px 16px !important;
+      }
+      #services-overview .section-head-center {
+        margin-bottom: 18px !important;
+      }
+      #services-overview .services-twosider-layout {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      #services-overview .services-twosider-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+      #services-overview .service-nav-row {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+        transform: none !important;
+        box-sizing: border-box !important;
+      }
+      #services-overview .service-nav-row.active {
+        transform: none !important;
+        border-color: #4F72FF !important;
+        background: rgba(79, 114, 255, 0.08) !important;
+        box-shadow: 0 8px 20px rgba(79, 114, 255, 0.14) !important;
+      }
+      #services-overview .nav-row-icon-box {
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0 !important;
+      }
+      #services-overview .nav-row-text {
+        min-width: 0 !important;
+      }
+      #services-overview .nav-row-title {
+        font-size: 14px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+      }
+      #services-overview .nav-row-text p,
+      #services-overview .nav-row-desc {
+        font-size: 12px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+      }
+      #services-overview .services-twosider-detail,
+      #services-overview .services-detail-panel {
+        display: none !important;
+      }
+      #services-overview .svc-mob-acc {
+        display: block;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
+        background: #ffffff;
+        border-radius: 0 0 14px 14px;
+        padding: 0 14px;
+        border: 0;
+      }
+      #services-overview .svc-mob-acc.open {
+        max-height: 600px;
+        opacity: 1;
+        padding: 12px 14px 16px;
+        border: 1.5px solid #4F72FF;
+        border-top: 0;
+        margin-top: -10px;
+      }
+      #services-overview .svc-mob-acc p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #475569;
+        margin: 0 0 10px;
+      }
+      #services-overview .svc-mob-acc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      #services-overview .svc-mob-acc li {
+        font-size: 13px;
+        color: #19234D;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      #services-overview .svc-mob-acc li::before {
+        content: "✓";
+        color: #4F72FF;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      #services-overview .svc-mob-acc a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #4F72FF;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        box-sizing: border-box;
+      }
+      html, body {
+        scroll-snap-type: none !important;
+      }
+      section {
+        min-height: auto !important;
+        height: auto !important;
+      }
+      #customization,
+      #services-cta {
+        padding: 36px 16px !important;
+      }
+      #services-cta .cta-banner-card,
+      #services-cta .cta-banner-inner {
+        padding: 20px !important;
+        border-radius: 20px !important;
+        box-sizing: border-box !important;
+      }
+      #services-cta .cta-banner-title {
+        font-size: 24px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+      }
+      #services-cta a,
+      #services-cta button {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        white-space: normal !important;
+        text-align: center !important;
+        padding: 13px 16px !important;
+      }
+      #customization .section-main-heading,
+      #customization .section-sub-desc,
+      #customization .custom-feature-item,
+      #services-cta .cta-banner-title,
+      #services-cta .cta-banner-desc {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+      }
+      #navbarWrap {
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        will-change: transform;
+        backface-visibility: hidden;
+      }
+      #training,
+      #why-choose-us {
+        padding: 32px 16px !important;
+        margin: 0 !important;
+      }
+      #training * {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #why-choose-us [id^="secEduPanel-"] {
+        display: none !important;
+      }
+      #why-choose-us [id^="secEduPanel-"].active,
+      #why-choose-us [id^="secEduPanel-"].is-active,
+      #why-choose-us [id^="secEduPanel-"][aria-hidden="false"] {
+        display: block !important;
+      }
+      #navbarWrap,
+      #navbarWrap *,
+      .glass-floating-wa,
+      .fab-lbl,
+      #regModalBackdrop,
+      #edyMobileSheet,
+      section *,
+      section *::before,
+      section *::after {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: none !important;
+        animation: none !important;
+      }
+      .fab-lbl {
+        background: rgba(25, 35, 77, 0.92) !important;
+      }
+      .svc-mob-item {
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+      .svc-mob-item:active {
+        transform: scale(0.97);
+      }
+      #navbarWrap,
+      #navbarWrap .nav-pill-container,
+      #navbarWrap .header-nav-wrap {
+        background: #FFFCF5 !important;
+      }
+      .sec-edu-tablist {
+        display: none !important;
+      }
+      .sec-mob-cat {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(79, 114, 255, 0.25);
+        background: #FFFFFF;
+        color: #19234D;
+        font-size: 14px;
+        font-weight: 700;
+        box-sizing: border-box;
+      }
+      .sec-edu-pause,
+      [aria-label*="Pause"] {
+        display: none !important;
+      }
+      .services-hero-section > .container,
+      section > .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .services-hero-section h1 {
+        font-size: 30px !important;
+        line-height: 1.18 !important;
+        margin-bottom: 12px !important;
+      }
+      .services-hero-section p {
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+      }
+      .services-hero-section [class*="grid"] {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+      }
+      section:nth-of-type(2) {
+        padding: 40px 16px !important;
+      }
+      section:nth-of-type(2) h2 {
+        font-size: 28px !important;
+        line-height: 1.22 !important;
+      }
+      section:nth-of-type(2) p {
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+      }
+    }
+  </style>
   <script>if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);</script>
 </head>
 
@@ -254,6 +799,78 @@
        2. SERVICES HERO HEADER
        ========================================================================= -->
   <section class="services-hero-section" style="padding:0;min-height:auto;background:#f3eee6;">
+    <div class="svc-mob-hero">
+      <h1>The Complete Enablement <span>Partnership</span></h1>
+      <p>Everything you need to transform your institution, from setup to ongoing support.</p>
+      <div class="svc-mob-grid" id="svcMobGrid">
+        <button type="button" class="svc-mob-item active" data-title="Software Platform" data-desc="Custom ERP built for every campus workflow." data-cnt="01 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <strong>Software</strong>
+        </button>
+        <button type="button" class="svc-mob-item" data-title="Guided Implementation" data-desc="Structured setup around your institution's processes." data-cnt="02 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <strong>Setup</strong>
+        </button>
+        <button type="button" class="svc-mob-item" data-title="Staff Training" data-desc="3–5 guided sessions for every department." data-cnt="03 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <strong>Training</strong>
+        </button>
+        <button type="button" class="svc-mob-item" data-title="Custom Workflows" data-desc="Tailored forms, approvals, and reports for your campus." data-cnt="04 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <strong>Customize</strong>
+        </button>
+        <button type="button" class="svc-mob-item" data-title="Institutional Website" data-desc="Modern, mobile-ready website included with EdyFi." data-cnt="05 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <strong>Website</strong>
+        </button>
+        <button type="button" class="svc-mob-item" data-title="Dedicated Support" data-desc="Get assistance throughout your digital journey." data-cnt="06 / 06">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <strong>Support</strong>
+        </button>
+      </div>
+      <div class="svc-mob-detail" id="svcMobDetail">
+        <div class="svc-mob-det-top">
+          <span class="svc-mob-det-ico" id="svcMobDetIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span class="svc-mob-det-cnt" id="svcMobDetCnt">01 / 06</span>
+        </div>
+        <h3 id="svcMobDetTitle">Software Platform</h3>
+        <p id="svcMobDetDesc">Custom ERP built for every campus workflow.</p>
+      </div>
+      <script>
+        (function () {
+          var items = Array.from(document.querySelectorAll('#svcMobGrid .svc-mob-item'));
+          var ico = document.getElementById('svcMobDetIco');
+          var cnt = document.getElementById('svcMobDetCnt');
+          var title = document.getElementById('svcMobDetTitle');
+          var desc = document.getElementById('svcMobDetDesc');
+          if (!items.length) return;
+          var idx = 0, timer = null;
+          function show(i) {
+            idx = (i + items.length) % items.length;
+            var btn = items[idx];
+            items.forEach(function (b, bi) { b.classList.toggle('active', bi === idx); });
+            var svg = btn.querySelector('svg');
+            if (ico && svg) ico.innerHTML = svg.outerHTML;
+            if (cnt) cnt.textContent = btn.getAttribute('data-cnt') || '';
+            if (title) title.textContent = btn.getAttribute('data-title') || '';
+            if (desc) desc.textContent = btn.getAttribute('data-desc') || '';
+          }
+          function start() {
+            if (timer) clearInterval(timer);
+            if (window.innerWidth > 768) return;
+            timer = setInterval(function () { if (!document.hidden) show(idx + 1); }, 2000);
+          }
+          items.forEach(function (btn, i) {
+            btn.addEventListener('click', function () { show(i); start(); });
+          });
+          start();
+        })();
+      </script>
+      <div class="svc-mob-cta">
+        <a href="#services-overview" class="svc-mob-btn primary">Explore All Services ↓</a>
+        <a href="contact.html#demo" class="svc-mob-btn secondary">Schedule a Consultation</a>
+      </div>
+    </div>
 <style>#wrap{width:100vw;overflow:hidden}#st{position:relative;width:1900px;height:710px;transform-origin:0 0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1a2456}
 #st .bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(243,238,230,.58) 0%,rgba(243,238,230,.68) 100%),url('assets/edyfi-institution-handshake.png') center 92%/auto 92% no-repeat,radial-gradient(circle at 50% 35%,#fff 0%,#f3eee6 75%);animation:fade 1s both}@keyframes fade{from{opacity:0}}
 #st h1{position:absolute;left:0;width:1900px;top:158px;margin:0;text-align:center;font:800 58px/70px Outfit,sans-serif;letter-spacing:-1.5px}
@@ -271,7 +888,8 @@
 @media(prefers-reduced-motion:reduce){#st *{animation:none!important;opacity:1!important}}</style>
 <div id="wrap"><div id="st"><div class="bg"></div><h1><span style="--i:0">The</span> <span style="--i:1">Complete</span> <span style="--i:2">Enablement</span> <span class="bl" style="--i:3">Partnership</span></h1><p>EdyFi doesn't simply hand over software. We partner with your leadership, faculty, and administration to build your digital presence, configure custom workflows, train your team, and deliver ongoing human support from Day 1.</p>
 <a href="#services-overview" class="b b1">Explore All Services ↓</a><a href="contact.html" class="b b2">Schedule a Consultation</a><svg class="ln"><defs><linearGradient id="g"><stop offset="0" stop-color="#4f6ef7"/><stop offset="1" stop-color="#f6a53a"/></linearGradient></defs></svg><button class="pl" style="left:256px;top:575px;width:169px;height:63px;--n:0"><span class="ib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></span>Software<em>Custom ERP for every campus operation</em></button><button class="pl" style="left:473px;top:575px;width:227px;height:63px;--n:1"><span class="ib"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>Implementation<em>Guided setup around your institution</em></button><button class="pl" style="left:748px;top:575px;width:160px;height:63px;--n:2"><span class="ib"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span>Training<em>3–5 guided sessions for every team</em></button><button class="pl" style="left:956px;top:575px;width:213px;height:63px;--n:3"><span class="ib"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>Customization<em>Workflows built around your needs</em></button><button class="pl" style="left:1217px;top:575px;width:159px;height:64px;--n:4"><span class="ib"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Website<em>Free institutional website included</em></button><button class="pl" style="left:1424px;top:575px;width:158px;height:63px;--n:5"><span class="ib"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>Support<em>Human support from Day 1</em></button></div></div><script>(()=>{const st=document.getElementById('st'),P=[...st.querySelectorAll('.pl')],svg=st.querySelector('svg.ln');let c=-1,t,hold=false;
-const fit=()=>{const k=innerWidth/1900;st.style.transform=`scale(${k})`;document.getElementById('wrap').style.height=710*k+'px'};addEventListener('resize',fit);fit();
+const fit=()=>{if(innerWidth<=768){st.style.transform='';document.getElementById('wrap').style.height='auto';return;}const k=innerWidth/1900;st.style.transform=`scale(${k})`;document.getElementById('wrap').style.height=710*k+'px'};addEventListener('resize',fit);fit();
+(function(){const stEl=document.getElementById('st');if(!stEl||document.getElementById('stDots'))return;const dots=document.createElement('div');dots.id='stDots';dots.style.display='none';const pls=Array.from(stEl.querySelectorAll('.pl'));pls.forEach((_,i)=>{const d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d);});stEl.appendChild(dots);const sync=()=>{const idx=pls.findIndex(p=>p.classList.contains('on'));Array.from(dots.children).forEach((d,i)=>d.classList.toggle('on',i===idx));};new MutationObserver(sync).observe(stEl,{subtree:true,attributes:true,attributeFilter:['class']});sync();})();
 let heroScrolling=false;
 window.addEventListener('wheel',e=>{
   if(heroScrolling)return;
@@ -1374,6 +1992,7 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
 
       <!-- 5-Tab Glass Pill Bar -->
       <div class="sec-edu-tabs-wrap">
+        <select id="secMobCat" class="sec-mob-cat" aria-label="Select security category"></select>
         <div class="sec-edu-tablist" role="tablist" aria-label="Enterprise Data Security Modules">
           <button type="button" class="sec-edu-tab" role="tab" aria-selected="true" aria-controls="secEduPanel-0" id="secEduTab-0" data-idx="0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -2510,7 +3129,7 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
       });
     });
     setInterval(() => {
-      if (svcHover || document.hidden) return;
+      if (window.innerWidth <= 768 || svcHover || document.hidden) return;
       svcIdx = (svcIdx + 1) % svcRows.length;
       svcRows[svcIdx].click();
     }, 3000);
@@ -2525,7 +3144,7 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
     const clearStepTimer = () => { if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; } };
     const scheduleNextStep = (delay) => {
       clearStepTimer();
-      if (!isVisible || isPaused || document.hidden) return;
+      if (window.innerWidth <= 768 || !isVisible || isPaused || document.hidden) return;
       stepTimer = setTimeout(() => {
         stepIdx = (stepIdx + 1) % steps.length;
         showStep(stepIdx);
@@ -2629,6 +3248,84 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
       if ('MutationObserver' in window) new MutationObserver(bind).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+  <script>
+    (function () {
+      var nav = document.querySelector('#services-overview .services-twosider-nav');
+      if (!nav) return;
+      var rows = Array.from(nav.querySelectorAll('.service-nav-row'));
+      rows.forEach(function (row, idx) {
+        var targetId = row.getAttribute('data-target');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+        var acc = document.createElement('div');
+        acc.className = 'svc-mob-acc' + (idx === 0 ? ' open' : '');
+        var desc = panel.querySelector('p');
+        var items = Array.from(panel.querySelectorAll('li, .cap-item, .feature-item')).slice(0, 5);
+        var cta = panel.querySelector('a');
+        var html = desc ? '<p>' + desc.textContent.trim() + '</p>' : '';
+        if (items.length) html += '<ul>' + items.map(function (it) { return '<li>' + it.textContent.trim() + '</li>'; }).join('') + '</ul>';
+        if (cta) html += '<a href="' + cta.getAttribute('href') + '">' + cta.textContent.trim() + '</a>';
+        acc.innerHTML = html;
+        row.insertAdjacentElement('afterend', acc);
+        row.addEventListener('click', function () {
+          if (window.innerWidth > 768) return;
+          var wasOpen = acc.classList.contains('open');
+          nav.querySelectorAll('.svc-mob-acc').forEach(function (a) { a.classList.remove('open'); });
+          if (!wasOpen) acc.classList.add('open');
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var sel = document.getElementById('secMobCat');
+      var tabs = Array.from(document.querySelectorAll('.sec-edu-tablist .sec-edu-tab'));
+      if (!sel || !tabs.length) return;
+      tabs.forEach(function (t, i) {
+        var opt = document.createElement('option');
+        opt.value = String(i);
+        var sp = t.querySelector('span');
+        opt.textContent = sp ? sp.textContent.trim() : t.textContent.trim();
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function () {
+        var idx = parseInt(this.value, 10);
+        if (tabs[idx]) tabs[idx].click();
+      });
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { sel.value = String(i); });
+      });
+      var prev = document.getElementById('secEduPrev');
+      var next = document.getElementById('secEduNext');
+      var secEl = document.getElementById('why-choose-us');
+      var autoTimer = null, inView = false;
+      function syncSel() {
+        var idx = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        if (idx >= 0) sel.value = String(idx);
+        return idx >= 0 ? idx : 0;
+      }
+      function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+      function startAuto() {
+        stopAuto();
+        if (!inView || document.hidden) return;
+        autoTimer = setInterval(function () {
+          var nextIdx = (syncSel() + 1) % tabs.length;
+          if (tabs[nextIdx]) tabs[nextIdx].click();
+          sel.value = String(nextIdx);
+        }, 2000);
+      }
+      function resetAuto() { stopAuto(); startAuto(); }
+      sel.addEventListener('change', resetAuto);
+      if (prev) prev.addEventListener('click', function () { setTimeout(syncSel, 10); resetAuto(); });
+      if (next) next.addEventListener('click', function () { setTimeout(syncSel, 10); resetAuto(); });
+      if (secEl && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          inView = es[0].isIntersecting;
+          if (inView) startAuto(); else stopAuto();
+        }, { threshold: 0.2 }).observe(secEl);
+      }
     })();
   </script>
 </body>
