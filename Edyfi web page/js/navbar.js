@@ -164,6 +164,8 @@
       var langEl = document.querySelector('#navbarWrap .language-selector');
       if (langEl) {
         var langClone = langEl.cloneNode(true);
+        var mobLangLbl = langClone.querySelector('#currentLangLabel');
+        if (mobLangLbl) mobLangLbl.id = 'currentLangLabelMobile';
         langClone.style.cssText = 'display:flex !important;align-items:center;justify-content:space-between;padding:8px 10px;border-top:1px solid rgba(25,35,77,0.08);margin-top:4px;';
         sheet.appendChild(langClone);
       }
