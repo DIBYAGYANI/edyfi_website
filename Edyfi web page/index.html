@@ -11,10 +11,18 @@
   <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+  </noscript>
 
+  <link rel="preload" as="image" href="assets/edyfi-logo-nav.png" fetchpriority="high">
   <!-- Core Stylesheet (Theme v6.3 - Enterprise Data Security) -->
   <link rel="stylesheet" href="css/style.css?v=18.0">
   <!-- Edy Hero Multi-Slide Animation Stylesheet -->
@@ -24,6 +32,27 @@
     body {
       overflow-x: clip;
       scroll-behavior: smooth;
+    }
+
+    @media (max-width: 768px) {
+      #modules-overview,
+      #portals-ecosystem,
+      #meet-edyai,
+      #roi-calculator,
+      #onboarded-institutes,
+      #education-stages {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 600px;
+      }
+      #modules-overview *,
+      #portals-ecosystem *,
+      #meet-edyai *,
+      #roi-calculator *,
+      #onboarded-institutes *,
+      #education-stages * {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
     }
 
     .edy-sec,
@@ -2999,7 +3028,7 @@
       <h2 class="tour-h2">One Minute. Endless Possibilities.</h2>
 
       <div class="tour-theatre is-paused" id="tourTheatre">
-        <video id="edyTourVideo" muted playsinline preload="metadata">
+        <video id="edyTourVideo" muted playsinline preload="none">
           <source src="assets/edyfi-launch-smooth.mp4" type="video/mp4">
         </video>
         <div class="tour-controls">
@@ -7077,21 +7106,26 @@
         document.getElementById('roiAnnual').textContent = '₹' + annual.toLocaleString('en-IN');
         document.getElementById('roiSavings').textContent = '₹' + savings.toLocaleString('en-IN') + '/yr';
       }
-      roiRange.addEventListener('input', calcRoi);
-      document.querySelectorAll('.roi-addon').forEach(function (c) { c.addEventListener('change', calcRoi); });
-      document.querySelectorAll('#roiTypeBtns .mod-cat-btn').forEach(function (b) {
-        b.onclick = function () {
-          document.querySelectorAll('#roiTypeBtns .mod-cat-btn').forEach(function (x) { x.classList.remove('active'); });
-          b.classList.add('active'); roiRate = parseInt(b.getAttribute('data-rate'), 10); calcRoi();
-        };
-      });
-      calcRoi();
+      if (roiRange) {
+        roiRange.addEventListener('input', calcRoi);
+        document.querySelectorAll('.roi-addon').forEach(function (c) { c.addEventListener('change', calcRoi); });
+        document.querySelectorAll('#roiTypeBtns .mod-cat-btn').forEach(function (b) {
+          b.onclick = function () {
+            document.querySelectorAll('#roiTypeBtns .mod-cat-btn').forEach(function (x) { x.classList.remove('active'); });
+            b.classList.add('active'); roiRate = parseInt(b.getAttribute('data-rate'), 10); calcRoi();
+          };
+        });
+        calcRoi();
+      }
 
       var tIdx = 0, tTrack = document.getElementById('testiTrack'), tTotal = 3;
-      function goTesti(n) { tIdx = (n + tTotal) % tTotal; tTrack.style.transform = 'translateX(-' + (tIdx * 100) + '%)'; }
-      document.getElementById('testiPrev').onclick = function () { goTesti(tIdx - 1); };
-      document.getElementById('testiNext').onclick = function () { goTesti(tIdx + 1); };
-      setInterval(function () { goTesti(tIdx + 1); }, 5500);
+      if (tTrack) {
+        function goTesti(n) { tIdx = (n + tTotal) % tTotal; tTrack.style.transform = 'translateX(-' + (tIdx * 100) + '%)'; }
+        var tp = document.getElementById('testiPrev'), tn = document.getElementById('testiNext');
+        if (tp) tp.onclick = function () { goTesti(tIdx - 1); };
+        if (tn) tn.onclick = function () { goTesti(tIdx + 1); };
+        setInterval(function () { goTesti(tIdx + 1); }, 5500);
+      }
 
       document.querySelectorAll('#homeFaqAcc .faq-acc-btn').forEach(function (btn) {
         btn.onclick = function () {
