@@ -14094,3 +14094,37 @@ html, body {
   visibility: visible !important;
 }
 
+
+/* Global desktop viewport proportions (100% zoom balanced scaling, no CSS zoom/transform) */
+@media (min-width: 1024px) {
+  .container,
+  .edy-wrap,
+  .m35-wrap,
+  .edyai-wrap,
+  .est-wrap,
+  .p6-wrap,
+  .sec-edu-container {
+    max-width: min(1440px, 92vw) !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .edy-h2,
+  .section-main-heading,
+  .institutional-heading {
+    font-size: clamp(32px, 2.8vw, 46px) !important;
+    line-height: 1.15;
+  }
+
+  .edy-lead,
+  .section-sub-desc,
+  .institutional-desc {
+    font-size: clamp(16px, 1.25vw, 19px);
+    line-height: 1.6;
+  }
+
+  main > section,
+  body > section {
+    scroll-margin-top: 84px;
+  }
+}

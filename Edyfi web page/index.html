@@ -35,20 +35,27 @@
     }
 
     @media (max-width: 768px) {
+
       #modules-overview,
       #portals-ecosystem,
       #meet-edyai,
       #roi-calculator,
       #onboarded-institutes,
-      #education-stages {
+      #education-stages,
+      #edyfi-tour-60s {
         content-visibility: auto;
         contain-intrinsic-size: auto 600px;
       }
+
       #modules-overview *,
       #portals-ecosystem *,
       #meet-edyai *,
       #roi-calculator *,
       #onboarded-institutes *,
+      #portals-ecosystem .p6-chip,
+      #portals-ecosystem .p6-stage img,
+      #portals-ecosystem .p6-stage::before { animation: none !important; }
+      #portals-ecosystem .p6-chip { background: rgba(255,255,255,0.96) !important; }
       #education-stages * {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -81,7 +88,28 @@
     }
   </style>
   <link rel="stylesheet" href="css/navbar.css">
-  <script>if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);</script>
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) window.scrollTo(0, 0);</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EdyFi",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, Android",
+    "url": "https://edyfi.in/",
+    "description": "AI-Powered Education ERP & Campus Management System for K-12 schools, colleges & coaching institutes."
+  }
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EdyFi">
+  <meta property="og:title" content="EdyFi — One Nation, Many Languages, One Smart Education Management System">
+  <meta property="og:description" content="KG To PG Education Management Solutions. Transform Your Institution with AI-Powered Excellence — EdyFi.">
+  <meta property="og:image" content="https://edyfi.in/assets/edyfi-og-share.png">
+  <meta property="og:image:alt" content="EdyFi AI-Powered Education ERP &amp; Campus Management System">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EdyFi — One Nation, Many Languages, One Smart Education Management System">
+  <meta name="twitter:description" content="KG To PG Education Management Solutions. Transform Your Institution with AI-Powered Excellence — EdyFi.">
+  <meta name="twitter:image" content="https://edyfi.in/assets/edyfi-og-share.png">
 </head>
 
 <body>
@@ -91,7 +119,8 @@
 
       <!-- Brand Logo (Works as Home Button) -->
       <div class="brand-logo-wrap">
-        <a href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="brand-logo" aria-label="EdyFi Home">
+        <a href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="brand-logo"
+          aria-label="EdyFi Home">
           <img src="assets/edyfi-logo-nav.png" alt="EdyFi" class="brand-logo-img">
         </a>
       </div>
@@ -296,7 +325,12 @@
         </a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button class="mobile-menu-btn" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#19234D" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></button>
+        <button class="mobile-menu-btn" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="#19234D" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg></button>
       </div>
     </div>
   </header>
@@ -330,8 +364,12 @@
         flex-direction: column;
         justify-content: space-between;
       }
+
       @media (max-width: 900px) {
-        #hero { height: auto; min-height: 100dvh; }
+        #hero {
+          height: auto;
+          min-height: 100dvh;
+        }
       }
 
       #hero .wrap {
@@ -362,9 +400,15 @@
         animation: hxDrift 18s ease-in-out infinite alternate;
         will-change: transform
       }
+
       @keyframes hxDrift {
-        0% { filter: saturate(1); }
-        100% { filter: saturate(1.12); }
+        0% {
+          filter: saturate(1);
+        }
+
+        100% {
+          filter: saturate(1.12);
+        }
       }
 
       #hero .hx-shade {
@@ -384,11 +428,23 @@
         background: linear-gradient(to bottom, rgba(251, 250, 247, 0), #FBFAF7)
       }
 
-      #hero .hv-s p { margin-bottom: 0 !important; }
-      #hero .hx-btns { margin-top: 30px !important; }
-      @media (min-width: 901px) {
-        #hero .hx-nav, #hero .hx-dots, #hero .edy-hero-nav { right: 28px !important; }
+      #hero .hv-s p {
+        margin-bottom: 0 !important;
       }
+
+      #hero .hx-btns {
+        margin-top: 30px !important;
+      }
+
+      @media (min-width: 901px) {
+
+        #hero .hx-nav,
+        #hero .hx-dots,
+        #hero .edy-hero-nav {
+          right: 28px !important;
+        }
+      }
+
       #hero .hv {
         position: relative;
         z-index: 2;
@@ -1444,12 +1500,24 @@
           min-height: auto
         }
 
-        #hero .hv-s p { margin-bottom: 0 !important; }
-      #hero .hx-btns { margin-top: 30px !important; }
-      @media (min-width: 901px) {
-        #hero .hx-nav, #hero .hx-dots, #hero .edy-hero-nav { right: 28px !important; }
-      }
-      #hero .hv {
+        #hero .hv-s p {
+          margin-bottom: 0 !important;
+        }
+
+        #hero .hx-btns {
+          margin-top: 30px !important;
+        }
+
+        @media (min-width: 901px) {
+
+          #hero .hx-nav,
+          #hero .hx-dots,
+          #hero .edy-hero-nav {
+            right: 28px !important;
+          }
+        }
+
+        #hero .hv {
           grid-template-columns: 1fr;
           text-align: center;
           padding-top: 108px;
@@ -1507,7 +1575,8 @@
           </div>
         </div>
         <div class="hx-btns"><a href="register.html">Start Free Trial ↗</a><a class="outline"
-            href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank" rel="noopener noreferrer">Book a Live Demo</a></div>
+            href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank"
+            rel="noopener noreferrer">Book a Live Demo</a></div>
       </div>
       <div class="hv-stage" id="hvStage" aria-hidden="true"></div>
     </div>
@@ -2914,6 +2983,7 @@
         color: #FFFFFF;
         overflow: hidden;
       }
+
       #edyfi-tour-60s .tour-wrap {
         position: relative;
         width: 100%;
@@ -2923,7 +2993,11 @@
         opacity: 0;
         transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      #edyfi-tour-60s.in-view .tour-wrap { opacity: 1; }
+
+      #edyfi-tour-60s.in-view .tour-wrap {
+        opacity: 1;
+      }
+
       #edyfi-tour-60s .tour-h2 {
         margin: 0 0 14px;
         text-align: center;
@@ -2932,6 +3006,7 @@
         color: #FFFFFF !important;
         letter-spacing: -0.02em;
       }
+
       #edyfi-tour-60s .tour-theatre {
         position: relative;
         width: auto;
@@ -2944,12 +3019,14 @@
         background: #060914;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       }
+
       #edyfi-tour-60s video {
         width: 100%;
         height: 100%;
         object-fit: contain;
         display: block;
       }
+
       #edyfi-tour-60s .tour-controls {
         position: absolute;
         left: 0;
@@ -2964,12 +3041,14 @@
         pointer-events: none;
         transition: opacity 0.25s ease;
       }
+
       #edyfi-tour-60s .tour-theatre:hover .tour-controls,
       #edyfi-tour-60s .tour-theatre:focus-within .tour-controls,
       #edyfi-tour-60s .tour-theatre.is-touch .tour-controls {
         opacity: 1;
         pointer-events: auto;
       }
+
       #edyfi-tour-60s .t-btn {
         width: 34px;
         height: 34px;
@@ -2984,7 +3063,11 @@
         flex-shrink: 0;
         transition: background 0.2s ease;
       }
-      #edyfi-tour-60s .t-btn:hover { background: #4F72FF; }
+
+      #edyfi-tour-60s .t-btn:hover {
+        background: #4F72FF;
+      }
+
       #edyfi-tour-60s .t-prog {
         flex: 1;
         height: 6px;
@@ -2993,11 +3076,13 @@
         cursor: pointer;
         overflow: hidden;
       }
+
       #edyfi-tour-60s .t-prog-fill {
         height: 100%;
         width: 0%;
         background: linear-gradient(90deg, #4F72FF, #FFBD58);
       }
+
       #edyfi-tour-60s .tour-chapters {
         display: flex;
         flex-wrap: wrap;
@@ -3005,6 +3090,7 @@
         gap: 10px;
         margin-top: 22px;
       }
+
       #edyfi-tour-60s .t-chap {
         padding: 9px 18px;
         border-radius: 999px;
@@ -3016,7 +3102,12 @@
         cursor: pointer;
         transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
       }
-      #edyfi-tour-60s .t-chap:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
+
+      #edyfi-tour-60s .t-chap:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateY(-1px);
+      }
+
       #edyfi-tour-60s .t-chap.active {
         background: #4F72FF;
         border-color: #FFBD58;
@@ -3033,17 +3124,32 @@
         </video>
         <div class="tour-controls">
           <button type="button" class="t-btn" id="tourPlayBtn" aria-label="Play or pause video">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
           </button>
           <button type="button" class="t-btn" id="tourReplayBtn" aria-label="Replay video">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
           </button>
-          <div class="t-prog" id="tourProg"><div class="t-prog-fill" id="tourProgFill"></div></div>
+          <div class="t-prog" id="tourProg">
+            <div class="t-prog-fill" id="tourProgFill"></div>
+          </div>
           <button type="button" class="t-btn" id="tourMuteBtn" aria-label="Mute or unmute">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
           </button>
           <button type="button" class="t-btn" id="tourFsBtn" aria-label="Fullscreen">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
           </button>
         </div>
       </div>
@@ -3072,7 +3178,7 @@
 
         setInterval(function () {
           if (ambCtx && !vid.paused && vid.readyState >= 2) {
-            try { ambCtx.drawImage(vid, 0, 0, ambCanvas.width, ambCanvas.height); } catch (e) {}
+            try { ambCtx.drawImage(vid, 0, 0, ambCanvas.width, ambCanvas.height); } catch (e) { }
           }
         }, 100);
 
@@ -3102,7 +3208,7 @@
           new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               sec.classList.toggle('in-view', e.isIntersecting);
-              if (e.isIntersecting) { vid.muted = true; vid.play().catch(function () {}); }
+              if (e.isIntersecting) { vid.muted = true; vid.play().catch(function () { }); }
               else { vid.pause(); }
             });
           }, { threshold: 0.12 }).observe(sec);
@@ -4264,6 +4370,7 @@
           grid-template-columns: 1fr
         }
       }
+
       #modules-overview .m35-mob-cat,
       #modules-overview .m35-mob-card,
       #modules-overview .m35-mob-controls {
@@ -4274,19 +4381,23 @@
         #modules-overview {
           padding: 48px 0 !important;
         }
+
         #modules-overview .m35-wrap {
           padding: 0 16px !important;
         }
+
         #modules-overview .m35-tabs,
         #modules-overview .m35-list,
         #modules-overview .m35-bbar,
         #modules-overview .m35-nav {
           display: none !important;
         }
+
         #modules-overview .m35-grid {
           grid-template-columns: 1fr !important;
           gap: 12px !important;
         }
+
         #modules-overview .m35-mob-cat {
           display: block;
           width: 100%;
@@ -4301,6 +4412,7 @@
           box-shadow: 0 4px 14px rgba(11, 18, 48, 0.05);
           outline: none;
         }
+
         #modules-overview .m35-mob-card {
           display: flex;
           align-items: flex-start;
@@ -4311,6 +4423,7 @@
           border: 1px solid rgba(25, 35, 77, 0.08);
           box-shadow: 0 8px 22px rgba(11, 18, 48, 0.06);
         }
+
         #modules-overview .m35-mob-ico {
           width: 40px;
           height: 40px;
@@ -4323,6 +4436,7 @@
           font-size: 20px;
           flex-shrink: 0;
         }
+
         #modules-overview .m35-mob-title {
           font-family: 'Outfit', sans-serif;
           font-size: 16px;
@@ -4330,12 +4444,14 @@
           color: #19234D;
           margin: 0 0 4px 0;
         }
+
         #modules-overview .m35-mob-desc {
           font-size: 13px;
           line-height: 1.45;
           color: #475569;
           margin: 0;
         }
+
         #modules-overview .m35-screen-img {
           left: 0 !important;
           top: 0 !important;
@@ -4345,6 +4461,7 @@
           box-sizing: border-box !important;
           object-fit: contain !important;
         }
+
         #modules-overview .m35-mob-controls {
           display: flex;
           align-items: center;
@@ -4356,6 +4473,7 @@
           border: 1px solid rgba(25, 35, 77, 0.08);
           box-shadow: 0 6px 18px rgba(11, 18, 48, 0.05);
         }
+
         #modules-overview .m35-mob-btn {
           width: 34px;
           height: 34px;
@@ -4371,12 +4489,14 @@
           cursor: pointer;
           flex-shrink: 0;
         }
+
         #modules-overview .m35-mob-cnt {
           font-size: 12px;
           font-weight: 700;
           color: #19234D;
           white-space: nowrap;
         }
+
         #modules-overview .m35-mob-bar {
           flex: 1;
           height: 5px;
@@ -4385,7 +4505,8 @@
           overflow: hidden;
           min-width: 40px;
         }
-        #modules-overview .m35-mob-bar > i {
+
+        #modules-overview .m35-mob-bar>i {
           display: block;
           height: 100%;
           width: 3%;
@@ -4417,7 +4538,8 @@
           <div id="m35MobIcon" class="m35-mob-ico">📊</div>
           <div style="min-width:0">
             <h3 id="m35MobTitle" class="m35-mob-title">Executive Dashboard</h3>
-            <p id="m35MobDesc" class="m35-mob-desc">Real-time command center tracking admissions, attendance, fee collections, and daily campus alerts in one view.</p>
+            <p id="m35MobDesc" class="m35-mob-desc">Real-time command center tracking admissions, attendance, fee
+              collections, and daily campus alerts in one view.</p>
           </div>
         </div>
         <div class="m35-list" id="m35List">
@@ -4686,10 +4808,38 @@
         transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
         will-change: transform, opacity
       }
-      @keyframes p6InL{from{opacity:.2;transform:translateX(-48px)}to{opacity:1;transform:none}}
-      @keyframes p6InR{from{opacity:.2;transform:translateX(48px)}to{opacity:1;transform:none}}
-      #portals-ecosystem .p6-row:nth-child(odd).in-view{animation:p6InL .7s cubic-bezier(.22,1,.36,1) both}
-      #portals-ecosystem .p6-row:nth-child(even).in-view{animation:p6InR .7s cubic-bezier(.22,1,.36,1) both}
+
+      @keyframes p6InL {
+        from {
+          opacity: .2;
+          transform: translateX(-48px)
+        }
+
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+
+      @keyframes p6InR {
+        from {
+          opacity: .2;
+          transform: translateX(48px)
+        }
+
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+
+      #portals-ecosystem .p6-row:nth-child(odd).in-view {
+        animation: p6InL .7s cubic-bezier(.22, 1, .36, 1) both
+      }
+
+      #portals-ecosystem .p6-row:nth-child(even).in-view {
+        animation: p6InR .7s cubic-bezier(.22, 1, .36, 1) both
+      }
 
       #portals-ecosystem .p6-row.in-view {
         opacity: 1;
@@ -4697,13 +4847,27 @@
       }
 
       @keyframes p6Float {
-        0%, 100% { transform: translateY(0) }
-        50% { transform: translateY(-6px) }
+
+        0%,
+        100% {
+          transform: translateY(0)
+        }
+
+        50% {
+          transform: translateY(-6px)
+        }
       }
 
       @keyframes p6Orbit {
-        0%, 100% { transform: translate(0, 0) }
-        50% { transform: translate(4px, -6px) }
+
+        0%,
+        100% {
+          transform: translate(0, 0)
+        }
+
+        50% {
+          transform: translate(4px, -6px)
+        }
       }
 
       #portals-ecosystem .p6-stage {
@@ -4736,8 +4900,15 @@
       }
 
       @keyframes p6GlowFlow {
-        0%, 100% { background-position: 0% 50% }
-        50% { background-position: 100% 50% }
+
+        0%,
+        100% {
+          background-position: 0% 50%
+        }
+
+        50% {
+          background-position: 100% 50%
+        }
       }
 
       #portals-ecosystem .p6-stage::before {
@@ -4786,8 +4957,17 @@
         flex-shrink: 0
       }
 
-      #portals-ecosystem .p6-chip.tl { top: 4px; left: 4px; animation-delay: 0s }
-      #portals-ecosystem .p6-chip.br { bottom: 6px; right: 4px; animation-delay: -3s }
+      #portals-ecosystem .p6-chip.tl {
+        top: 4px;
+        left: 4px;
+        animation-delay: 0s
+      }
+
+      #portals-ecosystem .p6-chip.br {
+        bottom: 6px;
+        right: 4px;
+        animation-delay: -3s
+      }
 
       #portals-ecosystem .p6-stage img {
         image-rendering: -webkit-optimize-contrast;
@@ -4816,10 +4996,12 @@
           padding: 10px;
           border-radius: 20px
         }
+
         #portals-ecosystem .p6-stage img {
           width: 96%;
           border-radius: 14px
         }
+
         #portals-ecosystem .p6-chip {
           font-size: 10px;
           padding: 4px 8px
@@ -5061,8 +5243,13 @@
         <!-- Row 1: Visual Left | Content Right -->
         <div class="p6-row" id="p6-row-1">
           <div class="p6-stage">
-            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>35+ ERP Modules</span>
-            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Role Access</span>
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-4 4 4 5-5" />
+              </svg>35+ ERP Modules</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>Role Access</span>
             <img src="assets/web-application-dashboards-2x.png" alt="EdyFi Web Application" loading="lazy">
           </div>
           <div class="p6-info">
@@ -5096,11 +5283,17 @@
               <li><i>✓</i>EdyAI Assistant: AI lesson planning, smart rubric drafting &amp; instant parent update helper
               </li>
             </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank" rel="noopener noreferrer" class="p6-btn">Download ProPanel App</a>
+            <a href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank"
+              rel="noopener noreferrer" class="p6-btn">Download ProPanel App</a>
           </div>
           <div class="p6-stage">
-            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>30s Attendance</span>
-            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>NEP Rubrics</span>
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>30s Attendance</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+              </svg>NEP Rubrics</span>
             <img src="assets/teaching-staff-app.png" alt="EdyFi Teaching Staff Mobile App" loading="lazy">
           </div>
         </div>
@@ -5108,8 +5301,14 @@
         <!-- Row 3: Visual Left | Content Right -->
         <div class="p6-row" id="p6-row-3">
           <div class="p6-stage">
-            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Live Bus GPS</span>
-            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7z"/></svg>RFID Gate Pass</span>
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>Live Bus GPS</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7z" />
+              </svg>RFID Gate Pass</span>
             <img src="assets/non-teaching-staff-app.png" alt="EdyFi Non-Teaching Staff Mobile App" loading="lazy">
           </div>
           <div class="p6-info">
@@ -5125,7 +5324,8 @@
               <li><i>✓</i>EdyAI Assistant: Voice-assisted task updates, smart route &amp; gate alerts &amp; facility
                 guidance</li>
             </ul>
-            <a href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank" rel="noopener noreferrer" class="p6-btn">Download ProPanel App</a>
+            <a href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank"
+              rel="noopener noreferrer" class="p6-btn">Download ProPanel App</a>
           </div>
         </div>
 
@@ -5142,11 +5342,19 @@
               <li><i>✓</i>360° NEP Digital Report Cards, Exam Datesheets &amp; Homework Feed</li>
               <li><i>✓</i>Direct Safe Communication with Faculty &amp; Online PTM Video Slots</li>
             </ul>
-            <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="p6-btn">Download EdyFi App</a>
+            <a target="_blank" rel="noopener noreferrer"
+              href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="p6-btn">Download EdyFi
+              App</a>
           </div>
           <div class="p6-stage">
-            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>1-Click Fee UPI</span>
-            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>360° Report Cards</span>
+            <span class="p6-chip tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>1-Click Fee UPI</span>
+            <span class="p6-chip br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>360° Report Cards</span>
             <img src="assets/student-parent-phones-hd.png" alt="EdyFi Student and Parent Mobile App" loading="lazy">
           </div>
         </div>
@@ -5452,19 +5660,24 @@
         #meet-edyai {
           padding: 40px 0 !important;
         }
+
         #meet-edyai .edyai-wrap {
           padding: 0 16px !important;
         }
+
         #meet-edyai .edy-badge {
           display: none !important;
         }
+
         #meet-edyai .edyai-head {
           margin-bottom: 16px !important;
         }
+
         #meet-edyai .edyai-grid {
           grid-template-columns: 1fr !important;
           gap: 16px !important;
         }
+
         #meet-edyai .edyai-card {
           display: flex;
           flex-direction: column;
@@ -5472,10 +5685,12 @@
           border-radius: 20px !important;
           background: #ffffff !important;
         }
+
         #meet-edyai .edyai-topbar {
           order: 1;
           margin-bottom: 12px;
         }
+
         #meet-edyai .edyai-saved {
           order: 6;
           margin-top: 12px;
@@ -5485,12 +5700,14 @@
           justify-content: space-between;
           display: flex;
         }
+
         #meet-edyai .edyai-roles {
           order: 2;
           display: grid !important;
           grid-template-columns: 1fr 1fr !important;
           gap: 8px !important;
         }
+
         #meet-edyai .edyai-rbtn {
           width: 100%;
           justify-content: center;
@@ -5498,31 +5715,36 @@
           font-size: 13px !important;
           border-radius: 12px !important;
         }
+
         #meet-edyai .edyai-chips {
           order: 3;
           display: flex !important;
           flex-direction: column !important;
           gap: 8px !important;
         }
-        #meet-edyai .edyai-chips > * {
+
+        #meet-edyai .edyai-chips>* {
           width: 100% !important;
           text-align: left !important;
           padding: 10px 14px !important;
           border-radius: 12px !important;
           white-space: normal !important;
         }
+
         #meet-edyai .edyai-form {
           order: 4;
           position: relative;
           display: flex !important;
           align-items: center;
         }
+
         #meet-edyai #edyaiInput {
           width: 100% !important;
           padding: 12px 48px 12px 16px !important;
           border-radius: 999px !important;
           border: 1.5px solid rgba(79, 114, 255, 0.28) !important;
         }
+
         #meet-edyai .edyai-form button {
           position: absolute;
           right: 6px;
@@ -5536,20 +5758,24 @@
           align-items: center;
           justify-content: center;
         }
+
         #meet-edyai .edyai-form button::after {
           content: "↑";
           font-size: 16px;
           color: #ffffff;
           font-weight: 700;
         }
+
         #meet-edyai .edyai-stage {
           order: 5;
         }
+
         #meet-edyai .edyai-portals {
           display: grid !important;
           grid-template-columns: 1fr 1fr !important;
           gap: 6px !important;
         }
+
         #meet-edyai .edyai-race {
           flex-direction: column !important;
           gap: 4px !important;
@@ -6275,21 +6501,25 @@
         #roi-calculator .edy-wrap {
           padding: 0 16px !important
         }
+
         #roi-calculator .est-left,
         #roi-calculator .est-right {
           padding: 18px 16px !important;
           border-radius: 20px !important
         }
+
         #roi-calculator .est-seg {
           grid-template-columns: 1fr 1fr !important;
           gap: 8px !important;
           padding: 6px !important
         }
+
         #roi-calculator .est-seg-btn {
           white-space: nowrap !important;
           font-size: 13px !important;
           padding: 10px 8px !important
         }
+
         #roi-calculator .est-seg-btn:nth-child(3) {
           grid-column: 1 / -1
         }
@@ -6359,7 +6589,8 @@
               </div>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:12px;color:#55607F">
-              <span>100</span><span>2,500</span><span>5,000+</span></div>
+              <span>100</span><span>2,500</span><span>5,000+</span>
+            </div>
           </div>
           <div>
             <label style="font-weight:700;font-size:13.5px;color:#0B1230;display:block;margin-bottom:10px">Billing
@@ -7437,13 +7668,14 @@
             Colleges, Universities, and Coaching Institutes across India and globally.</p>
         </div>
         <div class="ft-apps">
-          <a target="_blank" rel="noopener noreferrer" href="https://edyfi.in/" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
-              fill="currentColor">
+          <a target="_blank" rel="noopener noreferrer" href="https://edyfi.in/" class="ft-app-btn"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
             </svg><span>iOS App</span></a>
-          <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="ft-app-btn"><svg width="16" height="16" viewBox="0 0 24 24"
-              fill="currentColor">
+          <a target="_blank" rel="noopener noreferrer"
+            href="https://play.google.com/store/apps/details?id=com.edyfi.studentapp" class="ft-app-btn"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z" />
             </svg><span>Android App</span></a>
@@ -7473,8 +7705,9 @@
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg><span>+91-9090301055</span></a>
-        <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=care%40edyfi.in" class="ft-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
+        <a target="_blank" rel="noopener noreferrer"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=care%40edyfi.in" class="ft-pill"><svg width="16"
+            height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
             <polyline points="22,6 12,13 2,6" />
           </svg><span>care@edyfi.in</span></a>
@@ -7577,7 +7810,8 @@
 
         <!-- Success Alert Message -->
         <div class="reg-success-msg" id="regSuccessMsg" role="alert">
-          <h3 style="font-weight:700; margin-bottom:0.35rem; font-size:1.15rem;">School Registration Submitted Successfully!</h3>
+          <h3 style="font-weight:700; margin-bottom:0.35rem; font-size:1.15rem;">School Registration Submitted
+            Successfully!</h3>
           <p style="margin:0; font-size:0.9rem;">Thank you for registering. Our onboarding team will verify your school
             details and contact you shortly.</p>
         </div>
@@ -7892,6 +8126,10 @@
   </script>
   <script>
     (function () {
+      var _m35Init = false;
+      function _runM35() {
+        if (_m35Init) return; _m35Init = true;
+    (function () {
       try {
         var M35 = [
           {
@@ -8175,74 +8413,206 @@
         }
       } catch (err) { console.error('M35 Error:', err); }
     })();
+        }
+      var _m35Sec = document.getElementById('modules-overview');
+      if (_m35Sec && 'IntersectionObserver' in window) {
+        var _m35Io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { _m35Io.disconnect(); _runM35(); } }, { rootMargin: '300px' });
+        _m35Io.observe(_m35Sec);
+      } else { _runM35(); }
+    })();
   </script>
-  <div id="m35Modal" role="dialog" aria-modal="true" aria-label="Module screenshot fullscreen preview" style="position:fixed;inset:0;z-index:10000;background:rgba(11,18,48,0.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;">
-    <img id="m35ModalImg" src="" alt="Module preview" style="max-width:94vw;max-height:90vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);object-fit:contain;">
+  <div id="m35Modal" role="dialog" aria-modal="true" aria-label="Module screenshot fullscreen preview"
+    style="position:fixed;inset:0;z-index:10000;background:rgba(11,18,48,0.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;">
+    <img id="m35ModalImg" src="" alt="Module preview"
+      style="max-width:94vw;max-height:90vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);object-fit:contain;">
   </div>
   <script src="js/navbar.js" defer></script>
   <style>
-    #edyFab{position:fixed;right:24px;bottom:24px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-    #edyFab .fab-menu{display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1),visibility .25s ease}
-    #edyFab.open .fab-menu{pointer-events:auto;visibility:visible;opacity:1;transform:none}
-    #edyFab .fab-item{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-    #edyFab .fab-lbl{background:rgba(11,18,48,0.88);backdrop-filter:blur(10px);color:#FFFFFF;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 6px 16px rgba(11,18,48,0.18)}
-    #edyFab .fab-ico{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;color:#FFFFFF;box-shadow:0 8px 20px rgba(11,18,48,0.2);transition:transform .2s ease}
-    #edyFab .fab-item:hover .fab-ico{transform:scale(1.1)}
-    #edyFab .fab-main{width:52px;height:52px;border-radius:50%;border:0;background:#4F72FF;color:#FFFFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(79,114,255,0.42);transition:transform .25s ease,background .2s ease}
-    #edyFab.open .fab-main{transform:rotate(45deg);background:#0B1230}
+    #edyFab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px
+    }
+
+    #edyFab .fab-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1), visibility .25s ease
+    }
+
+    #edyFab.open .fab-menu {
+      pointer-events: auto;
+      visibility: visible;
+      opacity: 1;
+      transform: none
+    }
+
+    #edyFab .fab-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none
+    }
+
+    #edyFab .fab-lbl {
+      background: rgba(11, 18, 48, 0.88);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(11, 18, 48, 0.18)
+    }
+
+    #edyFab .fab-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid !important;
+      place-items: center;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(11, 18, 48, 0.2);
+      transition: transform .2s ease
+    }
+
+    #edyFab .fab-item:hover .fab-ico {
+      transform: scale(1.1)
+    }
+
+    #edyFab .fab-main {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      background: #4F72FF;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(79, 114, 255, 0.42);
+      transition: transform .25s ease, background .2s ease
+    }
+
+    #edyFab.open .fab-main {
+      transform: rotate(45deg);
+      background: #0B1230
+    }
   </style>
   <div id="edyFab" aria-label="Quick contact">
     <div class="fab-menu">
-      <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="fab-item" style="display:inline-flex!important" aria-label="WhatsApp"><span class="fab-lbl">WhatsApp</span><span class="fab-ico" style="background:#25D366"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.93 9.93 0 0 0-8.46 15.16L2 22l4.98-1.53A9.93 9.93 0 1 0 12.03 2zm5.8 14.08c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.34.08.13.08.73-.17 1.43z"/></svg></span></a>
-      <a href="tel:+919090301055" class="fab-item" aria-label="Call"><span class="fab-lbl">Call</span><span class="fab-ico" style="background:#4F72FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=care%40edyfi.in" target="_blank" rel="noopener noreferrer" class="fab-item" aria-label="Email"><span class="fab-lbl">Email</span><span class="fab-ico" style="background:#FFBD58;color:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></a>
-      <a href="contact.html#demo" class="fab-item" aria-label="Book a Demo"><span class="fab-lbl">Book a Demo</span><span class="fab-ico" style="background:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></a>
+      <a href="https://wa.me/919090301055" target="_blank" rel="noopener" class="fab-item"
+        style="display:inline-flex!important" aria-label="WhatsApp"><span class="fab-lbl">WhatsApp</span><span
+          class="fab-ico" style="background:#25D366"><svg width="19" height="19" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M12.03 2a9.93 9.93 0 0 0-8.46 15.16L2 22l4.98-1.53A9.93 9.93 0 1 0 12.03 2zm5.8 14.08c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.34.08.13.08.73-.17 1.43z" />
+          </svg></span></a>
+      <a href="tel:+919090301055" class="fab-item" aria-label="Call"><span class="fab-lbl">Call</span><span
+          class="fab-ico" style="background:#4F72FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg></span></a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=care%40edyfi.in" target="_blank" rel="noopener noreferrer"
+        class="fab-item" aria-label="Email"><span class="fab-lbl">Email</span><span class="fab-ico"
+          style="background:#FFBD58;color:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg></span></a>
+      <a href="contact.html#demo" class="fab-item" aria-label="Book a Demo"><span class="fab-lbl">Book a
+          Demo</span><span class="fab-ico" style="background:#0B1230"><svg width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg></span></a>
     </div>
-    <button type="button" class="fab-main" id="edyFabBtn" aria-label="Open contact options" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+    <button type="button" class="fab-main" id="edyFabBtn" aria-label="Open contact options" aria-expanded="false"><svg
+        width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg></button>
   </div>
   <script>
-    (function(){
+    (function () {
       var f = document.getElementById('edyFab'), b = document.getElementById('edyFabBtn'), m = f && f.querySelector('.fab-menu'), t = null;
       if (!f || !b) return;
-      function setOpen(v){ f.classList.toggle('open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
-      b.onclick = function(e){ e.stopPropagation(); setOpen(!f.classList.contains('open')); };
-      b.addEventListener('mouseenter', function(){ clearTimeout(t); if (window.innerWidth > 640) setOpen(true); });
-      if (m) m.addEventListener('mouseenter', function(){ clearTimeout(t); });
-      f.addEventListener('mouseleave', function(){ if (window.innerWidth > 640) t = setTimeout(function(){ setOpen(false); }, 140); });
-      document.addEventListener('click', function(e){ if (!f.contains(e.target)) setOpen(false); });
+      function setOpen(v) { f.classList.toggle('open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+      b.onclick = function (e) { e.stopPropagation(); setOpen(!f.classList.contains('open')); };
+      b.addEventListener('mouseenter', function () { clearTimeout(t); if (window.innerWidth > 640) setOpen(true); });
+      if (m) m.addEventListener('mouseenter', function () { clearTimeout(t); });
+      f.addEventListener('mouseleave', function () { if (window.innerWidth > 640) t = setTimeout(function () { setOpen(false); }, 140); });
+      document.addEventListener('click', function (e) { if (!f.contains(e.target)) setOpen(false); });
     })();
   </script>
   <script>
-    (function(){
+    (function () {
       var rows = document.querySelectorAll('#portals-ecosystem .p6-row');
       if (!rows.length) return;
       if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(es){
-          es.forEach(function(e){ e.target.classList.toggle('in-view', e.isIntersecting); });
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { e.target.classList.toggle('in-view', e.isIntersecting); });
         }, { threshold: 0.15 });
-        rows.forEach(function(r){ io.observe(r); });
+        rows.forEach(function (r) { io.observe(r); });
       } else {
-        rows.forEach(function(r){ r.classList.add('in-view'); });
+        rows.forEach(function (r) { r.classList.add('in-view'); });
       }
-      document.querySelectorAll('#portals-ecosystem .p6-jbtn').forEach(function(b, i){
-        b.addEventListener('click', function(){
+      document.querySelectorAll('#portals-ecosystem .p6-jbtn').forEach(function (b, i) {
+        b.addEventListener('click', function () {
           if (rows[i]) { rows[i].classList.remove('in-view'); rows[i].offsetWidth; rows[i].classList.add('in-view'); }
         });
       });
     })();
   </script>
   <style id="edy-colour-consistency">
-    #roi-calculator { background: #FBF7EF !important; }
-    #trusted-at-scale { background: #FFFFFF !important; }
+    #roi-calculator {
+      background: #FBF7EF !important;
+    }
+
+    #trusted-at-scale {
+      background: #FFFFFF !important;
+    }
+
     #testimonials {
       background: linear-gradient(135deg, #162252 0%, #243885 55%, #1A2B6D 100%) !important;
       color: #FFFFFF !important;
     }
+
     #testimonials::before,
-    #testimonials .t-spot { display: none !important; }
-    #testimonials .edy-h2 { color: #FFFFFF !important; opacity: 1 !important; }
-    #testimonials .edy-sub { color: rgba(255, 255, 255, 0.82) !important; opacity: 1 !important; }
-    #testimonials .edy-eyebrow { color: #FFBD58 !important; opacity: 1 !important; }
+    #testimonials .t-spot {
+      display: none !important;
+    }
+
+    #testimonials .edy-h2 {
+      color: #FFFFFF !important;
+      opacity: 1 !important;
+    }
+
+    #testimonials .edy-sub {
+      color: rgba(255, 255, 255, 0.82) !important;
+      opacity: 1 !important;
+    }
+
+    #testimonials .edy-eyebrow {
+      color: #FFBD58 !important;
+      opacity: 1 !important;
+    }
+
     #testimonials article p,
     #testimonials .t-card p,
     #testimonials .t-card strong,
@@ -8251,12 +8621,14 @@
       color: #19234D !important;
       opacity: 1 !important;
     }
+
     #testimonials .t-card .t-role,
     #testimonials .t-card small,
     #testimonials .t-card span {
       color: #475569 !important;
       opacity: 1 !important;
     }
+
     #testimonials .t-card,
     #testimonials .testimonial-card,
     #testimonials [class*="card"] {
@@ -8264,11 +8636,20 @@
       border-color: rgba(79, 114, 255, 0.14) !important;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
     }
-    #faqs { background: #FFFFFF !important; }
-    #consultation-cta { background: #FBF7EF !important; }
+
+    #faqs {
+      background: #FFFFFF !important;
+    }
+
+    #consultation-cta {
+      background: #FBF7EF !important;
+    }
   </style>
-    <style id="edy-hero-feats-style">
-    #hero .hv-s:not(.on) { display: none !important; }
+  <style id="edy-hero-feats-style">
+    #hero .hv-s:not(.on) {
+      display: none !important;
+    }
+
     #hero .hv-feats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8276,7 +8657,11 @@
       margin: 24px 0 0;
       max-width: 540px;
     }
-    #hero .hx-btns { margin-top: 28px !important; }
+
+    #hero .hx-btns {
+      margin-top: 28px !important;
+    }
+
     #hero .hv-feat {
       display: flex;
       align-items: center;
@@ -8289,13 +8674,21 @@
       animation: hvFeatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       animation-delay: calc(var(--fi, 0) * 70ms);
     }
+
     #hero .hv-feat svg {
       width: 18px;
       height: 18px;
       color: #4F72FF;
       flex-shrink: 0;
     }
-    @keyframes hvFeatIn { to { opacity: 1; transform: translateY(0); } }
+
+    @keyframes hvFeatIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     #hero .hv-tour-link {
       display: inline-flex;
       align-items: center;
@@ -8307,7 +8700,12 @@
       text-decoration: none;
       transition: color 0.2s ease, transform 0.2s ease;
     }
-    #hero .hv-tour-link:hover { color: #4F72FF; transform: translateX(2px); }
+
+    #hero .hv-tour-link:hover {
+      color: #4F72FF;
+      transform: translateX(2px);
+    }
+
     #hero .hv-tour-play {
       width: 30px;
       height: 30px;
@@ -8320,29 +8718,97 @@
       box-shadow: 0 6px 16px rgba(79, 114, 255, 0.3);
       animation: hvPlayPulse 2.4s infinite;
     }
+
     @keyframes hvPlayPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 114, 255, 0.38); }
-      50% { box-shadow: 0 0 0 8px rgba(79, 114, 255, 0); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(79, 114, 255, 0.38);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(79, 114, 255, 0);
+      }
     }
+
     @media (min-width: 901px) {
-      #hero .hv > :nth-child(2) {
+      #hero .hv> :nth-child(2) {
         transform: translateY(18px) scale(1.04);
         transform-origin: center center;
       }
     }
-    #edyFab { bottom: 68px !important; }
+
+    #edyFab {
+      bottom: 68px !important;
+    }
+
     @media (max-width: 900px) {
-      #hero { height: auto !important; min-height: auto !important; padding-bottom: 0 !important; justify-content: flex-start !important; }
-      #hero .wrap { padding-top: 0 !important; margin-top: 0 !important; }
-      #hero .hv-copy { margin-top: 0 !important; padding-top: 0 !important; }
-      #hero .hv-h { margin-top: 0 !important; }
-      #hero .hv { grid-template-columns: 1fr !important; padding-top: 48px !important; padding-right: 8px !important; padding-bottom: 14px !important; gap: 14px !important; }
-      #hero .hv-feats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px 10px !important; max-width: 100% !important; }
-      #hero .hv-feat { text-align: left !important; justify-content: flex-start !important; font-size: 12.5px !important; }
-      #hero .hx-btns { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; width: 100% !important; }
-      #hero .hx-btns a { width: 100% !important; height: 48px !important; min-height: 48px !important; font-size: 13.5px !important; padding: 0 10px !important; white-space: nowrap !important; justify-content: center !important; text-align: center !important; }
-      #hero .hv-tour-link { display: flex !important; justify-content: center !important; width: 100% !important; }
-      #hero .hv > :nth-child(2) {
+      #hero {
+        height: auto !important;
+        min-height: auto !important;
+        padding-bottom: 0 !important;
+        justify-content: flex-start !important;
+      }
+
+      #hero .wrap {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+      }
+
+      #hero .hv-copy {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+
+      #hero .hv-h {
+        margin-top: 0 !important;
+      }
+
+      #hero .hv {
+        grid-template-columns: 1fr !important;
+        padding-top: 48px !important;
+        padding-right: 8px !important;
+        padding-bottom: 14px !important;
+        gap: 14px !important;
+      }
+
+      #hero .hv-feats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px 10px !important;
+        max-width: 100% !important;
+      }
+
+      #hero .hv-feat {
+        text-align: left !important;
+        justify-content: flex-start !important;
+        font-size: 12.5px !important;
+      }
+
+      #hero .hx-btns {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+
+      #hero .hx-btns a {
+        width: 100% !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 13.5px !important;
+        padding: 0 10px !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+        text-align: center !important;
+      }
+
+      #hero .hv-tour-link {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+      }
+
+      #hero .hv> :nth-child(2) {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) 32px !important;
         gap: 12px !important;
@@ -8353,7 +8819,11 @@
         aspect-ratio: auto !important;
         overflow: visible !important;
       }
-      #hero .hv-stage::before { display: none !important; }
+
+      #hero .hv-stage::before {
+        display: none !important;
+      }
+
       #hero .hv-dash-wrap {
         grid-column: 1 !important;
         grid-row: 1 !important;
@@ -8367,25 +8837,47 @@
         border-radius: 20px;
         overflow: visible !important;
       }
+
       #hero .hv-dash-wrap::before {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: 20px;
         background: radial-gradient(circle at 30% 25%, rgba(79, 114, 255, 0.14), transparent 60%),
-                    radial-gradient(circle at 75% 75%, rgba(255, 189, 88, 0.16), transparent 60%),
-                    rgba(255, 255, 255, 0.55);
+          radial-gradient(circle at 75% 75%, rgba(255, 189, 88, 0.16), transparent 60%),
+          rgba(255, 255, 255, 0.55);
         z-index: 0;
         pointer-events: none;
       }
-      #hero .hv-dash-wrap > .on {
+
+      #hero .hv-dash-wrap>.on {
         transform-origin: center center !important;
       }
-      #hero .ch2 h5 { font-size: 3.1cqw !important; line-height: 1.2 !important; margin: 0 0 2px !important; }
-      #hero .ch2 h5 small { font-size: 2.3cqw !important; line-height: 1.2 !important; }
-      #hero .rn2 h5 { font-size: 2.9cqw !important; line-height: 1.2 !important; margin: 0 0 2px !important; }
-      #hero .rn2 p { font-size: 2.3cqw !important; line-height: 1.25 !important; margin: 0 !important; }
-      #hero .hv > :nth-child(2) > .hx-edyfi {
+
+      #hero .ch2 h5 {
+        font-size: 3.1cqw !important;
+        line-height: 1.2 !important;
+        margin: 0 0 2px !important;
+      }
+
+      #hero .ch2 h5 small {
+        font-size: 2.3cqw !important;
+        line-height: 1.2 !important;
+      }
+
+      #hero .rn2 h5 {
+        font-size: 2.9cqw !important;
+        line-height: 1.2 !important;
+        margin: 0 0 2px !important;
+      }
+
+      #hero .rn2 p {
+        font-size: 2.3cqw !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+      }
+
+      #hero .hv> :nth-child(2)>.hx-edyfi {
         grid-column: 2 !important;
         grid-row: 1 !important;
         justify-self: center !important;
@@ -8397,6 +8889,7 @@
         gap: 8px !important;
         margin: 0 !important;
       }
+
       #hero .hx-edyfi button,
       #hero .hx-edyfi .hx-ring,
       #hero .hx-edyfi .hx-ring svg {
@@ -8404,11 +8897,24 @@
         height: 32px !important;
         font-size: 11.5px !important;
       }
-      #hero .hx-marq { position: relative !important; margin-top: 16px !important; margin-bottom: 0 !important; }
-      #edyFab { bottom: 18px !important; right: 16px !important; }
+
+      #hero .hx-marq {
+        position: relative !important;
+        margin-top: 16px !important;
+        margin-bottom: 0 !important;
+      }
+
+      #edyFab {
+        bottom: 18px !important;
+        right: 16px !important;
+      }
     }
+
     @media (max-width: 600px) {
-      #hero .hv-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      #hero .hv-feats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
     }
   </style>
   <script>
