@@ -1650,7 +1650,7 @@
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           function tick(now) {
             const dt = now - last; last = now;
-            if (!hv.matches(':hover') && !document.hidden) {
+            if (!document.hidden) {
               elapsed += dt;
               if (elapsed >= DUR) { show(i + 1); } else { syncRings(elapsed / DUR); }
             }
