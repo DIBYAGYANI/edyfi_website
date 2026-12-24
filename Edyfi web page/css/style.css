@@ -1368,11 +1368,7 @@ body {
   transform-origin: center center;
 }
 
-/* Pause orbit on hover so user can easily interact */
-.features-orbit-system:hover .features-orbit-ring,
-.features-orbit-system:hover .orbit-node-inner {
-  animation-play-state: paused;
-}
+
 
 /* Orbit Node Positioning around the 440px Circle */
 .orbit-node {
@@ -1444,14 +1440,7 @@ body {
   padding: 0.35rem 0.95rem 0.35rem 0.45rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
   user-select: none;
-}
-
-.orbit-node:hover .orbit-node-inner {
-  border-color: #4C6FF0;
-  background: rgba(18, 38, 68, 0.96);
-  box-shadow: 0 0 20px rgba(76, 111, 240, 0.55);
 }
 
 .orbit-node-icon {

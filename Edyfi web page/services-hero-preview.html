@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdyFi — Services Hero Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,900&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#FAF7F2;color:#0D1B3E;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+
+  /* Standalone Preview Navbar */
+  .pv-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 64px);max-width:1320px;height:60px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border:1px solid rgba(13,27,62,0.06);border-radius:999px;box-shadow:0 8px 28px rgba(13,27,62,0.06);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:50}
+  .pv-nav-brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+  .pv-nav-brand img{height:28px;width:auto}
+  .pv-nav-links{display:flex;align-items:center;gap:24px;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;color:#0D1B3E}
+  .pv-nav-links span.active{background:rgba(255,189,88,0.22);padding:6px 14px;border-radius:999px}
+  .pv-nav-actions{display:flex;align-items:center;gap:12px;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.88rem}
+  .pv-nav-login{padding:8px 18px;border-radius:999px;border:1.5px solid #4F72FF;color:#4F72FF;text-decoration:none}
+  .pv-nav-trial{padding:9px 20px;border-radius:999px;background:#4F72FF;color:#FFFFFF;text-decoration:none}
+
+  /* Hero Shell */
+  .pv-hero{position:relative;height:100dvh;min-height:680px;display:grid;grid-template-rows:1fr auto;padding:84px 0 48px;background:#FAF7F2;overflow:hidden}
+  .pv-bg-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+  /* 38:62 Split Grid */
+  .pv-grid{position:relative;z-index:2;width:100%;max-width:1380px;margin:0 auto;padding:0 5.5%;display:grid;grid-template-columns:0.39fr 0.61fr;gap:16px;align-items:center}
+
+  /* Left Content */
+  .pv-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(79,114,255,0.08);border:1px solid rgba(79,114,255,0.22);color:#4F72FF;font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px}
+  .pv-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2.4rem,4.1vw,3.7rem);line-height:1.04;letter-spacing:-0.03em;color:#0D1B3E;margin-bottom:16px}
+  .pv-title .blue{color:#4F72FF;position:relative;display:inline-block}
+  .pv-underline{position:absolute;left:0;bottom:-7px;width:100%;height:14px;pointer-events:none}
+  .pv-desc{font-size:clamp(0.95rem,1.12vw,1.06rem);line-height:1.6;color:#475569;margin-bottom:24px;max-width:490px}
+  .pv-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .pv-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.94rem;text-decoration:none}
+  .pv-btn.primary{background:#4F72FF;color:#FFFFFF;box-shadow:0 8px 22px rgba(79,114,255,0.28)}
+  .pv-btn.secondary{background:#FFFFFF;color:#0D1B3E;border:1.5px solid rgba(13,27,62,0.2)}
+
+  /* Right Handshake Visual */
+  .pv-stage{position:relative;width:100%;max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .pv-stage::before{content:"";position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle at 38% 46%,rgba(79,114,255,0.24) 0%,transparent 60%),radial-gradient(circle at 65% 55%,rgba(255,189,88,0.24) 0%,transparent 58%);filter:blur(32px);z-index:1}
+  .pv-handshake{position:relative;z-index:2;width:100%;max-height:calc(100dvh - 200px);object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.06) saturate(1.08);-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,#000 54%,transparent 90%),linear-gradient(to bottom,#000 80%,transparent 98%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,#000 54%,transparent 90%),linear-gradient(to bottom,#000 80%,transparent 98%);mask-composite:intersect}
+  .pv-trail-back{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .pv-trail-front{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+  /* Bottom Service Journey */
+  .pv-journey{position:relative;z-index:3;width:100%;max-width:1280px;margin:18px auto 0;padding:0 24px;pointer-events:none}
+  .pv-track{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .pv-ribbons{position:absolute;left:28px;right:28px;top:50%;width:calc(100% - 56px);height:90px;transform:translateY(-50%);z-index:0;overflow:visible}
+  .pv-rib-glow{fill:none;stroke-width:8;stroke-linecap:round;opacity:0.16}
+  .pv-rib-base{fill:none;stroke-width:4;stroke-linecap:round;opacity:0.42}
+  .pv-rib-pulse{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:26 180;animation:pvFlow 4.2s linear infinite;filter:drop-shadow(0 0 8px currentColor)}
+  .pv-rib-pulse.p2{stroke-dasharray:22 170;animation-duration:5.2s;animation-delay:-1.7s}
+  @keyframes pvFlow{0%{stroke-dashoffset:206}100%{stroke-dashoffset:0}}
+  .pv-cap{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 11px;background:#FFFFFF;border:1px solid rgba(13,27,62,0.08);border-radius:999px;box-shadow:0 8px 22px rgba(13,27,62,0.09);font-family:'Outfit',sans-serif;font-weight:700;font-size:0.98rem;color:#0D1B3E;white-space:nowrap;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+  .pv-cap.is-active{transform:translateY(-6px);border-color:rgba(79,114,255,0.48);box-shadow:0 16px 32px rgba(79,114,255,0.26),0 0 0 3px rgba(79,114,255,0.14)}
+  .pv-ico{width:34px;height:34px;border-radius:50%;background:#4F72FF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .pv-ico svg{width:17px;height:17px;fill:none;stroke:#FFFFFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+  <nav class="pv-nav">
+    <a href="#" class="pv-nav-brand"><img src="assets/edyfi-logo.png" alt="EdyFi"></a>
+    <div class="pv-nav-links">
+      <span class="active">Services ▾</span>
+      <span>Features ▾</span>
+      <span>Pricing</span>
+      <span>FAQs</span>
+      <span>Contact</span>
+    </div>
+    <div class="pv-nav-actions">
+      <a href="#" class="pv-nav-login">Login</a>
+      <a href="#" class="pv-nav-trial">Start Trial</a>
+    </div>
+  </nav>
+
+  <section class="pv-hero">
+    <svg class="pv-bg-svg" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="pvWatermark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4F72FF" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#4F72FF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <text x="1425" y="210" text-anchor="end" font-family="Plus Jakarta Sans, Outfit, sans-serif" font-size="136" font-weight="900" font-style="italic" letter-spacing="-4" fill="url(#pvWatermark)">PARTNERSHIP</text>
+      <path d="M0 725 C76 715 144 755 204 800 L0 800 Z" fill="#4F72FF"/>
+      <path d="M960 800 C1120 755 1270 738 1440 745 L1440 800 Z" fill="#FFBD58" fill-opacity="0.45"/>
+      <path d="M1100 800 C1225 772 1340 760 1440 765 L1440 800 Z" fill="#FFBD58" fill-opacity="0.85"/>
+    </svg>
+
+    <div class="pv-grid">
+      <div>
+        <div class="pv-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          <span>CONNECTED EDUCATION ECOSYSTEM</span>
+        </div>
+        <h1 class="pv-title">The Complete<br>Enablement<br><span class="blue">Partnership.<svg class="pv-underline" viewBox="0 0 220 14" preserveAspectRatio="none" fill="none"><path d="M3 10 C 60 2, 160 2, 217 10" stroke="#FFBD58" stroke-width="5.5" stroke-linecap="round"/></svg></span></h1>
+        <p class="pv-desc">EdyFi doesn't simply hand over software. We partner with your leadership, faculty, and administration to build your digital presence, configure custom workflows, train your team, and deliver ongoing human support from Day 1.</p>
+        <div class="pv-ctas">
+          <a href="#" class="pv-btn primary">Explore All Services →</a>
+          <a href="#" class="pv-btn secondary">Schedule a Consultation</a>
+        </div>
+      </div>
+
+      <div class="pv-stage">
+        <svg class="pv-trail-back" viewBox="0 0 920 620" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pvBlueTrail" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4F72FF" stop-opacity="0"/>
+              <stop offset="25%" stop-color="#4F72FF" stop-opacity="0.6"/>
+              <stop offset="75%" stop-color="#4F72FF" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#4F72FF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M210 190 C55 245, 50 435, 225 510" stroke="url(#pvBlueTrail)" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 0 14px rgba(79,114,255,0.7))"/>
+          <path d="M210 190 C55 245, 50 435, 225 510" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.95" stroke-dasharray="95 450" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="545" to="0" dur="4.0s" repeatCount="indefinite"/></path>
+        </svg>
+        <img src="assets/edyfi-institution-handshake.png" alt="EdyFi Enablement Partnership" class="pv-handshake">
+        <svg class="pv-trail-front" viewBox="0 0 920 620" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pvGoldTrail" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFBD58" stop-opacity="0"/>
+              <stop offset="25%" stop-color="#FFBD58" stop-opacity="0.65"/>
+              <stop offset="75%" stop-color="#FFBD58" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#FFBD58" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M710 510 C875 465, 895 310, 795 235" stroke="url(#pvGoldTrail)" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 0 14px rgba(255,189,88,0.75))"/>
+          <path d="M710 510 C875 465, 895 310, 795 235" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.95" stroke-dasharray="95 450" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="545" dur="4.5s" repeatCount="indefinite"/></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pv-journey" id="pvJourney">
+      <div class="pv-track">
+        <svg class="pv-ribbons" id="pvRibbons" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="pv-cap is-active"><span class="pv-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></span>Software</div>
+        <div class="pv-cap"><span class="pv-ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>Implementation</div>
+        <div class="pv-cap"><span class="pv-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span>Training</div>
+        <div class="pv-cap"><span class="pv-ico"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>Customization</div>
+        <div class="pv-cap"><span class="pv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Website</div>
+        <div class="pv-cap"><span class="pv-ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>Support</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    const svg=document.getElementById('pvRibbons');
+    if(svg){
+      const xs=[40,265,490,715,940,1160];
+      let d1='',d2='';
+      for(let i=0;i<xs.length-1;i++){
+        const x1=xs[i],x2=xs[i+1],xm=(x1+x2)/2;
+        d1+=(i===0?`M${x1} 45 `:'')+`Q${(x1+xm)/2} 33, ${xm} 45 T${x2} 45 `;
+        d2+=(i===0?`M${x1} 45 `:'')+`Q${(x1+xm)/2} 57, ${xm} 45 T${x2} 45 `;
+      }
+      svg.innerHTML=
+        `<path class="pv-rib-glow" d="${d1}" stroke="#4F72FF"/>`+
+        `<path class="pv-rib-base" d="${d1}" stroke="#4F72FF"/>`+
+        `<path class="pv-rib-pulse" style="color:#4F72FF" d="${d1}" stroke="#4F72FF"/>`+
+        `<path class="pv-rib-glow" d="${d2}" stroke="#FFBD58"/>`+
+        `<path class="pv-rib-base" d="${d2}" stroke="#FFBD58"/>`+
+        `<path class="pv-rib-pulse p2" style="color:#FFBD58" d="${d2}" stroke="#FFBD58"/>`;
+    }
+    const caps=Array.from(document.querySelectorAll('#pvJourney .pv-cap'));
+    let idx=0;
+    setInterval(function(){
+      if(document.hidden)return;
+      caps[idx].classList.remove('is-active');
+      idx=(idx+1)%caps.length;
+      caps[idx].classList.add('is-active');
+    },1500);
+  })();
+  </script>
+</body>
+</html>
