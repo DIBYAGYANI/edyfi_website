@@ -16,10 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
             navWrap.classList.remove('scrolled');
           }
           ticking = false;
-});
+        });
         ticking = true;
       }
-    }, { passive: true});
+    }, { passive: true });
   }
 
   // 2. Language Selector Logic (Full-Page Translation + Persistence)
@@ -85,11 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         priceElements.forEach(el => {
           el.textContent = el.dataset.annual || el.textContent;
-});
+        });
 
         billedNotes.forEach(el => {
           el.textContent = 'Billed annually';
-});
+        });
       } else {
         billingToggle.classList.remove('active');
         if (labelAnnual) labelAnnual.classList.remove('active');
@@ -97,31 +97,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         priceElements.forEach(el => {
           el.textContent = el.dataset.monthly || el.textContent;
-});
+        });
 
         billedNotes.forEach(el => {
           el.textContent = 'Billed monthly';
-});
+        });
       }
     };
 
     billingToggle.addEventListener('click', () => {
       isAnnual = !isAnnual;
       updatePricingDisplay();
-});
+    });
 
     if (labelMonthly) {
       labelMonthly.addEventListener('click', () => {
         isAnnual = false;
         updatePricingDisplay();
-});
+      });
     }
 
     if (labelAnnual) {
       labelAnnual.addEventListener('click', () => {
         isAnnual = true;
         updatePricingDisplay();
-});
+      });
     }
   }
 
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const otherBtn = other.querySelector('.faq-question');
             if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
           }
-});
+        });
 
         // Toggle clicked item
         if (isActive) {
@@ -150,9 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
           item.classList.add('active');
           questionBtn.setAttribute('aria-expanded', 'true');
         }
-});
+      });
     }
-});
+  });
 
   // 5. Mobile Navigation Menu Toggle handled by js/navbar.js
 
@@ -166,15 +166,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           entry.target.classList.remove('in-view');
         }
-});
+      });
     }, {
       rootMargin: '0px 0px -60px 0px',
       threshold: 0.1
-});
+    });
 
     portalRows.forEach(row => {
       portalObserver.observe(row);
-});
+    });
   }
 
   // 7. Smooth In-Page Anchor Navigation with Header Offset
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#' || targetId === '#login' || targetId === '#trial' || targetId === '#register') return;
-      
+
       const targetElem = document.querySelector(targetId);
       if (targetElem) {
         e.preventDefault();
@@ -193,15 +193,15 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({
           top: offsetPosition,
           behavior: 'smooth'
-});
+        });
 
         // Update URL hash without jumping
         if (history.pushState) {
           history.pushState(null, null, targetId);
         }
       }
-});
-});
+    });
+  });
 
   // =========================================================================
   // 8. Onboarded Institutes Infinite Auto-Slider (1.5s Delay)
@@ -687,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* =========================================================================
    MAGIC BENTO & ULTRA-EFFICIENT BUS ANIMATION CONTROLLER (60FPS rAF)
    ========================================================================= */
-(function() {
+(function () {
   // 1. Mouse Spotlight Tracker for Magic Bento Cards
   const bentoCards = document.querySelectorAll(
     '.magic-bento-card, .inst-scroll-card, .portal-pillar-card, .service-spec-card, .feature-card-item, .metric-stat-box, .inst-card, .bus-animation-card, .webapp-slider-frame'
@@ -733,7 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const busObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            busVideo.play().catch(() => {});
+            busVideo.play().catch(() => { });
           } else {
             busVideo.pause();
           }
@@ -833,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
    Tracks user scrolling through all 4 merged portals, illuminates active stages,
    animates progress bars, and handles smooth pill navigation.
    ========================================================================= */
-(function() {
+(function () {
   function initPortalsScrollEngine() {
     const tracker = document.getElementById('portalsScrollTracker');
     const masterFrame = document.getElementById('portalsMasterFrame');
@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // A. Smooth click handling on tracker pills
     pills.forEach((pill, idx) => {
-      pill.addEventListener('click', function(e) {
+      pill.addEventListener('click', function (e) {
         e.preventDefault();
         const targetId = this.getAttribute('href');
         const targetEl = document.querySelector(targetId);
@@ -929,9 +929,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let ticking = false;
-    window.addEventListener('scroll', function() {
+    window.addEventListener('scroll', function () {
       if (!ticking) {
-        window.requestAnimationFrame(function() {
+        window.requestAnimationFrame(function () {
           updateScrollState();
           ticking = false;
         });
@@ -994,4 +994,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!langWrap.contains(e.target)) langWrap.classList.remove('open');
     });
   }
-})();
+}
+)
+  ()
+  ;

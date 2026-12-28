@@ -962,7 +962,8 @@
             btn.addEventListener('click', function () { show(i); start(); });
           });
           start();
-        })();
+          // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
       </script>
       <div class="svc-mob-cta">
         <a href="#services-overview" class="svc-mob-btn primary">Explore All Services ↓</a>
@@ -973,7 +974,7 @@
 html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!important}
 @media(max-width:768px){.services-hero-section .pv-hero{display:none!important}}
 /* Hero Shell */
-  .pv-hero{position:relative;height:100dvh;min-height:680px;display:grid;grid-template-rows:auto auto;align-content:center;gap:clamp(12px,2vh,28px);padding:84px 0 clamp(79px,9vh,103px);background:#FAF7F2;overflow:hidden}
+  .pv-hero{position:relative;height:100dvh;min-height:680px;display:grid;grid-template-rows:auto auto;align-content:center;gap:clamp(12px,2vh,24px);padding:84px 0 clamp(66px,8vh,90px);background:#FAF7F2;overflow:hidden}
   .pv-bg-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
   /* 38:62 Split Grid */
@@ -992,9 +993,11 @@ html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!impor
   .pv-btn.secondary{background:#FFFFFF;color:#0D1B3E;border:1.5px solid rgba(13,27,62,0.2)}
 
   /* Right Handshake Visual */
-  .pv-stage{position:relative;width:100%;max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;pointer-events:none}
-  .pv-stage::before{content:"";position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle at 34% 46%,rgba(79,114,255,0.28) 0%,transparent 58%),radial-gradient(circle at 68% 54%,rgba(255,189,88,0.28) 0%,transparent 56%);filter:blur(32px);z-index:1}
-  .pv-handshake{position:relative;z-index:2;width:100%;max-height:calc(100dvh - 155px);object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.06) saturate(1.08);-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 52%,#000 48%,transparent 86%),linear-gradient(to bottom,#000 80%,transparent 98%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 68% 66% at 50% 52%,#000 48%,transparent 86%),linear-gradient(to bottom,#000 80%,transparent 98%);mask-composite:intersect}
+  .pv-stage{position:relative;isolation:isolate;width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .svc-wm-layer{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:95%;text-align:center;font-family:'Plus Jakarta Sans','Outfit',sans-serif;font-weight:900;font-style:italic;font-size:clamp(5rem,8.2vw,9.6rem);line-height:1;letter-spacing:-0.03em;background:linear-gradient(180deg,rgba(79,114,255,0.20) 0%,rgba(79,114,255,0.05) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;pointer-events:none;user-select:none;z-index:1}
+  .pv-illus-wrap{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
+  .pv-stage::before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:radial-gradient(circle at 32% 46%,rgba(79,114,255,0.32) 0%,transparent 56%),radial-gradient(circle at 68% 52%,rgba(255,189,88,0.32) 0%,transparent 54%),radial-gradient(circle at 50% 64%,rgba(255,189,88,0.20) 0%,rgba(79,114,255,0.14) 30%,transparent 55%);filter:blur(34px);z-index:0}
+  .pv-handshake{position:relative;z-index:2;width:100%;max-height:calc(100dvh - 165px);object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.06) saturate(1.08);-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 46%,#000 58%,transparent 90%),linear-gradient(to bottom,#000 80%,transparent 98%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 68% 68% at 50% 46%,#000 58%,transparent 90%),linear-gradient(to bottom,#000 80%,transparent 98%);mask-composite:intersect}
   .pv-orbit-rear{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
   .pv-orbit-front{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
@@ -1014,13 +1017,7 @@ html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!impor
 </style>
   <div class="pv-hero" id="wrap">
     <svg class="pv-bg-svg" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="pvWatermark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4F72FF" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#4F72FF" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <text x="1410" y="210" text-anchor="end" font-family="Plus Jakarta Sans, Outfit, sans-serif" font-size="128" font-weight="900" font-style="italic" letter-spacing="-4" fill="url(#pvWatermark)">PARTNERSHIP</text>
+      <defs></defs>
       <path d="M0 725 C76 715 144 755 204 800 L0 800 Z" fill="#4F72FF"/>
       <path d="M960 800 C1120 755 1270 738 1440 745 L1440 800 Z" fill="#FFBD58" fill-opacity="0.45"/>
       <path d="M1100 800 C1225 772 1340 760 1440 765 L1440 800 Z" fill="#FFBD58" fill-opacity="0.85"/>
@@ -1041,6 +1038,8 @@ html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!impor
       </div>
 
       <div class="pv-stage">
+        <div class="svc-wm-layer" id="svcWatermark" aria-hidden="true">SERVICES</div>
+        <div class="pv-illus-wrap">
         <svg class="pv-orbit-rear" viewBox="0 0 920 620" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="pvRearFadeL" x1="0" y1="0" x2="0" y2="1">
@@ -1070,7 +1069,9 @@ html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!impor
           <path d="M115 465 C265 575, 655 575, 805 450" stroke="url(#pvFrontGold)" stroke-width="7" stroke-opacity="0.45" stroke-linecap="round" style="filter:drop-shadow(0 0 14px rgba(255,189,88,0.85))"/>
           <path d="M115 465 C265 575, 655 575, 805 450" stroke="url(#pvFrontGold)" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M115 465 C265 575, 655 575, 805 450" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.98" stroke-dasharray="60 760" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="820" dur="4.2s" repeatCount="indefinite"/></path>
+          <path d="M115 465 C265 575, 655 575, 805 450" stroke="#4F72FF" stroke-width="2.2" stroke-opacity="0.9" stroke-dasharray="36 784" stroke-linecap="round" style="filter:drop-shadow(0 0 8px rgba(79,114,255,0.85))"><animate attributeName="stroke-dashoffset" from="410" to="1230" dur="4.2s" repeatCount="indefinite"/></path>
         </svg>
+        </div>
       </div>
     </div>
 
@@ -1113,6 +1114,7 @@ html,body,.services-hero-section{background:#FAF7F2!important;margin-top:0!impor
       idx=(idx+1)%caps.length;
       caps[idx].classList.add('is-active');
     },1500);
+    // Watermark is now positioned in normal flex flow above .pv-illus-wrap
   })();
   </script>
 </section>
@@ -1785,7 +1787,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
           new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){paused=false;start=performance.now();}});},{threshold:0.2}).observe(sec);
         }else{vis=true;}
         requestAnimationFrame(tick);
-      })();
+        // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
     </script>
   </section>
 
@@ -2768,7 +2771,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
 
         setPlayUI();
         goTo(0, false);
-      })();
+        // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
     </script>
   </section>
 
@@ -3457,7 +3461,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
         el.addEventListener('mouseenter', function(){ setActive(i); });
       });
       setActive(0);
-    })();
+      // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
   </script>
   <style id="edy-service-card-anim">
     body.js-srv-anim .detail-feature-card,
@@ -3513,7 +3518,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
       if ('MutationObserver' in window) new MutationObserver(bind).observe(document.body, { childList: true, subtree: true });
-    })();
+      // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
   </script>
   <script>
     (function () {
@@ -3541,7 +3547,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
           if (!wasOpen) acc.classList.add('open');
         });
       });
-    })();
+      // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
   </script>
   <script>
     (function () {
@@ -3621,7 +3628,8 @@ new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)tick();else clearT
           if (inView) startAuto(); else stopAuto();
         }, { threshold: 0.2 }).observe(secEl);
       }
-    })();
+      // Watermark is now positioned in normal flex flow above .pv-illus-wrap
+  })();
   </script>
 </body>
 
