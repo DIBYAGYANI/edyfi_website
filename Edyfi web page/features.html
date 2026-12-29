@@ -962,16 +962,16 @@
 
     #route h2 {
       font-family: Outfit, system-ui, sans-serif;
-      font-size: clamp(22px, 2.3vw, 28px);
-      line-height: 1.2;
-      max-width: 520px;
-      margin: 0 auto 8px
+      font-size: clamp(42px, 3vw, 48px);
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 12px
     }
 
     #route header p {
-      font-size: 13px;
+      font-size: clamp(18px, 1.35vw, 20px);
       line-height: 1.6;
-      max-width: 520px;
+      max-width: 720px;
       margin: auto;
       color: #4a5568
     }
@@ -980,18 +980,19 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      max-width: 940px;
-      margin: 14px auto 0;
+      gap: 20px;
+      width: 90%;
+      max-width: 1680px;
+      margin: 24px auto 0;
       text-align: left;
-      padding-top: 112px
+      padding-top: 128px
     }
 
     #route .road {
       position: absolute;
       left: 0;
       right: 0;
-      top: 72px;
+      top: 86px;
       height: 22px;
       border-radius: 12px;
       background: #4a5064;
@@ -1011,12 +1012,17 @@
     #route .bus {
       position: absolute;
       left: 0;
-      top: 19px;
-      width: 112px;
-      height: 66px;
+      top: 12px;
+      width: 146px;
+      height: 86px;
       z-index: 3;
       filter: drop-shadow(0 5px 4px #0004);
       will-change: transform
+    }
+    #route .bus svg {
+      width: 100%;
+      height: 100%;
+      display: block
     }
 
     #route .bus.moving svg {
@@ -1076,10 +1082,10 @@
       background: #fff;
       border: 2px solid transparent;
       border-radius: 14px;
-      padding: 16px 13px;
+      padding: 24px;
       box-shadow: 0 8px 24px #503c1414;
       transition: .45s cubic-bezier(.2, .8, .2, 1);
-      opacity: .6
+      opacity: .78
     }
 
     #route .no {
@@ -1114,13 +1120,13 @@
 
     #route h3 {
       font-family: Outfit, sans-serif;
-      font-size: 14px;
+      font-size: 20px;
       line-height: 1.3;
-      margin-bottom: 7px
+      margin-bottom: 10px
     }
 
     #route .card p {
-      font-size: 11.5px;
+      font-size: clamp(16px, 1.05vw, 17px);
       line-height: 1.65;
       color: #4a5568
     }
@@ -1142,7 +1148,7 @@
       opacity: 1;
       transform: translateY(7px);
       border-color: #4f6ef7;
-      box-shadow: 0 20px 36px #4f6ef740
+      box-shadow: 0 20px 40px rgba(79, 110, 247, 0.28), 0 0 0 1px rgba(79, 110, 247, 0.15)
     }
 
     #route article.on .stop span {
@@ -1346,7 +1352,7 @@
       const R = document.getElementById('route'), row = R.querySelector('.row'), bus = R.querySelector('.bus'), A = [...R.querySelectorAll('article')], wide = matchMedia('(min-width:901px)');
       if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
       let pos = null, cur = 0, timer, raf, seen = false, hover = false;
-      const at = i => { if (wide.matches) { if (i < 0) return -140; if (i > 4) return row.clientWidth + 140; return A[i].offsetLeft + A[i].offsetWidth / 2 - 56 } if (i < 0) return -70; if (i > 4) return row.clientHeight + 70; return A[i].offsetTop + 8 };
+      const at = i => { if (wide.matches) { if (i < 0) return -180; if (i > 4) return row.clientWidth + 180; return A[i].offsetLeft + A[i].offsetWidth / 2 - bus.offsetWidth / 2 } if (i < 0) return -70; if (i > 4) return row.clientHeight + 70; return A[i].offsetTop + 8 };
       const place = v => { pos = v; bus.style.transform = wide.matches ? `translateX(${v}px)` : `translateY(${v}px) rotate(90deg)` };
       const mark = (i, arrived) => A.forEach((a, j) => { a.classList.toggle('on', arrived && j == i); a.classList.toggle('done', j < i || (arrived && j == i)) });
       function drive(i, then) {
