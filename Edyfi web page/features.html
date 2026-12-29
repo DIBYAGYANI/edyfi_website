@@ -472,30 +472,43 @@
 
     /* Independent, static hero watermark */
 
-    #featuresOrbitSystem .hero-watermark {
-      position: absolute;
-      top: -140px;
-      bottom: auto;
-      left: 50%;
-      right: auto;
-      margin: 0;
-      width: 700px;
-      max-width: 130%;
-      transform: translateX(-50%) skewX(-12deg);
-      z-index: 0 !important;
-      opacity: 0.14 !important;
-      pointer-events: none;
-      user-select: none;
-      -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-      mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    
+
+
+    .features-hero-header {
+      position: relative !important;
+      overflow: clip !important;
     }
-    .hero-watermark img { display: block; width: 100%; height: auto; clip-path: inset(0 8% 0 0); }
-    .features-hero-header { position: relative !important; overflow: clip !important; }
-    .features-hero-container, #featuresOrbitSystem { position: relative; z-index: 1; }
-    #featuresOrbitSystem { position: relative !important; isolation: isolate; }
-    .features-hero-right { position: relative !important; }
-    .features-orbit-system .orbit-center-counter, .features-orbit-system .orbit-center-label { display: none !important; }
-    .features-orbit-system .orbit-center-full-logo { opacity: 1 !important; visibility: visible !important; transform: none !important; position: static !important; display: flex !important; align-items: center; justify-content: center; }
+
+    .features-hero-container,
+    #featuresOrbitSystem {
+      position: relative;
+      z-index: 1;
+    }
+
+    #featuresOrbitSystem {
+      position: relative !important;
+      isolation: isolate;
+    }
+
+    .features-hero-right {
+      position: relative !important;
+    }
+
+    .features-orbit-system .orbit-center-counter,
+    .features-orbit-system .orbit-center-label {
+      display: none !important;
+    }
+
+    .features-orbit-system .orbit-center-full-logo {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      position: static !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
 
     @media (max-width: 992px) {
       .features-hero-header>.features-logo-watermark {
@@ -507,6 +520,27 @@
       margin-top: 0 !important
     }
 
+    .mob-orbit-wm{display:none}
+    @media(max-width:768px){
+      .features-hero-header{padding:96px 0 28px!important;background:radial-gradient(ellipse 110% 45% at 50% 68%,rgba(79,114,255,0.08) 0%,transparent 70%),radial-gradient(ellipse 90% 35% at 50% 100%,rgba(255,189,88,0.14) 0%,transparent 70%),#FAF7F2!important}
+      .features-hero-container{width:100%!important;max-width:100%!important;padding:0 20px!important;gap:14px!important;justify-items:center!important}
+      .features-hero-eyebrow{display:none!important;margin:0!important;padding:0!important}
+      .features-hero-title{font-size:clamp(30px,7.6vw,32px)!important;line-height:1.14!important;margin-bottom:12px!important}
+      .features-hero-desc{font-size:14.5px!important;line-height:1.55!important}
+      .features-hero-actions{flex-wrap:nowrap!important;gap:10px!important;margin-top:18px!important}
+      .features-btn-primary,.features-btn-outline{min-height:44px!important;padding:10px 16px!important;font-size:0.86rem!important;white-space:nowrap}
+      .features-orbit-system .orbit-node-inner{box-shadow:0 6px 16px rgba(13,27,62,0.08)!important}
+      .features-orbit-system .orbit-center-circle{box-shadow:0 12px 32px rgba(79,114,255,0.18),0 0 0 6px rgba(79,114,255,0.06)!important}
+      .features-hero-waves text{display:none!important}
+      .features-hero-waves svg{height:55%!important;top:auto!important;bottom:0!important}
+      .features-hero-right{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;padding:0!important}
+      .mob-orbit-wm{display:block;position:absolute;top:-22px;left:50%;transform:translateX(-50%) skewX(-12deg);width:92vw;text-align:center;font-family:'Plus Jakarta Sans','Outfit',sans-serif;font-weight:900;font-style:italic;font-size:clamp(5rem,25vw,7.6rem);line-height:1;letter-spacing:-0.03em;background:linear-gradient(180deg,rgba(79,114,255,0.12) 0%,rgba(79,114,255,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+      #featuresOrbitSystem{transform:scale(0.84);transform-origin:center center;margin:-24px auto!important;z-index:1}
+    }
+    @media(max-width:375px){
+      .features-hero-actions{flex-wrap:wrap!important}
+      #featuresOrbitSystem{transform:scale(0.70);margin:-44px auto!important}
+    }
     @media(min-width:1024px) {
       .features-orbit-system {
         transform: scale(1.12);
@@ -626,12 +660,20 @@
   </style>
   <section class="features-hero-header">
     
+
     <div class="features-hero-grid-bg" aria-hidden="true"></div>
     <div class="features-hero-glow" aria-hidden="true"></div>
-    <div class="features-logo-watermark" aria-hidden="true"></div>
+
 
     <div class="features-hero-waves" aria-hidden="true">
       <svg viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="edyfiWatermarkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4F72FF" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#4F72FF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <text x="1340" y="350" text-anchor="end" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="290" font-weight="900" font-style="italic" letter-spacing="-8" fill="url(#edyfiWatermarkGrad)">EDYFI</text>
         <path d="M0 725 C76 715 144 755 204 800 L0 800 Z" fill="#4F72FF" />
         <path d="M960 800 C1120 688 1270 644 1440 652 L1440 800 Z" fill="#FFBD58" fill-opacity="0.45" />
         <path d="M1100 800 C1225 720 1340 692 1440 700 L1440 800 Z" fill="#FFBD58" fill-opacity="0.85" />
@@ -678,12 +720,11 @@
 
       <!-- Right Orbital Animation Column -->
       <div class="features-hero-right">
-        
+        <span class="mob-orbit-wm" aria-hidden="true">EDYFI</span>
+
         <div class="features-orbit-system" id="featuresOrbitSystem">
-          <div class="hero-watermark" aria-hidden="true">
-      <img src="assets/edyfi-logo.png" alt="">
-    </div>
-          
+
+
 
           <!-- Outer Concentric Orbit Track Rings -->
           <div class="orbit-track-ring"></div>

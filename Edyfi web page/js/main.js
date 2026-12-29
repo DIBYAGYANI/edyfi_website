@@ -26,7 +26,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentLangLabel = document.getElementById('currentLangLabel');
   const langOptions = document.querySelectorAll('.lang-opt');
   const savedLang = localStorage.getItem('edyfi_lang') || 'en';
-  if (currentLangLabel) currentLangLabel.textContent = savedLang.toUpperCase();
+  if (currentLangLabel) {
+    currentLangLabel.textContent = savedLang.toUpperCase();
+    currentLangLabel.classList.add('notranslate');
+    currentLangLabel.setAttribute('translate', 'no');
+  }
+
+  // Protect non-translatable UI elements (icons, indicators, controls, brand marks)
+  function markNonTranslatable() {
+    const selectors = [
+      'svg',
+      '#hxEdyfi',
+      '.hx-ring',
+      '.carousel-dots',
+      '.sec-edu-dots',
+      '.edy-ctrl-btn',
+      '.edy-pause-play-btn',
+      '.sec-edu-prev',
+      '.sec-edu-next',
+      '.sec-edu-play',
+      '.logo',
+      '.navbar-brand',
+      '[aria-hidden="true"]'
+    ];
+    document.querySelectorAll(selectors.join(',')).forEach(el => {
+      if (!el.classList.contains('notranslate')) el.classList.add('notranslate');
+      if (el.getAttribute('translate') !== 'no') el.setAttribute('translate', 'no');
+    });
+  }
+  markNonTranslatable();
 
   // Inject hidden Google Translate container + banner-hiding CSS
   const gtStyle = document.createElement('style');
@@ -36,33 +64,113 @@ document.addEventListener('DOMContentLoaded', () => {
   gtDiv.id = 'google_translate_element';
   document.body.appendChild(gtDiv);
 
+  let currentAppliedLang = 'en';
+  let translateDebounceTimer = null;
+  let translateResumeTimer = null;
+  let translateRequestId = 0;
+  let pendingLang = null;
+
+  function closeLangDropdown() {
+    document.querySelectorAll('.lang-wrap.open, .lang-dropdown.open, .lang-menu.open, .lang-wrap.active, .lang-dropdown.active, .lang-menu.show').forEach(el => {
+      el.classList.remove('open', 'active', 'show');
+    });
+    if (document.activeElement && document.activeElement.closest('.lang-wrap, .lang-dropdown')) {
+      document.activeElement.blur();
+    }
+  }
+
+  function updateHeroNavbarClearance() {
+    const hero = document.getElementById('hero');
+    const nav = document.querySelector('header, nav, .navbar, .floating-nav');
+    if (!hero || !nav) return;
+    const navBottom = Math.ceil(nav.getBoundingClientRect().bottom);
+    const minTop = Math.max(navBottom + 16, 88);
+    if (window.innerWidth <= 900) {
+      const hv = hero.querySelector('.hv');
+      if (hv) hv.style.setProperty('padding-top', minTop + 'px', 'important');
+    } else {
+      hero.style.setProperty('padding-top', minTop + 'px', 'important');
+      hero.style.setProperty('height', 'auto', 'important');
+    }
+  }
+  updateHeroNavbarClearance();
+  window.addEventListener('resize', updateHeroNavbarClearance, { passive: true });
+  window.addEventListener('edyfi:translate-end', updateHeroNavbarClearance);
+
   window.googleTranslateElementInit = function () {
     new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
-    if (savedLang && savedLang !== 'en') {
-      setTimeout(() => applyGoogleTranslate(savedLang), 400);
+    const target = pendingLang || (savedLang && savedLang !== 'en' ? savedLang : null);
+    if (target) {
+      pendingLang = null;
+      setTimeout(() => applyGoogleTranslate(target), 250);
     }
   };
   const gtScript = document.createElement('script');
   gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
   document.body.appendChild(gtScript);
 
-  function applyGoogleTranslate(lang) {
-    document.cookie = `googtrans=/en/${lang}; path=/`;
+  function triggerComboChange(lang, reqId, attempt) {
+    if (reqId !== translateRequestId) return;
     const combo = document.querySelector('.goog-te-combo');
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-    } else if (lang !== 'en') {
-      location.reload();
+    if (!combo || !combo.options || combo.options.length === 0) {
+      if (attempt < 20) {
+        setTimeout(() => triggerComboChange(lang, reqId, attempt + 1), 100);
+      } else {
+        pendingLang = lang;
+      }
+      return;
     }
+    window.dispatchEvent(new CustomEvent('edyfi:translate-start'));
+    combo.value = lang;
+    if (lang === 'en' && combo.value !== 'en') {
+      combo.value = '';
+    }
+    if (combo.value !== lang && !(lang === 'en' && combo.value === '')) {
+      if (attempt < 20) {
+        setTimeout(() => triggerComboChange(lang, reqId, attempt + 1), 100);
+      }
+      return;
+    }
+    currentAppliedLang = lang;
+    combo.dispatchEvent(new Event('change', { bubbles: true }));
+    clearTimeout(translateResumeTimer);
+    translateResumeTimer = setTimeout(() => {
+      if (reqId !== translateRequestId) return;
+      if (currentLangLabel) {
+        currentLangLabel.textContent = lang.toUpperCase();
+        currentLangLabel.style.opacity = '';
+      }
+      window.dispatchEvent(new CustomEvent('edyfi:translate-end'));
+    }, 350);
+  }
+
+  function applyGoogleTranslate(lang) {
+    if (lang === currentAppliedLang) {
+      if (currentLangLabel) {
+        currentLangLabel.textContent = lang.toUpperCase();
+        currentLangLabel.style.opacity = '';
+      }
+      return;
+    }
+    const reqId = ++translateRequestId;
+    clearTimeout(translateDebounceTimer);
+    translateDebounceTimer = setTimeout(() => {
+      if (reqId !== translateRequestId) return;
+      markNonTranslatable();
+      document.cookie = `googtrans=/en/${lang}; path=/`;
+      triggerComboChange(lang, reqId, 0);
+    }, 50);
   }
 
   langOptions.forEach(opt => {
     opt.addEventListener('click', (e) => {
       e.preventDefault();
+      closeLangDropdown();
       const selected = (opt.dataset.lang || 'en').toLowerCase();
       localStorage.setItem('edyfi_lang', selected);
-      if (currentLangLabel) currentLangLabel.textContent = selected.toUpperCase();
+      if (currentLangLabel && selected !== currentAppliedLang) {
+        currentLangLabel.style.opacity = '0.6';
+      }
       applyGoogleTranslate(selected);
     });
   });

@@ -1575,12 +1575,11 @@
           </div>
         </div>
         <div class="hx-btns"><a href="register.html">Start Free Trial ↗</a><a class="outline"
-            href="https://play.google.com/store/apps/details?id=com.edyfi.staffapp" target="_blank"
-            rel="noopener noreferrer">Book a Live Demo</a></div>
+            href="contact.html#demo">Book a Live Demo</a></div>
       </div>
       <div class="hv-stage" id="hvStage" aria-hidden="true"></div>
     </div>
-    <div class="hx-edyfi" id="hxEdyfi" role="tablist" aria-label="Hero slide navigation">
+    <div class="hx-edyfi notranslate" id="hxEdyfi" role="tablist" aria-label="Hero slide navigation" translate="no">
       <button class="hx-ring on" type="button" data-idx="0" aria-label="Slide 1: E"><svg viewBox="0 0 40 40">
           <circle class="trk" cx="20" cy="20" r="17" />
           <circle class="prg" cx="20" cy="20" r="17" />
@@ -1635,7 +1634,9 @@
         ];
         st.innerHTML = sc.map((h, i) => `<div class="sc2${i ? '' : ' on'}">${h}</div>`).join('');
         const ss = [...hv.querySelectorAll('.hv-s')], ps = [...st.children], rings = ed ? [...ed.querySelectorAll('.hx-ring')] : [];
-        const CIRC = 106.814, DUR = 6500; let i = 0, elapsed = 0, last = performance.now();
+        const CIRC = 106.814, DUR = 6500; let i = 0, elapsed = 0, last = performance.now(), translatePaused = false;
+        window.addEventListener('edyfi:translate-start', () => { translatePaused = true; });
+        window.addEventListener('edyfi:translate-end', () => { translatePaused = false; last = performance.now(); });
         function syncRings(p) {
           rings.forEach((r, k) => {
             r.classList.toggle('on', k === i);
@@ -1650,7 +1651,7 @@
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           function tick(now) {
             const dt = now - last; last = now;
-            if (!document.hidden) {
+            if (!document.hidden && !translatePaused) {
               elapsed += dt;
               if (elapsed >= DUR) { show(i + 1); } else { syncRings(elapsed / DUR); }
             }
@@ -3113,6 +3114,39 @@
         border-color: #FFBD58;
         box-shadow: 0 8px 20px rgba(79, 114, 255, 0.35);
       }
+
+      @media (max-width: 768px) {
+        #edyfi-tour-60s {
+          min-height: auto !important;
+          height: auto !important;
+          padding: 48px 16px !important;
+          background: radial-gradient(circle at 50% 30%, #162447 0%, #091024 75%) !important;
+        }
+        #edyfi-tour-60s .tour-wrap {
+          position: static !important;
+          transform: none !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          padding: 0 !important;
+        }
+        #edyfi-tour-60s .tour-h2 {
+          text-align: center !important;
+          font-size: clamp(26px, 7vw, 30px) !important;
+          line-height: 1.2 !important;
+          margin: 0 0 24px !important;
+        }
+        #edyfi-tour-60s .tour-theatre {
+          width: 100% !important;
+          aspect-ratio: 16 / 9 !important;
+          border-radius: 14px !important;
+          overflow: hidden !important;
+        }
+        #edyfi-tour-60s .tour-theatre video {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+        }
+      }
     </style>
 
     <div class="tour-wrap">
@@ -3390,7 +3424,30 @@
 
         #education-stages .stage-dot.active {
           width: 22px;
-          background: #4A6CF7
+          background: #4F72FF
+        }
+
+        #education-stages {
+          background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 100%) !important;
+        }
+        #education-stages .stage-card {
+          border-radius: 20px !important;
+          border: 1px solid rgba(255, 255, 255, 0.22) !important;
+          box-shadow: 0 12px 28px rgba(13, 27, 62, 0.14) !important;
+        }
+        #education-stages .stage-card::after {
+          background: linear-gradient(180deg, rgba(13, 27, 62, 0.04) 0%, rgba(13, 27, 62, 0.28) 48%, rgba(13, 27, 62, 0.88) 100%) !important;
+        }
+        #education-stages .stage-badge {
+          background: rgba(79, 114, 255, 0.92) !important;
+          border: 1px solid rgba(255, 189, 88, 0.45) !important;
+          color: #FFFFFF !important;
+          letter-spacing: 0.05em !important;
+        }
+        #education-stages .stage-title {
+          font-weight: 800 !important;
+          letter-spacing: -0.02em !important;
+          margin-bottom: 6px !important;
         }
       }
     </style>
@@ -6160,6 +6217,22 @@
             <span class="sec-node" style="bottom:18px;right:18px"><i>🛡️</i> Role Access</span>
           </div>
         </div>
+        <style>
+          .sec-chev{display:none}
+          @media(max-width:768px){
+            .sec-grid{display:flex!important;flex-direction:column!important;gap:10px!important}
+            .sec-card{border-radius:14px!important;padding:14px 16px!important;cursor:pointer;display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
+            .sec-card h3{margin:0!important;font-size:1rem!important;text-align:left}
+            .sec-card p{grid-column:1/-1;margin:0!important;max-height:0;opacity:0;overflow:hidden;transition:max-height .28s ease,opacity .24s ease,margin-top .24s ease;text-align:left}
+            .sec-card.is-open p{max-height:160px;opacity:1;margin-top:10px!important}
+            .sec-chev{display:inline-flex;align-items:center;justify-content:center;color:#FFBD58;transition:transform .25s ease}
+            .sec-card.is-open .sec-chev{transform:rotate(180deg)}
+            .sec-vault,.sec-vault *{animation-play-state:running!important}
+          }
+          @media(prefers-reduced-motion:reduce){
+            .sec-vault,.sec-vault *{animation:none!important}
+          }
+        </style>
         <div class="sec-grid">
           <div class="sec-card" style="transition-delay:.05s">
             <div class="sec-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -6216,6 +6289,27 @@
             <p>Simplify infrastructure management and software maintenance.</p>
           </div>
         </div>
+        <script>
+          (function(){
+            const cards=Array.from(document.querySelectorAll('.sec-grid .sec-card'));
+            cards.forEach(c=>{
+              const h=c.querySelector('h3');
+              if(h && !c.querySelector('.sec-chev')){
+                const ch=document.createElement('span');
+                ch.className='sec-chev';
+                ch.setAttribute('aria-hidden','true');
+                ch.textContent='▾';
+                h.insertAdjacentElement('afterend',ch);
+              }
+              c.addEventListener('click',()=>{
+                if(window.innerWidth>768)return;
+                const wasOpen=c.classList.contains('is-open');
+                cards.forEach(o=>o.classList.remove('is-open'));
+                if(!wasOpen)c.classList.add('is-open');
+              });
+            });
+          })();
+        </script>
       </div>
     </div>
     <script>
@@ -8646,6 +8740,8 @@
     }
   </style>
   <style id="edy-hero-feats-style">
+      #hero .hv-feats-group { display: none; }
+      #hero .hv-feats-group.on { display: contents; }
     #hero .hv-s:not(.on) {
       display: none !important;
     }
@@ -8954,14 +9050,22 @@
       tour.innerHTML = '<span class="hv-tour-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><span>Explore EdyFi in 60 Seconds</span>';
       btns.insertAdjacentElement('afterend', tour);
 
+      featsBox.innerHTML = SLIDE_FEATS.map(function (list, sIdx) {
+        return '<div class="hv-feats-group' + (sIdx === 0 ? ' on' : '') + '" data-slide="' + sIdx + '">' +
+          list.map(function (item, i) {
+            return '<div class="hv-feat" style="--fi:' + i + '">' + ICONS[item[1]].replace('<svg ', '<svg translate="no" class="notranslate" ') + '<span>' + item[0] + '</span></div>';
+          }).join('') +
+        '</div>';
+      }).join('');
+
       function renderFeats() {
         var slides = Array.prototype.slice.call(tx.querySelectorAll('.hv-s'));
         var idx = slides.findIndex(function (s) { return s.classList.contains('on'); });
         if (idx < 0) idx = 0;
-        var list = SLIDE_FEATS[idx % SLIDE_FEATS.length];
-        featsBox.innerHTML = list.map(function (item, i) {
-          return '<div class="hv-feat" style="--fi:' + i + '">' + ICONS[item[1]] + '<span>' + item[0] + '</span></div>';
-        }).join('');
+        var activeIdx = idx % SLIDE_FEATS.length;
+        Array.prototype.slice.call(featsBox.querySelectorAll('.hv-feats-group')).forEach(function (g, gIdx) {
+          g.classList.toggle('on', gIdx === activeIdx);
+        });
       }
 
       new MutationObserver(renderFeats).observe(tx, { subtree: true, attributes: true, attributeFilter: ['class'] });
